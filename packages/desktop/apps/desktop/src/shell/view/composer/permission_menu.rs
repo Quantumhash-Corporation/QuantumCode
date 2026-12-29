@@ -16,8 +16,8 @@ const TITLE_STYLE: TextStyle = TextStyle::new(13.0, 600.0).lh(18.0);
 const DESC_STYLE: TextStyle = TextStyle::new(11.5, 400.0).lh(15.0);
 const HEADER_STYLE: TextStyle = TextStyle::new(11.0, 600.0).lh(14.0);
 
-const MENU_W: f32 = 316.0;
-const MENU_H: f32 = 204.0;
+const MENU_W: f32 = 340.0;
+const MENU_H: f32 = 198.0;
 const MENU_GAP: f32 = 10.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -38,9 +38,9 @@ impl Mode {
 
     fn description(self) -> &'static str {
         match self {
-            Self::Ask => "Always ask before running any command.",
-            Self::Auto => "Automatically decide if commands need permission.",
-            Self::Full => "Run all commands without asking for permission.",
+            Self::Ask => "Always ask before running commands.",
+            Self::Auto => "Automatically decide if commands run.",
+            Self::Full => "Run all commands without asking.",
         }
     }
 
@@ -255,6 +255,7 @@ pub(crate) fn overlay(s: &App, p: &Pal, cx: &Cx<App>) -> Option<El> {
                 col()
                     .grow(1.0)
                     .shrink()
+                    .min_w(0.0)
                     .gap(2.0)
                     .child(text(mode.label()).font(TITLE_STYLE).color(if is_full && selected { Color::srgb(0x60A5FA) } else { p.text }))
                     .child(text(mode.description()).font(DESC_STYLE).color(p.muted)),
