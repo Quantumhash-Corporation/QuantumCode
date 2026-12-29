@@ -1,4 +1,4 @@
-# OpenCode plugin API reference (contract 1.23)
+# QuantumCode plugin API reference (contract 1.23)
 
 > Generated from crates/opencode-plugin-spec/contract.json by `cargo run -p opencode-plugin-spec -- --write`. Do not edit. For a walkthrough, read [Writing a plugin](writing-a-plugin.md).
 
@@ -164,12 +164,12 @@ The server's model catalog. Halves: window, app.
 | `.Get` | `(providerId: string, modelId: string) => ModelInfo` | How the catalog names a model. |
 | `.List` | `() => ModelEntry[]` | Every model currently in the host's catalog. Since 1.5. |
 | `.SetBadges` | `(badges: ModelBadge[]) => void` | Replaces this plugin's inline model-picker badges. Pass an empty list to clear them. Window halves only. Since 1.5. |
-| `.SetGoUsage` | `(go?: GoUsage) => void` | Replaces this plugin's OpenCode Go usage meter in the model picker header. Pass `null \| undefined` to clear it. Window halves only. Since 1.15. |
+| `.SetGoUsage` | `(go?: GoUsage) => void` | Replaces this plugin's QuantumCode Go usage meter in the model picker header. Pass `null \| undefined` to clear it. Window halves only. Since 1.15. |
 | `.Changed` | `Signal<[]>` | Fires when the catalog changes. |
 
 ### Server
 
-The OpenCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. Halves: window, app.
+The QuantumCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. Halves: window, app.
 
 | Member | Type | Description |
 |---|---|---|
@@ -391,7 +391,7 @@ The running app. Halves: window, app.
 | `.Announce` | `(message: string, politeness?: AnnouncePoliteness) => void` | Announces status text to assistive technology / screen readers (`"polite"` by default). Since 1.15. |
 | `.LocaleChanged` | `Signal<[string]>` | Fires with the new interface language. |
 | `.ReducedMotionChanged` | `Signal<[boolean]>` | Fires when the effective reduced-motion preference changes. Since 1.14. |
-| `.CliCommand` | `() => CliCommand \| null` | Returns the OpenCode CLI command and prefix arguments resolved by the host, or `null \| undefined` when unavailable. Since 1.15. |
+| `.CliCommand` | `() => CliCommand \| null` | Returns the QuantumCode CLI command and prefix arguments resolved by the host, or `null \| undefined` when unavailable. Since 1.15. |
 | `.HostWindowCount` | `() => number` | Number of currently open main host windows. Since 1.15. |
 | `.PluginOptions` | `() => Record<string, any>` | This plugin's user-configured options object from `opencode.json`, or an empty object when unset. Since 1.15. |
 | `.PluginDataDir` | `() => string` | Per-plugin persistent data directory (`<data>/plugin-data/<id>`), strictly scoped to this plugin. Since 1.15. |
@@ -507,7 +507,7 @@ Pages in this window's embedded browser, each a tab of a session's side region. 
 | `.Focused` | `() => BrowserTab \| null` | The routed session's selected page while the keyboard is in its pane: its page, or a field of this plugin's. |
 | `.Available` | `() => boolean` | Pages can open here: this build has a browser engine for its platform. |
 | `.Engine` | `() => BrowserEngine` | Where the browser engine stands. |
-| `.NormalizeUrl` | `(url: string, sessionId?: string) => string` | Normalizes a URL for `sessionId`'s URL policy (adding `http://` or `https://` when omitted), or raises the agent refusal message when the URL is not supported. |
+| `.NormalizeUrl` | `(url: string, sessionId?: string) => string` | Normalizes a URL for `sessionId`'s URL policy (adding ` 0  or `https://` when omitted), or raises the agent refusal message when the URL is not supported. |
 | `.Prepare` | `(seconds?: number) => void` | A page is likely to open within `seconds` (5 by default, at most 60): the pointer is on a launcher for one, or an agent that uses the browser starts a turn. The engine's process starts now, so the page doesn't wait for it, and stops again once `seconds` pass with no page opened; a later call's `seconds` replace the earlier's. Does nothing while a page is open or the engine runs, and never downloads it: call it on a sign of intent, not at launch or on a timer. |
 | `.Changed` | `Signal<[string]>` | Fires with a page's id when its address, title or loading changes, or it closes. |
 | `.Picked` | `Signal<[BrowserPick]>` | Fires when the element picker picks an element. |
@@ -718,7 +718,7 @@ Isolated live web surfaces owned by this plugin (parity with Desktop's `ctx.embe
 |---|---|---|
 | `.Available` | `() => boolean` | Whether the host's web embed engine is available on this build and platform. |
 | `.CreateAsync` | `(opts?: EmbedCreateOptions) => Promise<string>` | Creates an isolated embedded web surface and returns its opaque embed id. Async (`Promise`). |
-| `.Navigate` | `(id: string, url: string) => void` | Navigates embed `id` to `url` after enforcing URL policy (`https://`, loopback `http://`, `about:blank`, or `data:text/html`). |
+| `.Navigate` | `(id: string, url: string) => void` | Navigates embed `id` to `url` after enforcing URL policy (` 2  loopback `http://`, `about:blank`, or `data:text/html`). |
 | `.Reload` | `(id: string) => void` | Reloads embed `id`. |
 | `.Back` | `(id: string) => void` | Navigates embed `id` back in its own history. |
 | `.Forward` | `(id: string) => void` | Navigates embed `id` forward in its own history. |
@@ -2259,10 +2259,9 @@ Also takes every field of [`UiLayoutProps`](#uilayoutprops).
 | `aspect` | `number \| undefined` | Positive width-to-height aspect ratio. Since 1.15. |
 | `fill` | `Color \| undefined` | Background. |
 | `gradient` | `Color[] \| undefined` | Gradient color stops (2 to 16 colors, spread evenly). Since 1.15. |
-| `angle` | `number \| undefined` | Linear gradient angle in CSS degrees (`0` bottom-to-top, `90` left-to-right, `180` top-to-bottom). Since 1.15. |
-| `radial` | `number \| undefined` | Radial gradient radius in logical points (switches `gradient` from linear to radial). Since 1.15. |
-| `cx` | `number \| undefined` | Radial gradient center x in normalized coordinates (`0` to `1`, defaults to `0.5`). Since 1.15. |
-| `cy` | `number \| undefined` | Radial gradient center y in normalized coordinates (`0` to `1`, defaults to `0.5`). Since 1.15. |
+| `angle` | `number \| undefined 2740http://`2741`Servers`2742`"window-close"`2743 radial` | `number \| undefined` | Radial gradient radius in logical points (switches `gradient` from linear to radial). Since 1.15. |
+| `cx` | `number \| undefined 2748http://`2749https://`2750 0.5`). Since 1.15. |
+| `cy` | `number \| undefined 2753http://`2754https://`2755 0.5`). Since 1.15. |
 | `hover` | `Color \| undefined` | Background under the pointer. |
 | `press` | `Color \| undefined` | Background while pressed. |
 | `selected` | `boolean \| undefined` | Draws the `surface-selected` fill and reports the selected state to assistive technology. |
@@ -2288,8 +2287,7 @@ Also takes every field of [`UiLayoutProps`](#uilayoutprops).
 | `onScroll` | `UiHandler \| undefined` | Runs when a scrollable container (`scrollY` / `scrollX`) scrolls. Since 1.15. |
 | `onDrag` | `UiHandler \| undefined` | Runs during pointer drag gestures (`phase`, `dx`, `dy`). Since 1.15. |
 | `onLink` | `UiHandler \| undefined` | Runs when an inline link inside `ui.rich` is activated (`event.href`). Since 1.15. |
-| `hoverTransition` | `HoverTransition \| number \| undefined` | How hover and press fills change: `"default"`, `"instant"`, or a duration in seconds (`0` to `60`). |
-| `hoverGroup` | `boolean \| undefined` | Starts a hover group: descendants with `hoverGroupColor` or `revealOnHover` react while this box is hovered. |
+| `hoverTransition` | `HoverTransition \| number \| undefined` | How hover and press fills change: `"default"`, `"instant" 2828http://`2829`Promise`2830 hoverGroup` | `boolean \| undefined` | Starts a hover group: descendants with `hoverGroupColor` or `revealOnHover` react while this box is hovered. |
 | `hoverGroupColor` | `Color \| undefined` | The text or icon color while the nearest hover group is hovered. |
 | `revealOnHover` | `boolean \| undefined` | Shows only while the nearest hover group is hovered or focused. |
 | `scale` | `number \| undefined` | Uniform non-negative visual scale factor. Since 1.15. |
@@ -2566,8 +2564,7 @@ Configuration passed to `Shaders.SetWindowShader`.
 | Field | Type | Description |
 |---|---|---|
 | `shader` | `string` | Shader id returned by `Shaders.Create` or `Shaders.Load` (must belong to this plugin). Since 1.22. |
-| `uniforms` | `number[] \| undefined` | Up to 64 static float parameters packed into `u_rune.params` (`rune_param(k)`). Non-finite values become `0`. Since 1.22. |
-| `uniformId` | `string \| undefined` | Live uniform block id from `Shaders.Uniforms` (takes precedence over `uniforms` for zero-rebuild GPU updates). Since 1.22. |
+| `uniforms` | `number[] \| undefined` | Up to 64 static float parameters packed into `u_rune.params` (`rune_param(k) 3323http://`3324 uniformId` | `string \| undefined` | Live uniform block id from `Shaders.Uniforms` (takes precedence over `uniforms` for zero-rebuild GPU updates). Since 1.22. |
 | `textures` | `(ImageId \| string \| ShaderTextureRef)[] \| undefined` | Up to 4 auxiliary `Images` handles bound to `t_tex0`..`t_tex3`. Since 1.22. |
 | `clock` | `boolean \| undefined` | Enable the runtime animation clock (`u_rune.time`). Defaults to `false` so static shaders let the window go idle. Since 1.22. |
 | `pending` | `ShaderPending \| undefined` | Display mode while compiling (`"unshaded"` default or `"hidden"`). Since 1.22. |
@@ -2581,9 +2578,9 @@ Composable sRGB color-matrix filter (zero offscreen layer; works on desktop and 
 |---|---|---|
 | `grayscale` | `number \| undefined` | Grayscale amount in `0..=1`. Since 1.22. |
 | `sepia` | `number \| undefined` | Sepia amount in `0..=1`. Since 1.22. |
-| `saturate` | `number \| undefined` | Saturation multiplier (`1` = unchanged, `>= 0`). Since 1.22. |
-| `contrast` | `number \| undefined` | Contrast multiplier (`1` = unchanged, `>= 0`). Since 1.22. |
-| `brightness` | `number \| undefined` | Brightness multiplier (`1` = unchanged, `>= 0`). Since 1.22. |
+| `saturate` | `number \| undefined 3353https://`3354 >= 0`). Since 1.22. |
+| `contrast` | `number \| undefined 3357https://`3358 >= 0`). Since 1.22. |
+| `brightness` | `number \| undefined 3361https://`3362 >= 0`). Since 1.22. |
 | `invert` | `number \| undefined` | Inversion amount in `0..=1`. Since 1.22. |
 | `hueRotate` | `number \| undefined` | Hue rotation angle in degrees. Since 1.22. |
 | `opacity` | `number \| undefined` | Opacity multiplier in `0..=1`. Since 1.22. |
@@ -5416,11 +5413,7 @@ One directory entry returned by `Workspace.ListDirAsync`.
 
 ### StatResult
 
-Metadata returned by `Workspace.StatAsync`. On remote/`wasm32` `/api/fs/list` fallback, `size` and `modified` are unavailable and reported as `0`.
-
-| Field | Type | Description |
-|---|---|---|
-| `exists` | `boolean` | True when the path exists inside the active workspace. Since 1.14. |
+Metadata returned by `Workspace.StatAsync`. On remote/`wasm32` `/api/fs/list` fallback, `size` and `modified 6588http://`6589 exists` | `boolean` | True when the path exists inside the active workspace. Since 1.14. |
 | `isDir` | `boolean` | True when the path is a directory. Since 1.14. |
 | `size` | `number` | File size in bytes. Since 1.14. |
 | `modified` | `number` | Last modified timestamp in milliseconds since Unix epoch. Since 1.14. |
@@ -5494,7 +5487,7 @@ Options for `Embeds.CreateAsync`.
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | `string \| undefined` | Initial URL (`https://`, loopback `http://127.0.0.1` / `http://localhost`, `about:blank`, or `data:text/html`). |
+| `url` | `string \| undefined` | Initial URL (`https://`, loopback ` 5  / `http://localhost`, `about:blank`, or `data:text/html`). |
 | `html` | `string \| undefined` | Inline HTML document rendered inside an isolated private context. |
 | `title` | `string \| undefined` | Initial title shown before the document sets one. |
 | `width` | `number \| undefined` | Initial logical viewport width in points. |
@@ -5686,7 +5679,7 @@ One file entry passed to `Diff.FromFiles`.
 
 ### CliCommand
 
-The host-resolved OpenCode CLI command and leading arguments (`App.CliCommand`).
+The host-resolved QuantumCode CLI command and leading arguments (`App.CliCommand`).
 
 | Field | Type | Description |
 |---|---|---|

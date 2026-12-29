@@ -630,7 +630,7 @@ let _same = [
     MediaAsset::from_data_url(&photo.data_url(client).await?)?,
 ];
 // Downloads lazily on read; provider refs forward only to the matching provider.
-let _remote = MediaAsset::from_url("https://example.com/receipt.png").media_type("image/png");
+let _remote = MediaAsset::from_url(" 0 
 let _stored = MediaAsset::from_provider_ref("openai", "file_123").media_type("application/pdf");
 
 let mut streamed = 0usize;
@@ -1179,7 +1179,7 @@ Define a custom provider with `Provider::builder` and reusable wire APIs from `o
 ```rust
 // A provider from plain data, serving the built-in Chat Completions API against any compatible host.
 let mut local = Provider::builder("my-openai")
-    .base_url("https://api.openai.com/v1")
+    .base_url(" 1 
     .auth(AuthSource::bearer_env(["OPENAI_API_KEY"]))
     .api(apis::chat_completions())
     .build()?;
@@ -1192,7 +1192,7 @@ let model = local.try_model("gpt-4.1-mini")?;
 let mut proxied = Provider::builder("proxy")
     .auth(AuthSource::bearer_env(["OPENAI_API_KEY"]))
     .api(apis::chat_completions().with(|o| {
-        o.base_url = Some("https://api.openai.com/v1".into());
+        o.base_url = Some(" 2 
     }))
     .build()?;
 if let Some(key) = api_key {

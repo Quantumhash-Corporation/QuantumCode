@@ -10,7 +10,7 @@ that started no later than the registration file was last written (one second of
 passes without a request; that start time comes from the wall clock, so a clock stepped forward after the service
 started can put it after the file's. Otherwise, as on other platforms or when `/proc` cannot be read, the URL must
 answer `/api/info` with the registered pid, or accept the connection and not answer in time (a hung service). A
-process that fails both fails the command with "Process N is not the OpenCode server registered in FILE, so it was
+process that fails both fails the command with "Process N is not the QuantumCode server registered in FILE, so it was
 not stopped. Remove that file if the server is gone." and leaves the file. A dead pid is handled as before: the stale
 file is removed. `ensure` still stops only a process it started itself, which it holds a handle to.
 

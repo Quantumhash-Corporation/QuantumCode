@@ -313,13 +313,13 @@ lock file and runtime directory; the forced-exit watchdog removes only the
 registration, leaving the rest to a later sweep. The sweep checks liveness
 through the registered process object.
 
-OpenCode chooses a fresh UUID runtime directory for each server, independent of
+QuantumCode chooses a fresh UUID runtime directory for each server, independent of
 the database. It starts the daemon only when the first terminal or pipe
 process is created.
 Only an explicit restart handoff descriptor lets a replacement server reuse
 the previous daemon's runtime directory and claim its ownership.
 
-On upgrade to protocol 9, OpenCode discovers protocol-8 daemons under its
+On upgrade to protocol 9, QuantumCode discovers protocol-8 daemons under its
 runtime root and in its inherited handoff directory. It authenticates each
 live instance and requests shutdown. This one-time replacement ends its
 running commands and persistent terminals. A new daemon still starts lazily.

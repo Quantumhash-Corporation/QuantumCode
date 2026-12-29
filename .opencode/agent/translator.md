@@ -73,7 +73,7 @@ Locale guidance does not override code/command preservation rules or the global 
 
 ---
 
-# Do-Not-Translate Terms (OpenCode Docs)
+# Do-Not-Translate Terms (QuantumCode Docs)
 
 Generated from: `services/site/src/docs/v1/content/*.mdx` (default English docs)
 Generated on: 2026-02-10
@@ -88,9 +88,9 @@ General rules (verbatim, even if not listed below):
 
 ## Proper nouns and product names
 
-- OpenCode Models
-- OpenCode Go
-- OpenCode Go Plus
+- QuantumCode Models
+- QuantumCode Go
+- QuantumCode Go Plus
 - Claude Opus 5.5
 - Anomaly
 
@@ -380,8 +380,8 @@ opencode agent [command]
 opencode agent create
 opencode agent list
 opencode attach [url]
-opencode attach http://10.20.30.40:4096
-opencode attach http://localhost:4096
+opencode attach  1 
+opencode attach  2 
 opencode auth [command]
 opencode auth list
 opencode auth login
@@ -392,7 +392,7 @@ opencode github [command]
 opencode github install
 opencode github run
 opencode import <file>
-opencode import https://opncd.ai/s/abc123
+opencode import  3 
 opencode import session.json
 opencode mcp [command]
 opencode mcp add
@@ -413,7 +413,7 @@ opencode models anthropic
 opencode run [message..]
 opencode run Explain the use of context in Go
 opencode serve
-opencode serve --cors http://localhost:5173 --cors https://app.example.com
+opencode serve --cors  4  --cors  5 
 opencode serve --hostname 0.0.0.0 --port 4096
 opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
 opencode session [command]
@@ -425,7 +425,7 @@ opencode upgrade
 opencode upgrade [target]
 opencode upgrade v0.1.48
 opencode web
-opencode web --cors https://example.com
+opencode web --cors  6 
 opencode web --hostname 0.0.0.0
 opencode web --mdns
 opencode web --mdns --mdns-domain myproject.local
@@ -852,19 +852,19 @@ agents/
 build/
 commands/
 dist/
-http://<wsl-ip>:4096
-http://127.0.0.1:8080/callback
-http://localhost:<port>
-http://localhost:4096
-http://localhost:4096/doc
-https://app.example.com
-https://AZURE_COGNITIVE_SERVICES_RESOURCE_NAME.cognitiveservices.azure.com/
-https://opencode.ai/zen/v1/chat/completions
-https://opencode.ai/zen/v1/messages
-https://opencode.ai/zen/v1/models/gemini-3-flash
-https://opencode.ai/zen/v1/models/gemini-3-pro
-https://opencode.ai/zen/v1/responses
-https://RESOURCE_NAME.openai.azure.com/
+ 7 
+ 8 
+ 9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
 laravel/pint
 log/
 model: "anthropic/claude-sonnet-4-5"

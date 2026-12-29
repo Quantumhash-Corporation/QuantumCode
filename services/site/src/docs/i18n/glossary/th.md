@@ -16,7 +16,7 @@ anomalyco/opencode-console) ใช้แนวทางเดียวกัน�
 
 ## คำที่ไม่แปล
 
-- ชื่อผลิตภัณฑ์: OpenCode, OpenCode Console, Console, OpenCode Models, Zen, Go, Go Plus, Go Teams, Desktop,
+- ชื่อผลิตภัณฑ์: QuantumCode, QuantumCode Console, Console, QuantumCode Models, Zen, Go, Go Plus, Go Teams, Desktop,
   Enterprise, Anomaly
 - ชื่อผู้ให้บริการ โมเดล บริษัท แอป เครื่องมือ: Anthropic, OpenAI, Claude, Codex, Gemini, GPT, Kimi, Qwen, DeepSeek,
   MiniMax, GLM, Grok, Muse, Nemotron, Big Pickle, Ollama, LM Studio, vLLM, Zed, Raycast, Hermes, OpenClaw, Pi,

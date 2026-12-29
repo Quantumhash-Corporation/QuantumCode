@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | agent | エージェント | `coding agent` → コーディングエージェント、`child agent` → 子エージェント |
 | subagent | サブエージェント | |
-| Console (the product) | Console | OpenCode Console はそのまま。コンソールと訳さない。URL・パス・太字 UI ラベル（**Console API URL**）も英語 |
+| Console (the product) | Console | QuantumCode Console はそのまま。コンソールと訳さない。URL・パス・太字 UI ラベル（**Console API URL**）も英語 |
 | workspace | ワークスペース | |
 | team | チーム | Go Teams は英語のまま |
 | account | アカウント | |
@@ -42,7 +42,7 @@
 | request | リクエスト | |
 | permission / permissions | 権限 | |
 | policy / policies | ポリシー | |
-| config / configuration | 設定 | `config file` → 設定ファイル、`OpenCode config` → OpenCode の設定 |
+| config / configuration | 設定 | `config file` → 設定ファイル、`OpenCode config` → QuantumCode の設定 |
 | formatter | フォーマッター | |
 | theme | テーマ | |
 | keybind / keybinding | キーバインド | |
@@ -119,7 +119,7 @@
 
 ## 判断に迷ったとき
 
-- 「エージェント」と「AI」を組み合わせない。OpenCode は「オープンソースのコーディングエージェント」。
+- 「エージェント」と「AI」を組み合わせない。QuantumCode は「オープンソースのコーディングエージェント」。
 - 英語の名詞列（`budgets, policies, and SSO`）は「予算、ポリシー、SSO」のように読点でつなぐ。
 - 受動態の直訳を避け、主語を補うか能動態にする（`Errors are shown` → エラーが表示されます）。
 - 英語の比喩や口語（`out of the box`、`under the hood`）は日本語の技術文書の言い方（「そのまま」「内部で」）にする。

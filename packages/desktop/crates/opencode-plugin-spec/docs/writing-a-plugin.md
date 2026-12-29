@@ -1,6 +1,6 @@
 # Writing a plugin
 
-An OpenCode plugin is a folder of CommonJS JavaScript (Psychoscript) source and a `plugin.toml`. There is nothing to compile: the app loads the source directly, and saving a file reloads the plugin in place. The full API is in the [reference](api.md); every name below links into it.
+An QuantumCode plugin is a folder of CommonJS JavaScript (Psychoscript) source and a `plugin.toml`. There is nothing to compile: the app loads the source directly, and saving a file reloads the plugin in place. The full API is in the [reference](api.md); every name below links into it.
 
 ```mermaid
 flowchart LR
@@ -261,7 +261,7 @@ Set `alwaysInTitlebar: true` on `TitlebarItemSpec` to keep a titlebar button in 
 | In-memory store | `Store.Memory` holds reactive values in the window half with no disk write or `[[stores]]` entry. |
 | Contracts and registries | `Contracts.Use("browser")` returns the desktop `BrowserContract` (`embeds`). `Contracts.Register`, `List`, and `RegistryChanged` store copy-isolated N-to-1 entries (window-half entries stay scoped to one window; app-half entries are visible everywhere). |
 | Confined data files | `App.ReadDataFileAsync`, `ReadDataBytesAsync`, `WriteDataFileAsync`, `ListDataDirAsync`, and `DeleteDataFileAsync` stay inside `PluginDataDir` (or `TempDir` with `{ temp: true }`) with no extra capability, serialized under a shared 64 MiB quota. |
-| Remote workspace reads | On remote servers and `wasm32`, `Workspace` reads fall back to `/api/fs/*`, reporting `0` for `size` and `modified`. |
+| Remote workspace reads | On remote servers and `wasm32`, `Workspace` reads fall back to `/api/fs/* 271`plugin.toml`272 size` and `modified`. |
 | Binary processes and audio | `Process` supports `{ encoding: "bytes" }`, `WriteBytes`, `OutputBytes`, and `stdoutBytes`/`stderrBytes`. `Audio.SetVolume` clamps gain to `0..1` on the plugin's active clip. |
 | Surfaces, clipboard, windows | `Images.UpdateEncodedAsync` decodes PNG/JPEG/WebP off the UI thread; `Images.UpdateRgbaRect` patches a rect and resubmits the full frame (returns `false` when readback is unavailable). `System.ClipboardTextAsync` needs `clipboard-read`. `Windows.Displays` and `ParentBounds` return geometry. `Server.OnEvent(type, { allServers: true })` includes `event.server`. |
 | Theme, route, ownership | `Theme.Scheme`/`SetScheme`, `App.Route`/`RouteChanged`, and `Sessions.SetOwner` (`hideFromList` and `badge` are rendered; `icon` is stored for later; entries reap on stop or reload). |
@@ -269,7 +269,9 @@ Set `alwaysInTitlebar: true` on `TitlebarItemSpec` to keep a titlebar button in 
 
 ### 2D vector canvas (`ui.canvas`)
 
-`ui.canvas` draws directly in Rune's GPU uber-quad pass with zero offscreen bitmap allocation on native desktop and `wasm32`. Caps: **2,048** shapes, **16,384**-unit estimated complexity budget (`path` costs `max(8, d.len / 8)`, `arc` costs `32`), **32 KiB** per SVG `d` string, and **32** dash or gradient-stop entries.
+`ui.canvas` draws directly in Rune's GPU uber-quad pass with zero offscreen bitmap allocation on native desktop and `wasm32`. Caps: **2,048** shapes, **16,384**-unit estimated complexity budget (`path` costs `max(8, d.len / 8)`, `arc 316`js
+render: (view, props) => {
+    return view.Memo("panel", `317 d` string, and **32** dash or gradient-stop entries.
 
 ```js
 ui.canvas({

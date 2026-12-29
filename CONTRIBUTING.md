@@ -1,4 +1,4 @@
-# Contributing to OpenCode
+# Contributing to QuantumCode
 
 The changes most likely to be accepted are:
 
@@ -18,11 +18,11 @@ Want to take on an issue? Leave a comment and a maintainer may assign it unless 
 
 ## Adding Providers
 
-New providers should rarely require OpenCode changes. Add the provider to [models.dev](https://github.com/anomalyco/models.dev) first.
+New providers should rarely require QuantumCode changes. Add the provider to [models.dev](https://github.com/anomalyco/models.dev) first.
 
 ## Development
 
-OpenCode requires the Bun version in the `packageManager` field of [`package.json`](./package.json) or newer. From the repository root:
+QuantumCode requires the Bun version in the `packageManager` field of [`package.json`](./package.json) or newer. From the repository root:
 
 ```bash
 bun install

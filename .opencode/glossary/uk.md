@@ -24,7 +24,7 @@
 | shell command                                    | команда термінала              | `Введіть команду термінала…`                                                |
 | shell (bash, zsh, PowerShell chosen in settings) | оболонка                       | Only where the user picks the shell program itself                          |
 | terminal (genitive)                              | термінала                      | Not `терміналу`                                                             |
-| About (settings tab)                             | Про OpenCode                   | Not a bare `Про`                                                            |
+| About (settings tab)                             | Про QuantumCode                   | Not a bare `Про`                                                            |
 | third-party notices                              | ліцензії сторонніх компонентів | Not `повідомлення третіх сторін`                                            |
 | Released under the MIT License                   | Поширюється за ліцензією MIT   |                                                                             |
 

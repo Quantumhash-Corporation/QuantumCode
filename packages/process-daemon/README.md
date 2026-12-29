@@ -1,10 +1,10 @@
 # opencode-pty
 
 Moved from [anomalyco/opencode-pty](https://github.com/anomalyco/opencode-pty)
-(at 443945a, v0.3.1). It lives in the OpenCode monorepo at
+(at 443945a, v0.3.1). It lives in the QuantumCode monorepo at
 `packages/process-daemon`; run the commands below from that directory.
 
-Experimental threaded PTY service core for OpenCode.
+Experimental threaded PTY service core for QuantumCode.
 
 It uses `portable-pty` to own terminal child processes and `libghostty-vt` to
 maintain authoritative terminal state and answer terminal protocol queries.
@@ -39,7 +39,7 @@ current owner, stops the daemon even during handoff. No ownership or handoff sta
 is persisted.
 
 Every command requires `--name NAME`, which selects the runtime directory
-`DIR/NAME`. `--runtime-dir DIR` is optional and defaults to OpenCode's state
+`DIR/NAME`. `--runtime-dir DIR` is optional and defaults to QuantumCode's state
 directory, `${XDG_STATE_HOME:-~/.local/state}/opencode/pty`. Names are a single
 path component of letters, digits, `.`, `_`, or `-`. The registration
 (`service.json`) and lock (`service.lock`) live in that directory. They only
@@ -94,7 +94,7 @@ squatting during cleanup.
 
 On Windows, `opencode-pty daemon --name NAME [--runtime-dir DIR]` uses the same
 `DIR/NAME` runtime directory; the default `DIR` resolves through `XDG_STATE_HOME`
-or the user profile's `.local\state\opencode\pty`, matching OpenCode's state
+or the user profile's `.local\state\opencode\pty`, matching QuantumCode's state
 directory. The runtime directory must be absolute. Storage entries must not be
 reparse points or owned by another user; the directory, lock, and registration
 use protected current-user-only ACLs, and clients verify the registration's owner
@@ -237,7 +237,7 @@ printf 'demo\nlist\nquit\n' | cargo run -- play --name play
 
 ### Direct Ghostty bindings
 
-`ghostty-revision` pins the official [ghostty-org/ghostty](https://github.com/ghostty-org/ghostty)
+`ghostty-revision` pins the official [ghostty-org/ghostty]( 1 
 source. `build.rs` fetches that commit, builds libghostty with Zig 0.16, and
 links its static archive (`ghostty-vt-static.lib` on Windows, not the DLL
 import library). It uses an isolated checkout under Cargo's build directory.
@@ -408,7 +408,7 @@ Platform signing will be added later.
   TerminalClient/play/watch CLI.
 - Ordinary API operations use one framed JSON request per connection;
   subscriptions keep the authenticated connection open for ordered live events.
-- The OpenCode backend proxy and ordered group APIs are implemented, but the
+- The QuantumCode backend proxy and ordered group APIs are implemented, but the
   OpenTUI client integration is not.
 - Windows uses portable-pty's published ConPTY backend and is not hardened yet.
 - Child process-tree cleanup is not complete beyond portable-pty's root killer.
