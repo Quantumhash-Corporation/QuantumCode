@@ -1,4 +1,4 @@
-//! First-launch startup splash screen and outlined OpenCode wordmark draw animation.
+//! First-launch startup splash screen and outlined QuantumCode wordmark draw animation.
 //!
 //! Official Electron references:
 //! - `packages/desktop/src/renderer/startup/splash.tsx` (geometry, insets, wordmark placement)
@@ -95,28 +95,41 @@ const DRAW_STEP_INTERVAL: Duration = Duration::from_millis(16);
 const SPLASH_WAKE_KEY: WakeKey = WakeKey::new(0x7370_6c73_685f_7730);
 
 #[cfg(not(target_arch = "wasm32"))]
-const WORDMARK_VIEW_W: f32 = 234.0;
+const WORDMARK_VIEW_W: f32 = 324.0;
 #[cfg(not(target_arch = "wasm32"))]
 const WORDMARK_VIEW_H: f32 = 42.0;
 
-/// Exact 8-path `234×42` OpenCode wordmark outline (`packages/app/src/new-session/wordmark.tsx:16-67`),
-/// matching `features/egg/src/view.rs::logo_at`'s integer `78×14` pitch grid vertex-for-vertex so the
-/// splash outline and New Session wordmark overlap with zero sub-pixel shift.
+/// Exact 11-path `324×42` QuantumCode wordmark outline, matching `features/egg/src/view.rs::logo_at`
+/// vertex-for-vertex so the opening splash animation and New Session wordmark align seamlessly.
 #[cfg(not(target_arch = "wasm32"))]
-const WORDMARK_PATHS: [&str; 8] = [
-    "M18 12H6V30H18V12ZM24 36H0V6H24V36Z",
-    "M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z",
-    "M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z",
-    "M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z",
-    "M144 12H126V30H144V36H120V6H144V12Z",
-    "M168 12H156V30H168V12ZM174 36H150V6H174V36Z",
-    "M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z",
-    "M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z",
+const WORDMARK_PATHS: [&str; 11] = [
+    // Q
+    "M24 36H18V42H24V36ZM18 12H6V30H18V12ZM24 36H0V6H24V36Z",
+    // U
+    "M30 6H36V30H48V6H54V36H30V6Z",
+    // A
+    "M66 24H78V12H66V24ZM60 6H84V36H78V30H66V36H60V6Z",
+    // N
+    "M90 6H114V36H108V12H96V36H90V6Z",
+    // T
+    "M120 6H144V12H135V36H129V12H120V6Z",
+    // U
+    "M150 6H156V30H168V6H174V36H150V6Z",
+    // M
+    "M180 6H204V36H198V12H195V27H189V12H186V36H180V6Z",
+    // C
+    "M234 12H216V30H234V36H210V6H234V12Z",
+    // O
+    "M258 12H246V30H258V12ZM264 36H240V6H264V36Z",
+    // D
+    "M288 12H276V30H288V12ZM294 36H270V6H288V0H294V36Z",
+    // E
+    "M306 12V18H318V12H306ZM324 24H306V30H324V36H300V6H324V24Z",
 ];
 
 #[cfg(not(target_arch = "wasm32"))]
-fn wordmark_paths() -> &'static [Path; 8] {
-    static PARSED: OnceLock<[Path; 8]> = OnceLock::new();
+fn wordmark_paths() -> &'static [Path; 11] {
+    static PARSED: OnceLock<[Path; 11]> = OnceLock::new();
     PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
 }
 

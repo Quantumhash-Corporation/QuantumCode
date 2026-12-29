@@ -132,22 +132,37 @@ pub fn wordmark<H: EggHost + 'static>(s: &H, p: &Pal, width: f32, top: Option<f3
     wordmark_row(boxed, lifted)
 }
 
-/// The logo's blocks at `k` points a unit (234 x 42 units): letters in `stem`, the counters'
-/// lower halves in `weak`.
+/// The logo's blocks at `k` points a unit (324 x 42 units): QUANTUMCODE letters in `stem`,
+/// the counters' lower halves in `weak`.
 pub fn logo_at(k: f32, stem: rune::Color, weak: rune::Color) -> El {
-    // x, y, w, h in the logo's 234x42 units; `true` for a counter's lower half.
-    const RECTS: [(f32, f32, f32, f32, bool); 40] = [
-        (0., 6., 24., 6., false), (0., 12., 6., 24., false), (18., 12., 6., 24., false), (6., 30., 12., 6., false), (6., 18., 12., 12., true),
-        (30., 6., 24., 6., false), (30., 12., 6., 30., false), (48., 12., 6., 24., false), (36., 30., 12., 6., false), (36., 18., 12., 12., true),
-        (60., 6., 24., 6., false), (60., 12., 6., 24., false), (78., 12., 6., 12., false), (66., 18., 12., 6., false), (66., 30., 18., 6., false), (66., 24., 18., 6., true),
-        (90., 6., 18., 6., false), (90., 12., 6., 24., false), (108., 12., 6., 24., false), (96., 18., 12., 18., true),
-        (120., 6., 24., 6., false), (120., 12., 6., 18., false), (120., 30., 24., 6., false), (126., 18., 18., 12., true),
-        (150., 6., 24., 6., false), (150., 12., 6., 24., false), (168., 12., 6., 24., false), (156., 30., 12., 6., false), (156., 18., 12., 12., true),
-        (180., 6., 18., 6., false), (198., 0., 6., 36., false), (180., 12., 6., 24., false), (186., 30., 12., 6., false), (186., 18., 12., 12., true),
-        (210., 6., 24., 6., false), (210., 12., 6., 24., false), (228., 12., 6., 12., false), (216., 18., 12., 6., false), (216., 30., 18., 6., false), (216., 24., 18., 6., true),
+    // x, y, w, h in the logo's 324x42 units; `true` for a counter's lower half.
+    const RECTS: [(f32, f32, f32, f32, bool); 50] = [
+        // Q
+        (0., 6., 24., 6., false), (0., 12., 6., 24., false), (18., 12., 6., 24., false), (6., 30., 12., 6., false), (18., 36., 6., 6., false), (6., 18., 12., 12., true),
+        // U
+        (30., 6., 6., 30., false), (48., 6., 6., 30., false), (36., 30., 12., 6., false), (36., 18., 12., 12., true),
+        // A
+        (60., 6., 24., 6., false), (60., 12., 6., 24., false), (78., 12., 6., 24., false), (66., 24., 12., 6., false), (66., 18., 12., 6., true),
+        // N
+        (90., 6., 24., 6., false), (90., 12., 6., 24., false), (108., 12., 6., 24., false), (96., 18., 12., 18., true),
+        // T
+        (120., 6., 24., 6., false), (129., 12., 6., 24., false),
+        // U
+        (150., 6., 6., 30., false), (168., 6., 6., 30., false), (156., 30., 12., 6., false), (156., 18., 12., 12., true),
+        // M
+        (180., 6., 24., 6., false), (180., 12., 6., 24., false), (189., 12., 6., 15., false), (198., 12., 6., 24., false),
+        // C
+        (210., 6., 24., 6., false), (210., 12., 6., 18., false), (210., 30., 24., 6., false), (216., 18., 18., 12., true),
+        // O
+        (240., 6., 24., 6., false), (240., 12., 6., 24., false), (258., 12., 6., 24., false), (246., 30., 12., 6., false), (246., 18., 12., 12., true),
+        // D
+        (270., 6., 18., 6., false), (288., 0., 6., 36., false), (270., 12., 6., 24., false), (276., 30., 12., 6., false), (276., 18., 12., 12., true),
+        // E
+        (300., 6., 24., 6., false), (300., 12., 6., 24., false), (318., 12., 6., 12., false), (306., 18., 12., 6., false), (306., 30., 18., 6., false), (306., 24., 18., 6., true),
+        (306., 12., 12., 6., true),
     ];
     // A picture, as Desktop's SVG and canvas are: right to left doesn't mirror it.
-    let mut logo = el().size(78.0 * 3.0 * k, 14.0 * 3.0 * k).dir(rune::Direction::Ltr);
+    let mut logo = el().size(324.0 * k, 42.0 * k).dir(rune::Direction::Ltr);
     for (x, y, w, h, counter) in RECTS {
         logo = logo.child(el().absolute(x * k, y * k).size(w * k, h * k).fill(if counter { weak } else { stem }));
     }
@@ -162,7 +177,7 @@ fn rest_geo(width: f32, top: Option<f32>, dark: bool) -> Geo {
     let content = (width - 48.0).min(880.0);
     let x = 24.0 + (width - 48.0 - content) / 2.0 + (content - span) / 2.0;
     let y = f64::from(top.unwrap_or(0.0));
-    Geo { panel: [0.0, 0.0, width, 0.0], logo: [x, y, span, span * 42.0 / 234.0], composer: None, wrap: None, radius: f64::from(opencode_ui::style::COMPOSER_RADIUS), dark }
+    Geo { panel: [0.0, 0.0, width, 0.0], logo: [x, y, span, span * 42.0 / 324.0], composer: None, wrap: None, radius: f64::from(opencode_ui::style::COMPOSER_RADIUS), dark }
 }
 
 /// The geometry the last layout put on screen, read while the egg is out (each read re-runs

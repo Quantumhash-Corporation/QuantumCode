@@ -25,7 +25,7 @@ use serde::{Deserialize, Serialize};
 
 /// Canonical internal error returned when no OpenCode CLI executable can be resolved.
 pub(super) const ERR_CLI_NOT_FOUND: &str =
-    "OpenCode CLI executable not found. Install OpenCode or run opencode serve --service.";
+    "QuantumCode CLI executable not found. Install QuantumCode or run quantumcode serve --service.";
 
 /// The first --version after an update can take several seconds while antivirus scans it
 /// (desktop-cli.ts:17).

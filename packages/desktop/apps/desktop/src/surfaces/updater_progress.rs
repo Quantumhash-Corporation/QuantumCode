@@ -297,7 +297,7 @@ fn progress_entry(app: &App) -> Entry {
             };
             let fraction = p.fraction().unwrap_or(0.0);
             let line = line.replace("{{done}}", &megabytes(p.downloaded)).replace("{{total}}", &megabytes(p.total)).replace("{{percent}}", &percent(fraction));
-            (named("toast.downloading.title", "Downloading OpenCode {{version}}…"), Some(line), Some(fraction as f32))
+            (named("toast.downloading.title", "Downloading QuantumCode {{version}}…"), Some(line), Some(fraction as f32))
         }
         Some(p) if matches!(p.step, StagePhase::Patching | StagePhase::Unpacking) => {
             let fraction = p.fraction();
@@ -308,9 +308,9 @@ fn progress_entry(app: &App) -> Entry {
             (msg("toast.applying.title", "Applying update…"), Some(line), fraction.map(|f| f as f32))
         }
         Some(p) if p.step == StagePhase::Verifying => {
-            (msg("toast.verifying.title", "Verifying update…"), Some(named("toast.staging.description", "OpenCode {{version}}")), None)
+            (msg("toast.verifying.title", "Verifying update…"), Some(named("toast.staging.description", "QuantumCode {{version}}")), None)
         }
-        _ => (named("toast.downloading.title", "Downloading OpenCode {{version}}…"), None, None),
+        _ => (named("toast.downloading.title", "Downloading QuantumCode {{version}}…"), None, None),
     };
     Entry { loading: true, progress, ..Entry::new(title, description, true) }
 }
