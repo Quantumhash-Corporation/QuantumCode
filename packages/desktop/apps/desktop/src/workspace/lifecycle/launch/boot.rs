@@ -112,9 +112,9 @@ pub fn unwind_check_if_asked() {
 /// Window title (`"OpenCode"` on stable, `"OpenCode Dev"` on dev/local, or `OPENCODE_RUNE_WINDOW_TITLE`).
 pub fn window_title() -> &'static str {
     #[cfg(not(target_arch = "wasm32"))]
-    let fallback = win_install::default_name(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"));
+    let fallback = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "QuantumCode Desktop", Some("beta") => "QuantumCode Beta", _ => "QuantumCode Desktop" };
     #[cfg(target_arch = "wasm32")]
-    let fallback = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "QuantumCode", Some("beta") => "QuantumCode (Rune) Beta", _ => "QuantumCode Dev" };
+    let fallback = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "QuantumCode Desktop", Some("beta") => "QuantumCode Beta", _ => "QuantumCode Desktop" };
     option_env!("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or(fallback)
 }
 
