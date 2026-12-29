@@ -178,6 +178,7 @@ pub(super) fn items(s: &App, p: &Pal, scope: &str, queues: bool) -> Vec<El> {
         (s.narrow(), s.layout.narrow.sm()),
         crate::keymap::overrides::version(),
         crate::speech::listening(s),
+        super::permission_menu::stamp(s),
         (
             queues,
             editing_ready,
@@ -230,6 +231,7 @@ pub(super) fn trailing(s: &App, p: &Pal, scope: &str) -> Vec<El> {
         (s.narrow(), s.layout.narrow.sm()),
         crate::keymap::overrides::version(),
         crate::speech::listening(s),
+        super::permission_menu::stamp(s),
         (
             &meta.selected.model,
             &meta.selected.agent,
@@ -353,6 +355,7 @@ fn trailing_inner(s: &App, p: &Pal, scope: &str, meta: &ToolbarModelMeta) -> Vec
             out.push(m.mr(MIC_GAP));
         }
     }
+    out.push(super::permission_menu::button(s, p).mr(MIC_GAP));
     out
 }
 
