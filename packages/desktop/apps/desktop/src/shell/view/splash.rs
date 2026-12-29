@@ -99,20 +99,19 @@ const WORDMARK_VIEW_W: f32 = 512.0;
 #[cfg(not(target_arch = "wasm32"))]
 const WORDMARK_VIEW_H: f32 = 512.0;
 
-/// QuantumCode Concept 1 `Q#` icon paths (`512×512`), matching `features/egg/src/view.rs::logo_at`
-/// so the opening splash draw animation transitions seamlessly into the centered `Q#` icon.
+/// QuantumCode `Q</>` icon paths (`512×512`), matching `features/egg/src/view.rs::logo_at`
+/// so the opening splash draw animation transitions seamlessly into the centered `Q</>` mark.
 #[cfg(not(target_arch = "wasm32"))]
-const WORDMARK_PATHS: [&str; 5] = [
-    "M196 92H292C354 92 384 126 384 190V236M384 328C384 374 352 404 292 404H196C136 404 106 370 106 306V190C106 126 136 92 196 92Z",
-    "M252 292L386 378",
-    "M290 238L424 324",
-    "M338 232L252 366",
-    "M392 270L306 404",
+const WORDMARK_PATHS: [&str; 4] = [
+    "M220 96H292C350 96 382 132 382 194V242M312 408H212C146 408 112 372 112 310V194C112 132 146 96 220 96",
+    "M294 276L238 326L294 376",
+    "M366 266L314 396",
+    "M386 276L442 326L386 376",
 ];
 
 #[cfg(not(target_arch = "wasm32"))]
-fn wordmark_paths() -> &'static [Path; 5] {
-    static PARSED: OnceLock<[Path; 5]> = OnceLock::new();
+fn wordmark_paths() -> &'static [Path; 4] {
+    static PARSED: OnceLock<[Path; 4]> = OnceLock::new();
     PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
 }
 
@@ -559,15 +558,15 @@ fn wordmark_shape(color: Color, progress: f32) -> Shape {
         return Shape::new().view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
     }
     if p >= 1.0 {
-        let mut shape = Shape::with_capacity(6).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
+        let mut shape = Shape::with_capacity(5).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
         for (i, path) in paths.iter().enumerate() {
-            shape = shape.stroke_path_styled(path, if i == 0 { 64.0 } else { 28.0 }, &style, color);
+            shape = shape.stroke_path_styled(path, if i == 0 { 10.0 } else { 5.5 }, &style, color);
         }
         return shape;
     }
-    let mut combined = Shape::with_capacity(6).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
+    let mut combined = Shape::with_capacity(5).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
     for (i, path) in paths.iter().enumerate() {
-        let letter = Shape::new().stroke_path_styled(path, if i == 0 { 64.0 } else { 28.0 }, &style, color).drawn(p);
+        let letter = Shape::new().stroke_path_styled(path, if i == 0 { 10.0 } else { 5.5 }, &style, color).drawn(p);
         combined.ops.extend(letter.ops);
     }
     combined

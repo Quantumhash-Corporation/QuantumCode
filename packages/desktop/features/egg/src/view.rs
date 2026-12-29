@@ -32,11 +32,25 @@ fn wordmark_parts(s: &dyn EggHost, p: &Pal, width: f32, top: Option<f32>, dark: 
         live.geo.set(read_geo(geo));
     }
     let [bx, by, bw, _bh] = geo.logo;
-    let icon_size = 96.0_f32;
-    let mut boxed = row().key("wordmark-box").w(bw as f32).h(icon_size).justify_center().center_y().instant_changes();
+    let icon_size = 72.0_f32;
+    let mut boxed = row()
+        .key("wordmark-box")
+        .w(bw as f32)
+        .h(96.0)
+        .gap(16.0)
+        .justify_center()
+        .center_y()
+        .instant_changes();
     let (stem, weak) = letter_colors(p);
-    let (stem, weak) = (stem.alpha(stem.a * 0.22), weak.alpha(weak.a * 0.22));
-    let still = logo_at(icon_size / 42.0, stem, weak).key("wordmark");
+    let icon_color = rune::Color::srgb(0x1E6FFF).alpha(0.92);
+    let label_color = stem.alpha(stem.a * 0.56);
+    const BRAND: rune::TextStyle = rune::TextStyle::new(34.0, 600.0).lh(42.0);
+    let still = row()
+        .key("wordmark")
+        .gap(14.0)
+        .center_y()
+        .child(logo_at(icon_size / 42.0, icon_color, weak))
+        .child(text("QuantumCode").font(BRAND).color(label_color));
     let k = stage.k as f32;
     let at = [(stage.x - bx) as f32, (stage.y - by) as f32];
     // While the egg draws the letters (or the board stands in for them), the page's own hide at
@@ -132,23 +146,21 @@ pub fn wordmark<H: EggHost + 'static>(s: &H, p: &Pal, width: f32, top: Option<f3
     wordmark_row(boxed, lifted)
 }
 
-/// QuantumCode Concept 1 `Q#` icon mark, centered at `42 * k` points square (`viewBox 512×512`).
+/// QuantumCode `Q</>` icon mark, drawn with non-scaling point strokes scaled to `42 * k` pt.
 pub fn logo_at(k: f32, stem: rune::Color, _weak: rune::Color) -> El {
-    const Q_PATH: &str = "M196 92H292C354 92 384 126 384 190V236M384 328C384 374 352 404 292 404H196C136 404 106 370 106 306V190C106 126 136 92 196 92Z";
-    const HASH_BARS: [&str; 4] = [
-        "M252 292L386 378",
-        "M290 238L424 324",
-        "M338 232L252 366",
-        "M392 270L306 404",
-    ];
+    const Q_PATH: &str = "M220 96H292C350 96 382 132 382 194V242M312 408H212C146 408 112 372 112 310V194C112 132 146 96 220 96";
+    const LEFT_BRACKET: &str = "M294 276L238 326L294 376";
+    const SLASH: &str = "M366 266L314 396";
+    const RIGHT_BRACKET: &str = "M386 276L442 326L386 376";
     let size = (42.0 * k).round();
-    let stroke_q = StrokeStyle::new().with_cap(LineCap::Round).with_join(LineJoin::Round);
-    let stroke_h = StrokeStyle::new().with_cap(LineCap::Round).with_join(LineJoin::Round);
-    let mut shape = Shape::with_capacity(6).view_box(512.0, 512.0);
-    shape = shape.stroke_path_styled(&Path::from_svg(Q_PATH), 64.0, &stroke_q, stem);
-    for bar in HASH_BARS {
-        shape = shape.stroke_path_styled(&Path::from_svg(bar), 28.0, &stroke_h, stem);
-    }
+    let q_stroke = (size * 0.135).max(3.0);
+    let code_stroke = (size * 0.075).max(2.0);
+    let style = StrokeStyle::new().with_cap(LineCap::Round).with_join(LineJoin::Round);
+    let mut shape = Shape::with_capacity(5).view_box(512.0, 512.0);
+    shape = shape.stroke_path_styled(&Path::from_svg(Q_PATH), q_stroke, &style, stem);
+    shape = shape.stroke_path_styled(&Path::from_svg(LEFT_BRACKET), code_stroke, &style, stem);
+    shape = shape.stroke_path_styled(&Path::from_svg(SLASH), code_stroke, &style, stem);
+    shape = shape.stroke_path_styled(&Path::from_svg(RIGHT_BRACKET), code_stroke, &style, stem);
     canvas(shape).size(size, size).dir(rune::Direction::Ltr)
 }
 
