@@ -9,6 +9,7 @@ pub mod export_logs;
 pub mod install;
 pub mod install_cli;
 pub mod jump_list;
+pub mod macos_permissions;
 pub mod notifications;
 pub mod open_in;
 pub mod sounds;
