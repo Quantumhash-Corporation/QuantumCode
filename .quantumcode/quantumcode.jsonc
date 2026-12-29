@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {},
+  "permission": {},
+  "references": {
+    "claude-mem": {
+      "repository": "github.com/thedotmack/claude-mem",
+      "description": "Persistent cross-session project memory (search, timeline, get_observations, save_memory)"
+    },
+    "ecc": {
+      "repository": "github.com/affaan-m/ECC",
+      "description": "Agent engineering security rules, verification loops, and quality gates"
+    },
+    "pinchtab": {
+      "repository": "github.com/pinchtab/pinchtab",
+      "description": "Lightweight API-driven browser automation and interactive web access via MCP"
+    }
+  },
+  "mcp": {
+    "pinchtab": {
+      "type": "local",
+      "command": ["/Users/sbapan/.nvm/versions/node/v24.20.0/bin/pinchtab", "mcp"],
+      "enabled": true
+    }
+  }
+}
