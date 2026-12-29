@@ -691,6 +691,7 @@ fn shell(s: &App, p: &Pal, cx: &mut Cx<App>, zoom: f32) -> El {
         // The titlebar row before the page, as in Desktop's DOM, so Tab reaches it first.
         .children(band)
         .child(crate::plugin_host::services::shaders::apply(s, opencode_plugin_spec::ShaderTarget::Content, el().key("window-main").grow(1.0).shrink().min_w(0.0).h_full().child(root)))
+        .children(composer::permission_overlay(s, p, cx))
         .children(right.elements);
     let top_slot = window_slots::resolve_window_top(s, p, cx, true);
     if !top_slot.elements.is_empty() {
