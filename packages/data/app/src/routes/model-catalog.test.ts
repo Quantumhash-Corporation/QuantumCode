@@ -12,7 +12,7 @@ import { formerModelName, modelNameOverride } from "../lib/model-name"
 import { providerIconId } from "../lib/provider-icon"
 
 describe("model catalog pricing", () => {
-  test("prefers OpenCode Go pricing over a zero-cost coding plan with the same model id", () => {
+  test("prefers QuantumCode Go pricing over a zero-cost coding plan with the same model id", () => {
     const catalog = buildModelCatalog(
       {
         models: {

@@ -27,7 +27,7 @@ export default Plugin.define({
 ```
 
 Plugin setup registers hooks imperatively through each domain's `hook` method.
-It may return a synchronous or asynchronous cleanup function. OpenCode awaits
+It may return a synchronous or asynchronous cleanup function. QuantumCode awaits
 the cleanup when the plugin is unloaded or replaced:
 
 ```ts

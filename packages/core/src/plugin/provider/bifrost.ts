@@ -238,7 +238,7 @@ export const BifrostPlugin = define({
     })
 
     // The package sends the key as a bearer token, which Bifrost reads only with the `sk-bf-` prefix. Only a key
-    // OpenCode knows is moved, so an identity's token or one set in the provider's headers is left as it is. Saved keys
+    // QuantumCode knows is moved, so an identity's token or one set in the provider's headers is left as it is. Saved keys
     // other than the active one count too: a session resolved before a switch still sends the key it resolved.
     yield* ctx.session.hook(
       "http.request",
@@ -257,7 +257,7 @@ export const BifrostPlugin = define({
         }),
       { providerID },
     )
-    // Bifrost's own wording points at its headers; these point at what to change in OpenCode.
+    // Bifrost's own wording points at its headers; these point at what to change in QuantumCode.
     yield* ctx.session.hook(
       "http.response",
       Effect.fn(function* (event) {

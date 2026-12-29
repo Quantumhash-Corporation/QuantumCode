@@ -1,4 +1,4 @@
-// One launch of OpenCode (Rune) on macOS as the Dock and Finder start it (Launch Services: `open`), for
+// One launch of QuantumCode (Rune) on macOS as the Dock and Finder start it (Launch Services: `open`), for
 // `strobe run`. strobe cannot spawn the app itself there (launchd does), so the numbers are the app's own launch
 // marks (`--launch-trace`, µs from the kernel's start time of the process), printed as `strobe:metric` lines.
 //
@@ -13,7 +13,7 @@
 //     child  the bundle's exe started as a child process instead of through `open`
 // A path with no spaces, or quote it for strobe's command line. The fixture server must already answer at
 // OPENCODE_LAUNCH_SERVER_SMALL (default http://127.0.0.1:5871): a run that left one behind would be refused.
-// OPENCODE_LAUNCH_PATH is the PATH the app gets (default /usr/bin:/bin:/usr/sbin:/sbin: no OpenCode CLI on it).
+// OPENCODE_LAUNCH_PATH is the PATH the app gets (default /usr/bin:/bin:/usr/sbin:/sbin: no QuantumCode CLI on it).
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { homedir, tmpdir } from "node:os"
 import { join } from "node:path"
@@ -25,7 +25,7 @@ const SESSION = process.env.OPENCODE_LAUNCH_SESSION ?? "ses_e37949d95ffeScaleMai
 const SCRATCH = process.env.OPENCODE_LAUNCH_SCRATCH ?? join(tmpdir(), "opencode-rune-launch-bench")
 mkdirSync(SCRATCH, { recursive: true })
 
-if (!(await fetch(`${SERVER}/api/info`, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok).catch(() => false))) throw new Error(`no OpenCode server answers at ${SERVER}: start the fixture first (perf/README.md)`)
+if (!(await fetch(`${SERVER}/api/info`, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok).catch(() => false))) throw new Error(`no QuantumCode server answers at ${SERVER}: start the fixture first (perf/README.md)`)
 
 /** The launch's own home: every folder the app reads or writes, a mock Keychain, no telemetry. */
 function seal(root: string) {
@@ -78,7 +78,7 @@ if (profile !== "first" && !existsSync(join(tpl, "ready"))) {
 const root = mkdtempSync(join(SCRATCH, "run-"))
 try {
   if (profile !== "first") cpSync(tpl, root, { recursive: true })
-  const bundle = profile === "cold" ? join(root, "copy", "OpenCode Rune.app") : bundleArg
+  const bundle = profile === "cold" ? join(root, "copy", "QuantumCode Rune.app") : bundleArg
   if (profile === "cold") {
     mkdirSync(join(root, "copy"), { recursive: true })
     Bun.spawnSync(["cp", "-R", bundleArg, bundle])

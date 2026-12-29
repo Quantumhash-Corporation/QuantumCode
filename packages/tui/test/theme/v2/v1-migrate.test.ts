@@ -10,12 +10,12 @@ import {
   type HueScale,
   type ResolvedTheme,
 } from "@opencode/theme/tui"
-import { DEFAULT_THEMES, getOpenCodeClassicTheme, resolveTheme as resolveV1 } from "../../../src/theme"
+import { DEFAULT_THEMES, getQuantumCodeClassicTheme, resolveTheme as resolveV1 } from "../../../src/theme"
 import opencodeSource from "../../../src/theme/assets/opencode.json" with { type: "json" }
 import type { ThemeV1Json } from "@opencode/theme/tui/v1"
 
 const opencodeV1 = opencodeSource as ThemeV1Json
-const opencodeLight = resolveThemeDocument(getOpenCodeClassicTheme(), "light")
+const opencodeLight = resolveThemeDocument(getQuantumCodeClassicTheme(), "light")
 const opencodeLightHues = allHues(opencodeLight)
 
 test("migrates resolved V1 modes into V2 tokens", () => {

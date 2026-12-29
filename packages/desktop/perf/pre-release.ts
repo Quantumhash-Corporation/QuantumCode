@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // One-command, cross-platform (macOS + Windows) pre-release performance regression runner for
-// OpenCode (Rune). Coordinates Strobe comparisons locally or across dedicated bare-metal machines
+// QuantumCode (Rune). Coordinates Strobe comparisons locally or across dedicated bare-metal machines
 // in parallel (never run Strobe on shared CI runners: only bare-metal devices give consistent
 // timing). Never invokes cargo/rustc; compares two already-built binaries or release tags.
 //
@@ -25,7 +25,7 @@ const CLI_SUITES = new Set<string>(HEADLESS_SUITE)
 const NATIVE_SUITES = new Set<string>(["launch", "interactions", "streaming", "content"])
 const BUSY_COMPILERS = new Set(["cargo", "rustc", "lld-link", "lld", "ld64.lld", "rust-lld"])
 const EXCLUDED_MAC_BINARIES = new Set(["opencode-cli", "opencode-pty", "opencode-browser-engine", "opencode-office-engine"])
-const PREFERRED_MAC_BINARIES = ["opencode-desktop", "OpenCode", "OpenCode Dev", "opencode-dev", "opencode-rune"]
+const PREFERRED_MAC_BINARIES = ["opencode-desktop", "QuantumCode", "QuantumCode Dev", "opencode-dev", "opencode-rune"]
 const DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000
 const MEMORY_PROBE_TARGETS: ReadonlyArray<{ suite: string; filter?: string }> = [
   { suite: "interactions", filter: "scroll-busy" },
@@ -260,7 +260,7 @@ const DESKTOP_DIR = path.resolve(PERF_DIR, "..")
 
 export function usageText(): string {
   return [
-    "pre-release.ts — cross-platform Strobe pre-release regression runner for OpenCode (Rune)",
+    "pre-release.ts — cross-platform Strobe pre-release regression runner for QuantumCode (Rune)",
     "",
     "Run on dedicated local bare-metal macOS and Windows machines only (never on shared CI runners).",
     "Never builds or invokes cargo/rustc; compares two built binaries or release tags.",
@@ -987,7 +987,7 @@ function findDesktopBinary(rootDir: string, depth = 0): string | null {
   }
   const entries = readdirSync(rootDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
   if (process.platform === "darwin") {
-    const appEntry = entries.find((e) => e.isDirectory() && !e.isSymbolicLink() && /^OpenCode.*\.app$/i.test(e.name))
+    const appEntry = entries.find((e) => e.isDirectory() && !e.isSymbolicLink() && /^QuantumCode.*\.app$/i.test(e.name))
     if (appEntry) return resolveMacAppExecutable(path.join(rootDir, appEntry.name))
   }
   for (const entry of entries) {

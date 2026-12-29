@@ -41,7 +41,7 @@ export default bench({
   }),
   targets: {
     desktop: native("opencode-rune", {
-      name: "OpenCode (Rune), live streaming",
+      name: "QuantumCode (Rune), live streaming",
       output: true,
       viewport: { width: 1280, height: 820 },
       args: ["--server", "{fixture.url}", "--session", BUSY_ACTIVE_SESSION_ID],

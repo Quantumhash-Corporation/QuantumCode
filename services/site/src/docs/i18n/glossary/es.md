@@ -13,7 +13,7 @@ Neutral international Spanish for Spain and Latin America. Address the reader as
 
 ## Keep in English
 
-- Product names: QuantumCode, QuantumCode Console, Console, QuantumCode Models, QuantumCode Go, Go, Go Plus, Go Teams, Zen, Desktop, Enterprise, Anomaly.
+- Product names: QuantumCode, OpenCode Console, Console, QuantumCode Models, OpenCode Go, Go, Go Plus, Go Teams, Zen, Desktop, Enterprise, Anomaly.
 - Provider, model, company, app and harness names: Anthropic, OpenAI, Claude Code, Codex, Pi, Hermes, DeepSeek Harness, MCP, LSP, SDK, CLI, API, TUI, JSON, YAML, OIDC, SAML, SCIM, SSO, ZDR, OAuth, MFA.
 - `harness` / `harnesses` stays English, as do `worktree`, `payload`, `endpoint`, `gateway`, `proxy`, `commit`, `issue`, `pull request`, `token`/`tokens`, `prompt`.
 - Commands, flags, config keys and values, env vars, paths, code, URLs and IDs.

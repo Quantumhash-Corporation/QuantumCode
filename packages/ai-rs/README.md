@@ -866,7 +866,7 @@ let bytes = client.media().bytes(&response.videos[0]).await?;
 let response = client
     .speech()
     .generate(
-        SpeechRequest::new(model.clone(), "Hello from OpenCode.")
+        SpeechRequest::new(model.clone(), "Hello from QuantumCode.")
             .voice("coral")
             .format("mp3")
             .instructions("Warm and unhurried."),
@@ -879,7 +879,7 @@ let mut received = 0usize;
 let mut stream = client
     .speech()
     .stream(
-        SpeechRequest::new(model, "Hello from OpenCode.")
+        SpeechRequest::new(model, "Hello from QuantumCode.")
             .voice("coral")
             .format("pcm"),
     )

@@ -66,7 +66,7 @@ Shell kernel, UI foundation, headless runtime, platform utilities, and embeddabl
 | --- | --- | --- |
 | `crates/authenticode` | `authenticode` | Windows Authenticode verification (`WinVerifyTrust`) and signer lookup for the updater and browser engine |
 | `crates/browser-extensions` | `browser-extensions` | Pure-Rust (`#![forbid(unsafe_code)]`) MV3 extension manager: CRX3 signature verification, bounded safe ZIP unpacker, SHA-256 tree digest, manifest & compatibility classification, permissions review, and explicit install state machine |
-| `crates/browser-pane` | `browser-pane` | Pure-Rust Rune client for the on-demand `OpenCode Browser Engine` CEF sidecar (behind the `engine` feature) |
+| `crates/browser-pane` | `browser-pane` | Pure-Rust Rune client for the on-demand `QuantumCode Browser Engine` CEF sidecar (behind the `engine` feature) |
 | `crates/browser-policy` | `browser-policy` | Shared browser URL policy, workspace `file://` confinement, address resolution, and CDP allow-list used by both `browser-pane` and `opencode-browser-engine` (`#![forbid(unsafe_code)]`) |
 | `crates/hex-client` | `hex-client` | Local HTTP/capture client for driving Hex voice dictation |
 | `crates/leveldb-ro` | `leveldb-ro` | Pure-Rust (`#![forbid(unsafe_code)]`) read-only LevelDB snapshot reader (`CURRENT`, `MANIFEST-*`, `.ldb`/`.sst` with Snappy via `snap`, `.log` WAL replay, prefix filtering, CRC32C) shared by `browser-pane` and `opencode-storage` |
@@ -339,6 +339,6 @@ pwsh scripts/guardrails.ps1   # Windows PowerShell
 
 - **Non-generic (`dyn`) crate boundaries:** keep `features/*` entrypoints concrete or `&dyn *Host` / `&mut dyn *Host` (limiting generic `H: *Host + 'static` wrappers to `rune::El` / `Tx` callback edges) so `apps/desktop` does not re-monomorphize leaf feature codegen on every edit (see [`docs/fast-builds.md`](docs/fast-builds.md)).
 - **Semantic crate scoping:** keep `session-view` free of `opencode-desktop`-only window/tab/sidebar assumptions and `opencode-kit` free of app-specific concepts.
-- **Explicit state machines & official parity:** model modal/phased behaviour with an explicit `enum State` and `step(&mut State, Event) -> Effects`, and match official OpenCode desktop behaviour with source-file citations (see `AGENTS.md`).
+- **Explicit state machines & official parity:** model modal/phased behaviour with an explicit `enum State` and `step(&mut State, Event) -> Effects`, and match official QuantumCode desktop behaviour with source-file citations (see `AGENTS.md`).
 - **Rune `dev` branch policy:** pin `anomalyco/rune` only to revs on Rune's `dev` branch and land upstream fixes there first (rev equality across `Cargo.toml` is enforced by Rule 11).
 - **Non-Rust test artefacts & sensitive data:** keep mocks, fuzzers, golden/snapshot files, motion audits, test benchmarks, CI test steps, personal paths, tailnet hostnames, real session IDs, and credentials out of the repository.

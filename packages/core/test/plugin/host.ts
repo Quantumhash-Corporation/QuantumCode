@@ -92,6 +92,15 @@ export function host(overrides: Overrides = {}): Plugin.Context {
         send: () => Effect.die("unused experimental.push.send"),
         clear: () => Effect.die("unused experimental.push.clear"),
       },
+      project: {
+        instructions: {
+          entry: {
+            list: () => Effect.die("unused experimental.project.instructions.entry.list"),
+            put: () => Effect.die("unused experimental.project.instructions.entry.put"),
+            remove: () => Effect.die("unused experimental.project.instructions.entry.remove"),
+          },
+        },
+      },
     },
     generate: overrides.generate ?? {
       text: () => Effect.die("unused generate.text"),

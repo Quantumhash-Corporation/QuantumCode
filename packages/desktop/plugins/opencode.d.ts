@@ -1,4 +1,4 @@
-// OpenCode plugin contract 1.23: TypeScript ambient declarations for Psychoscript JS plugins.
+// QuantumCode plugin contract 1.23: TypeScript ambient declarations for Psychoscript JS plugins.
 // Generated from crates/opencode-plugin-spec/contract.json by `cargo run -p opencode-plugin-spec -- --write`. Do not edit.
 // Type-check plugins with `tsc --noEmit -p plugins/tsconfig.json`.
 
@@ -8135,7 +8135,7 @@ interface ModelBadge {
     left?: number;
 }
 
-/** One OpenCode Go allowance window (`rolling`, `weekly`, or `monthly`). */
+/** One QuantumCode Go allowance window (`rolling`, `weekly`, or `monthly`). */
 interface GoUsageWindow {
     /** Percentage of the window used (0..100). */
     percent: number;
@@ -8145,7 +8145,7 @@ interface GoUsageWindow {
     resetsAt: number;
 }
 
-/** OpenCode Go allowance windows published to the model picker header (`Models.SetGoUsage`). */
+/** QuantumCode Go allowance windows published to the model picker header (`Models.SetGoUsage`). */
 interface GoUsage {
     /** The 5-hour rolling window. */
     rolling: GoUsageWindow;
@@ -11696,7 +11696,7 @@ interface CustomDiffFile {
     status?: CustomDiffFileStatus;
 }
 
-/** The host-resolved OpenCode CLI command and leading arguments (`App.CliCommand`). */
+/** The host-resolved QuantumCode CLI command and leading arguments (`App.CliCommand`). */
 interface CliCommand {
     /**
      * Executable path or command name.
@@ -12302,7 +12302,7 @@ interface ModelsService {
      */
     SetBadges(badges: ModelBadge[]): void;
     /**
-     * Replaces this plugin's OpenCode Go usage meter in the model picker header. Pass `null | undefined` to clear it. Window halves only.
+     * Replaces this plugin's QuantumCode Go usage meter in the model picker header. Pass `null | undefined` to clear it. Window halves only.
      * @since 1.15
      */
     SetGoUsage(go?: GoUsage): void;
@@ -12310,7 +12310,7 @@ interface ModelsService {
     readonly Changed: Signal<[]>;
 }
 
-/** The OpenCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. Both halves: `ctx.GetService("Server")`. */
+/** The QuantumCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. Both halves: `ctx.GetService("Server")`. */
 interface ServerService {
     /** Sends a request with a JSON body, off the UI thread. Pass `options.server` to target any connected server. Async: returns a Promise (call with `await` from an async handler, task or signal callback). */
     RequestAsync<T = any>(method: HttpMethod, path: string, body?: any, options?: ServerRequestOptions): Promise<ServerResponse<T>>;
@@ -12705,7 +12705,7 @@ interface AppService {
      */
     readonly ReducedMotionChanged: Signal<[boolean]>;
     /**
-     * Returns the OpenCode CLI command and prefix arguments resolved by the host, or `null | undefined` when unavailable.
+     * Returns the QuantumCode CLI command and prefix arguments resolved by the host, or `null | undefined` when unavailable.
      * @since 1.15
      */
     CliCommand(): CliCommand | null;
@@ -13744,7 +13744,7 @@ interface WindowServices {
     readonly Sessions: SessionsService;
     /** The server's model catalog. */
     readonly Models: ModelsService;
-    /** The OpenCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. */
+    /** The QuantumCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. */
     readonly Server: ServerService;
     /** The servers the app lists. */
     readonly Servers: ServersService;
@@ -14092,7 +14092,7 @@ interface AppServices {
     readonly Sessions: SessionsService;
     /** The server's model catalog. */
     readonly Models: ModelsService;
-    /** The OpenCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. */
+    /** The QuantumCode server this window works with: the server of the session or draft it shows, so a panel in a tab from another server talks to that server. A path that starts with `local:` goes to the app's own server. In the app half, the app's own server. */
     readonly Server: ServerService;
     /** The servers the app lists. */
     readonly Servers: ServersService;

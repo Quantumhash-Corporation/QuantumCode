@@ -323,7 +323,7 @@ export function perToken(value: number) {
   return Money.USDPerMillionTokens.make(Math.round(value * 1e12) / 1e6)
 }
 
-/** Gateway decimal prices per token, converted to OpenCode's price per million without float noise. */
+/** Gateway decimal prices per token, converted to QuantumCode's price per million without float noise. */
 export function pricing(
   value:
     | {

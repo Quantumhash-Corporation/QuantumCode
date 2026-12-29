@@ -238,7 +238,7 @@ describe("WebSearchTool registration", () => {
           fields: [
             {
               key: "choice",
-              description: "Allow OpenCode to search the web for up-to-date information?",
+              description: "Allow QuantumCode to search the web for up-to-date information?",
               type: "string",
               required: true,
               custom: false,
@@ -508,7 +508,7 @@ describe("WebSearchTool registration", () => {
       yield* fixture.websearch.transform((editor) =>
         editor.add({
           id: WebSearch.ID.make("opencode"),
-          name: "OpenCode Web Search",
+          name: "QuantumCode Web Search",
           execute: () => Effect.fail(fixture.error),
         }),
       )
@@ -520,7 +520,7 @@ describe("WebSearchTool registration", () => {
             provider: "opencode",
             status: 402,
             message:
-              "OpenCode Web Search requires payment (HTTP 402). Check workspace credits in Console → Settings → Billing or choose another websearch.provider.",
+              "QuantumCode Web Search requires payment (HTTP 402). Check workspace credits in Console → Settings → Billing or choose another websearch.provider.",
           },
           { provider: "exa", status: 403, message: "Web search request failed (HTTP 403)" },
           { provider: "exa", status: 429, message: "Web search rate limited (HTTP 429)" },

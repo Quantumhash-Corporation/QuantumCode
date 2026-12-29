@@ -12,11 +12,11 @@ import { bytesToBase64 } from "@opencode/util/base64"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { AbsolutePath, Identity, Location } from "../src/effect"
 import { EffectSdk } from "../src/internal/effect"
-import { OpenCodeWorkerd } from "../src/effect/workerd"
+import { QuantumCodeWorkerd } from "../src/effect/workerd"
 import { Deferred, Effect, Fiber, Latch, Layer, Option, Queue, Schedule, Stream } from "effect"
 import { testEffect } from "../../core/test/lib/effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
-import type { OpenCodeEvent } from "../src/effect"
+import type { QuantumCodeEvent } from "../src/effect"
 import { languageModel } from "../../ai/test/lib/model"
 
 const it = testEffect(Layer.empty)
@@ -44,7 +44,7 @@ const location = (fixture: Fixture) =>
 // Activation imports the plugins and their provider packages: well under 1s locally, past 3s on a loaded CI runner.
 // It reads again after each event the host publishes, so it waits on activation's own updates rather than a poll.
 const loaded = <A, E, R>(
-  opencode: { readonly events: { readonly subscribe: () => Stream.Stream<OpenCodeEvent, unknown> } },
+  opencode: { readonly events: { readonly subscribe: () => Stream.Stream<QuantumCodeEvent, unknown> } },
   read: Effect.Effect<A, E, R>,
   ready: (value: A) => boolean,
 ) =>
@@ -189,11 +189,11 @@ pluginTest("seeds host plugins from CreateOptions and loads delayed model plugin
   ),
 )
 
-pluginTest("OpenCodeWorkerd seeds plugins before cold model resolution", () =>
+pluginTest("QuantumCodeWorkerd seeds plugins before cold model resolution", () =>
   withEmbedded("opencode-workerd-seeded-plugin-", (fixture) =>
     Effect.gen(function* () {
       const answered = yield* Deferred.make<void>()
-      const opencode = yield* OpenCodeWorkerd.create({
+      const opencode = yield* QuantumCodeWorkerd.create({
         storage: makeDurableObjectStorage(),
         models: { fetch: false },
         config: { model: "workerd-seeded/fictional-chat" },
@@ -244,7 +244,7 @@ it.live(
   () =>
     withEmbedded("opencode-embedded-", (fixture) =>
       Effect.gen(function* () {
-        const opencode = yield* fixture.sdk.OpenCode.create({ events: { persist: true } })
+        const opencode = yield* fixture.sdk.QuantumCode.create({ events: { persist: true } })
         const id = sessionID(fixture)
         const model = fixture.sdk.Model.Ref.make({
           id: fixture.sdk.Model.ID.make("embedded"),
@@ -360,7 +360,7 @@ it.live(
 pluginTest("embedded client exposes plugin-backed web search", () =>
   withEmbedded("opencode-embedded-websearch-", (fixture) =>
     Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.create()
+      const opencode = yield* fixture.sdk.QuantumCode.create()
       const providerID = fixture.sdk.WebSearch.ID.make("embedded-websearch")
       yield* opencode.plugin({
         id: `embedded-websearch-${crypto.randomUUID()}`,
@@ -397,10 +397,10 @@ it.live(
   () =>
     withEmbedded("opencode-embedded-events-", (fixture) =>
       Effect.gen(function* () {
-        const opencode = yield* fixture.sdk.OpenCode.create()
+        const opencode = yield* fixture.sdk.QuantumCode.create()
         const id = sessionID(fixture)
         const connected = yield* Latch.make(false)
-        const prompted = yield* Deferred.make<Extract<OpenCodeEvent, { type: "session.inbox.delivered" }>>()
+        const prompted = yield* Deferred.make<Extract<QuantumCodeEvent, { type: "session.inbox.delivered" }>>()
 
         yield* opencode.events.subscribe().pipe(
           Stream.runForEach((event) =>
@@ -431,15 +431,15 @@ it.live(
   () =>
     withEmbedded("opencode-embedded-hosts-", (fixture) =>
       Effect.gen(function* () {
-        const first = yield* fixture.sdk.OpenCode.create()
-        const second = yield* fixture.sdk.OpenCode.create()
+        const first = yield* fixture.sdk.QuantumCode.create()
+        const second = yield* fixture.sdk.QuantumCode.create()
         const id = sessionID(fixture)
         const firstReady = yield* Latch.make(false)
         const secondReady = yield* Latch.make(false)
         const firstEvent = yield* Latch.make(false)
         const secondEvent = yield* Latch.make(false)
         const observe = (ready: Latch.Latch, event: Latch.Latch) =>
-          Stream.runForEach((notification: OpenCodeEvent) =>
+          Stream.runForEach((notification: QuantumCodeEvent) =>
             notification.type === "server.connected"
               ? ready.open
               : notification.type === "session.agent.selected" && notification.data.sessionID === id
@@ -464,10 +464,10 @@ it.live("embedded client is available as a Layer service", () =>
   withEmbedded("opencode-embedded-layer-", (fixture) => {
     const id = sessionID(fixture)
     return Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.Service
+      const opencode = yield* fixture.sdk.QuantumCode.Service
       const created = yield* opencode.sessions.create({ id, location: location(fixture) })
       expect(created.id).toBe(id)
-    }).pipe(Effect.provide(fixture.sdk.OpenCode.layer()))
+    }).pipe(Effect.provide(fixture.sdk.QuantumCode.layer()))
   }),
 )
 
@@ -490,7 +490,7 @@ it.live("configures workspace providers through the SDK facade", () =>
           return Effect.void
         },
       })
-      const opencode = yield* fixture.sdk.OpenCode.create({ workspaceProviders: { fake: driver } })
+      const opencode = yield* fixture.sdk.QuantumCode.create({ workspaceProviders: { fake: driver } })
       const requestedID = fixture.sdk.Workspace.ID.create()
       const workspaceID = yield* opencode.workspace.create({ id: requestedID, provider: "fake" })
 
@@ -713,14 +713,14 @@ it.live(
 it.live("preserves unknown workspace provider errors", () =>
   withEmbedded("opencode-embedded-workspace-provider-", (fixture) =>
     Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.create()
+      const opencode = yield* fixture.sdk.QuantumCode.create()
       const error = yield* opencode.workspace.create({ provider: "missing" }).pipe(Effect.flip)
       expect(error).toEqual(new WorkspaceDriver.ProviderNotFound({ provider: "missing" }))
     }),
   ),
 )
 
-it.live("OpenCodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identity for WorkspaceDriver", () =>
+it.live("QuantumCodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identity for WorkspaceDriver", () =>
   Effect.gen(function* () {
     const storage = makeDurableObjectStorage()
     const memory = makeMemoryDriver()
@@ -737,7 +737,7 @@ it.live("OpenCodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identi
       destroy: () => Effect.void,
     })
 
-    const opencode = yield* OpenCodeWorkerd.create({
+    const opencode = yield* QuantumCodeWorkerd.create({
       storage,
       models: { fetch: false },
       workspaceProviders: { sandbox: driver },
@@ -766,25 +766,25 @@ it.live("OpenCodeWorkerd exposes alarm(), workspace.attach, and KV-backed Identi
     expect(yield* opencode.workspace.suspendIdle()).toEqual([])
     expect(suspended).toEqual([])
 
-    // Promise OpenCodeWorkerd also exposes alarm(): Promise<void> and Symbol.asyncDispose.
+    // Promise QuantumCodeWorkerd also exposes alarm(): Promise<void> and Symbol.asyncDispose.
     yield* Effect.promise(async () => {
-      const { OpenCodeWorkerd } = await import("../src/workerd")
-      await using sdk = await OpenCodeWorkerd.create({ storage: makeDurableObjectStorage(), models: { fetch: false } })
+      const { QuantumCodeWorkerd } = await import("../src/workerd")
+      await using sdk = await QuantumCodeWorkerd.create({ storage: makeDurableObjectStorage(), models: { fetch: false } })
       await sdk.alarm()
     })
   }),
 )
 
 it.live(
-  "OpenCodeWorkerd wires options.image for prompt attachment normalization in Effect and Promise entrypoints",
+  "QuantumCodeWorkerd wires options.image for prompt attachment normalization in Effect and Promise entrypoints",
   () =>
     Effect.gen(function* () {
       const inputBytes = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])
       const resizedBytes = new Uint8Array([255, 216, 255, 224])
       const dataUri = `data:image/png;base64,${bytesToBase64(inputBytes)}`
 
-      const effectSeen: OpenCodeWorkerd.ImageResizerInput[] = []
-      const effectSdk = yield* OpenCodeWorkerd.create({
+      const effectSeen: QuantumCodeWorkerd.ImageResizerInput[] = []
+      const effectSdk = yield* QuantumCodeWorkerd.create({
         storage: makeDurableObjectStorage(),
         models: { fetch: false },
         config: { media: { image: { max_width: 1_024 } } },
@@ -814,9 +814,9 @@ it.live(
       })
 
       yield* Effect.promise(async () => {
-        const { OpenCodeWorkerd } = await import("../src/workerd")
-        const promiseSeen: OpenCodeWorkerd.ImageResizerInput[] = []
-        await using sdk = await OpenCodeWorkerd.create({
+        const { QuantumCodeWorkerd } = await import("../src/workerd")
+        const promiseSeen: QuantumCodeWorkerd.ImageResizerInput[] = []
+        await using sdk = await QuantumCodeWorkerd.create({
           storage: makeDurableObjectStorage(),
           models: { fetch: false },
           config: { media: { image: { max_height: 768 } } },
@@ -850,7 +850,7 @@ it.live(
 pluginTest("embedded host runs scheduled automations", () =>
   withEmbedded("opencode-embedded-automation-", (fixture) =>
     Effect.gen(function* () {
-      const opencode = yield* fixture.sdk.OpenCode.create()
+      const opencode = yield* fixture.sdk.QuantumCode.create()
       const session = yield* opencode.sessions.create({ location: location(fixture) })
       const created = yield* opencode.experimental.automation.create({
         sessionID: session.id,

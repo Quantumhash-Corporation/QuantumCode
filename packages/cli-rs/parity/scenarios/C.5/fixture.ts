@@ -30,8 +30,8 @@ export const integrations = [
   },
   {
     id: "opencode-go",
-    name: "OpenCode Go",
-    methods: [{ type: "key", label: "OpenCode Go key" }],
+    name: "QuantumCode Go",
+    methods: [{ type: "key", label: "QuantumCode Go key" }],
     connections: [],
   },
   {

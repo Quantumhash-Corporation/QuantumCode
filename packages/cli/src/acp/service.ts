@@ -1,4 +1,4 @@
-import type { OpenCodeClient } from "@opencode/client/effect"
+import type { QuantumCodeClient } from "@opencode/client/effect"
 import { Project } from "@opencode/schema/project"
 import { AbsolutePath } from "@opencode/schema/schema"
 import { Session } from "@opencode/schema/session"
@@ -69,7 +69,7 @@ export interface Interface {
 }
 
 export function make(input: {
-  readonly client: OpenCodeClient
+  readonly client: QuantumCodeClient
   readonly connection: ACPConnection.Interface
   readonly catalog: ACPCatalog.Interface
   readonly sessions: ACPSessions.Interface

@@ -1,6 +1,6 @@
-export * as OpenCode from "./opencode"
+export * as QuantumCode from "./opencode"
 
-import type { OpenCodeClient } from "@opencode/client"
+import type { QuantumCodeClient } from "@opencode/client"
 import type { Plugin } from "@opencode/plugin"
 import type { Session } from "@opencode/schema/session"
 import type { EmbeddedHost } from "./internal/host"
@@ -25,14 +25,14 @@ export interface CreateOptions
   readonly instances?: InstanceOptions
 }
 
-export type Interface = Omit<OpenCodeClient, "plugin" | "session" | "event"> & {
+export type Interface = Omit<QuantumCodeClient, "plugin" | "session" | "event"> & {
   /** @deprecated Use `sessions`. Removed in the next minor. */
-  readonly session: OpenCodeClient["session"]
+  readonly session: QuantumCodeClient["session"]
   /** @deprecated Use `events`. Removed in the next minor. */
-  readonly event: OpenCodeClient["event"]
-  readonly sessions: OpenCodeClient["session"]
-  readonly events: OpenCodeClient["event"]
-  readonly plugin: ((plugin: Plugin.Plugin) => Promise<void>) & OpenCodeClient["plugin"]
+  readonly event: QuantumCodeClient["event"]
+  readonly sessions: QuantumCodeClient["session"]
+  readonly events: QuantumCodeClient["event"]
+  readonly plugin: ((plugin: Plugin.Plugin) => Promise<void>) & QuantumCodeClient["plugin"]
   readonly close: () => Promise<void>
   readonly [Symbol.asyncDispose]: () => Promise<void>
 }

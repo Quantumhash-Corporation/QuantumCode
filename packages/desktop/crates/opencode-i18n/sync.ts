@@ -1,4 +1,4 @@
-// Copies OpenCode Desktop's catalogs into locales/official, one JSON file per locale, and its
+// Copies QuantumCode Desktop's catalogs into locales/official, one JSON file per locale, and its
 // locale list into locales/locales.json. Run it from this folder with a checkout of the opencode
 // repository (with its dependencies installed):
 //

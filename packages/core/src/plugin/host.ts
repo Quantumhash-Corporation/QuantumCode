@@ -361,14 +361,14 @@ export const makeFactory = Effect.fn("PluginHost.makeFactory")(function* (plugin
             sessionID: session.id,
             directory: session.location.directory,
             time: yield* Clock.currentTimeMillis,
-            title: input.title ?? (session.title || "OpenCode"),
+            title: input.title ?? (session.title || "QuantumCode"),
             body: input.body,
             data: {},
             attention: input.attention ?? false,
           }
           const event = yield* hooks.trigger("push", "send", { ...notification, skip: false })
           if (event.skip) return
-          // Only these fields are the hook's to change, as for OpenCode's own notifications.
+          // Only these fields are the hook's to change, as for QuantumCode's own notifications.
           yield* pushSender.send({
             ...notification,
             title: event.title,
@@ -378,6 +378,23 @@ export const makeFactory = Effect.fn("PluginHost.makeFactory")(function* (plugin
           })
         }),
         clear: (ids) => Clock.currentTimeMillis.pipe(Effect.flatMap((time) => pushSender.clear(ids, time))),
+      },
+      project: {
+        instructions: {
+          entry: {
+            list: Effect.fn(function* (input) {
+              return yield* instructionEntries.listProject(input.projectID)
+            }),
+            put: Effect.fn(function* (input) {
+              const key = yield* Schema.decodeUnknownEffect(InstructionEntry.Key)(input.key)
+              yield* instructionEntries.putProject({ ...input, key })
+            }),
+            remove: Effect.fn(function* (input) {
+              const key = yield* Schema.decodeUnknownEffect(InstructionEntry.Key)(input.key)
+              yield* instructionEntries.removeProject({ ...input, key })
+            }),
+          },
+        },
       },
     },
     generate: {

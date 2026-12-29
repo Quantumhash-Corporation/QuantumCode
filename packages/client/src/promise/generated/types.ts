@@ -5095,6 +5095,22 @@ export type ProjectUpdateInput = {
 
 export type ProjectUpdateOutput = Project
 
+export type ExperimentalProjectInstructionsEntryListInput = { readonly projectID: string }
+
+export type ExperimentalProjectInstructionsEntryListOutput = { data: Array<InstructionEntryInfo> }["data"]
+
+export type ExperimentalProjectInstructionsEntryPutInput = {
+  readonly projectID: string
+  readonly key: string
+  readonly value: JsonValue
+}
+
+export type ExperimentalProjectInstructionsEntryPutOutput = void
+
+export type ExperimentalProjectInstructionsEntryRemoveInput = { readonly projectID: string; readonly key: string }
+
+export type ExperimentalProjectInstructionsEntryRemoveOutput = void
+
 export type FormListInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
 
 export type FormListOutput = { location: LocationPublicRef; data: Array<FormInfo> }

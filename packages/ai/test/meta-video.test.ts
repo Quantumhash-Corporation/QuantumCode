@@ -70,7 +70,7 @@ describe("ai.video.start / Meta", () => {
     }).pipe(Effect.provide(layer(() => Effect.die("an unsupported request reached the network")))),
   )
 
-  it.effect("starts from OpenCode's create answer, which carries only the id and status", () =>
+  it.effect("starts from QuantumCode's create answer, which carries only the id and status", () =>
     Effect.gen(function* () {
       const job = yield* ai.video.start({ model, prompt: "x" })
       expect(job).toEqual({ id })
@@ -97,7 +97,7 @@ describe("ai.video.status / result / Meta", () => {
     }),
   )
 
-  it.effect("downloads the content path with the API key and reads OpenCode's billing as the cost", () =>
+  it.effect("downloads the content path with the API key and reads QuantumCode's billing as the cost", () =>
     Effect.gen(function* () {
       const calls: Array<Call> = []
       const gateway = Meta.meta({ apiKey: "zen", baseURL: "https://opencode.test/inference/meta/v1" }).video(

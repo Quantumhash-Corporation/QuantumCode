@@ -217,7 +217,7 @@ export default function Home() {
       <JsonLd data={websiteData(tag(language.locale()))} />
       <JsonLd
         data={softwareData({
-          name: "OpenCode",
+          name: "QuantumCode",
           description: description(),
           path: language.route("/"),
           image: ogImage("/").src,
@@ -842,7 +842,7 @@ function AgentIcon() {
 
 // For the agent action above the carousel: the Terminal section of the download page's Markdown lists every
 // install command.
-const agentPrompt = `Install the OpenCode terminal app on this machine. Follow the Download section of https://opencode.ai/terminal.md and pick the method that fits this system (for example \`${installs[0].command}\`), then run \`opencode --version\` to check that it works.`
+const agentPrompt = `Install the QuantumCode terminal app on this machine. Follow the Download section of https://opencode.ai/terminal.md and pick the method that fits this system (for example \`${installs[0].command}\`), then run \`opencode --version\` to check that it works.`
 
 function CopyIcon() {
   return (
@@ -1139,7 +1139,7 @@ function GetStarted() {
                   {"\n\n"}
                   <span data-slot="output">Select model</span>
                   {"\n"}
-                  <span data-slot="output">OpenCode</span>
+                  <span data-slot="output">QuantumCode</span>
                   <For each={content().freeModels}>
                     {(model, index) => (
                       <>
@@ -1192,7 +1192,7 @@ function GetStarted() {
 
 /**
  * "Bring your own subs", before "Bring your own tools": log in with a subscription you have, or use
- * an OpenCode plan (lib/byos.ts). Laid out like that section, and the logos are its grid's tiles
+ * an QuantumCode plan (lib/byos.ts). Laid out like that section, and the logos are its grid's tiles
  * (logos only, the names as tooltips), so they arrive with the same entrance. Settings ›
  * Subscriptions style explores three arrangements; every one renders in development and the
  * section's data-style (set before first paint for a saved value) shows one; production renders only
@@ -1251,7 +1251,7 @@ function BringYourOwnSubs() {
           <div data-slot="grid">{providers()}</div>
         </Show>
 
-        {/* "split": your subscriptions beside the models in OpenCode's plans. */}
+        {/* "split": your subscriptions beside the models in QuantumCode's plans. */}
         <Show when={import.meta.env.DEV || siteSettings.subsStyle === "split"}>
           <div data-slot="split">
             <div>
@@ -1299,7 +1299,7 @@ function BringYourOwnSubs() {
           </div>
         </Show>
 
-        {/* A, B and C: showing that OpenCode works with nearly every subscription, provider and model. */}
+        {/* A, B and C: showing that QuantumCode works with nearly every subscription, provider and model. */}
         <Show
           when={
             import.meta.env.DEV ||

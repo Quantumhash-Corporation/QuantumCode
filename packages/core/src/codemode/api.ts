@@ -7,7 +7,7 @@ export interface Interface {
   readonly fetch: (request: Request) => Effect.Effect<Response, Error>
 }
 
-/** Sends a Code Mode `opencode://` request to this process's OpenCode API. The server provides the real one. */
+/** Sends a Code Mode `opencode://` request to this process's QuantumCode API. The server provides the real one. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/CodeModeApi") {}
 
 export const unavailable: Interface = {
@@ -25,7 +25,7 @@ export const node = makeGlobalNode({
 export const origin = "http://opencode.local"
 
 /**
- * Curated OpenCode API endpoints exposed to `opencode://` and documented in `skill://opencode/api.md`, as
+ * Curated QuantumCode API endpoints exposed to `opencode://` and documented in `skill://opencode/api.md`, as
  * `METHOD /path`. A trailing `*` matches the path itself or any child segment; `/*` matches only child segments.
  * Anything not listed, including new routes, stays out until it is added here.
  */
@@ -63,6 +63,7 @@ export const allowed = [
   // Where the session is: location, projects, worktrees and version control.
   "* /api/location*",
   "* /api/project*",
+  "* /api/experimental/project*",
   "* /api/worktree*",
   "* /api/vcs*",
   // What's available.
@@ -126,7 +127,7 @@ function matches(method: string, target: string, template: boolean) {
 }
 
 export function disallowed(method: string, route: string) {
-  return `opencode:// does not expose ${method} ${route}. It only exposes a curated subset of the OpenCode API (see skill://opencode/api.md); use a built-in tool instead.`
+  return `opencode:// does not expose ${method} ${route}. It only exposes a curated subset of the QuantumCode API (see skill://opencode/api.md); use a built-in tool instead.`
 }
 
 // RFC 3986 unreserved characters (`A-Z`, `a-z`, `0-9`, `-`, `.`, `_`, `~`). `encodeURIComponent` never encodes them,

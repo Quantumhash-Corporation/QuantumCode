@@ -427,7 +427,7 @@ describe("SessionModelRequest project header fallback", () => {
     }),
   )
 
-  it.effect("ignores OpenCode internal data, config, cache, state, and tmp paths", () =>
+  it.effect("ignores QuantumCode internal data, config, cache, state, and tmp paths", () =>
     Effect.gen(function* () {
       const global = yield* Global.Service
       const root = AbsolutePath.make(global.home)

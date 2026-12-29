@@ -39,9 +39,9 @@ function desktopTarget(name: string, extraArgs: string[] = []) {
 
 export default bench({
   targets: {
-    desktop: desktopTarget("OpenCode (Rune), busy fixture"),
+    desktop: desktopTarget("QuantumCode (Rune), busy fixture"),
     // Sidebar resize requires vertical/side-tab layout (`TabLayout::has_sidebar`).
-    "desktop-side": desktopTarget("OpenCode (Rune), busy fixture (side tabs)", ["--tab-layout", "vertical"]),
+    "desktop-side": desktopTarget("QuantumCode (Rune), busy fixture (side tabs)", ["--tab-layout", "vertical"]),
   },
   setupKey() {
     // Runs before Strobe spawns the native app, while avoiding disk I/O during module import or `strobe plan`.

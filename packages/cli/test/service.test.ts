@@ -320,12 +320,12 @@ test.skipIf(reservedPort === undefined)("port owner names the range Windows rese
   expect(await run(PortOwner.reserved(listener.port ?? 0, "127.0.0.1", "10 seconds"))).toBeUndefined()
 })
 
-test.skipIf(process.platform !== "win32")("port owner remedy names the OpenCode process to end on Windows", () => {
+test.skipIf(process.platform !== "win32")("port owner remedy names the QuantumCode process to end on Windows", () => {
   expect(PortOwner.remedy("PID 20788 (opencode-cli.exe)")).toContain("taskkill /PID 20788 /F")
-  expect(PortOwner.remedy("PID 20788 (opencode-cli.exe)")).toStartWith("It is likely an OpenCode process")
-  expect(PortOwner.remedy("PID 20788 (bun.exe)")).toStartWith("If it is an OpenCode process")
+  expect(PortOwner.remedy("PID 20788 (opencode-cli.exe)")).toStartWith("It is likely an QuantumCode process")
+  expect(PortOwner.remedy("PID 20788 (bun.exe)")).toStartWith("If it is an QuantumCode process")
   expect(PortOwner.remedy("PID 20788 (bun.exe)")).toContain("taskkill /PID 20788 /F")
-  expect(PortOwner.remedy("PID 20788")).toStartWith("If it is an OpenCode process")
+  expect(PortOwner.remedy("PID 20788")).toStartWith("If it is an QuantumCode process")
   expect(PortOwner.remedy("PID 20788")).toContain("taskkill /PID 20788 /F")
   expect(PortOwner.remedy(undefined)).toContain("opencode-cli.exe or bun.exe in Task Manager")
   expect(PortOwner.remedy("PID 4 (System)")).toBe(

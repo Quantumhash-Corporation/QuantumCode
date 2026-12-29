@@ -3,15 +3,15 @@ import type { LegalDocumentContent } from "~/lib/legal"
 export const refundPolicy: LegalDocumentContent = {
   path: "/legal/refund-policy",
   title: "Refund Policy",
-  metaTitle: "OpenCode | Refund Policy for Go and OpenCode Models",
+  metaTitle: "QuantumCode | Refund Policy for Go and QuantumCode Models",
   effective: "Effective date: Nov 25, 2026",
   description:
-    "When you can get a refund for OpenCode Go subscriptions and OpenCode Models credits, how to ask for one, how to cancel and how refunds are paid.",
+    "When you can get a refund for OpenCode Go subscriptions and QuantumCode Models credits, how to ask for one, how to cancel and how refunds are paid.",
   body: [
     [
       "p",
       {},
-      "This policy covers payments to Anomaly Innovations, Inc. for OpenCode Go subscriptions and OpenCode Models credits.",
+      "This policy covers payments to Anomaly Innovations, Inc. for OpenCode Go subscriptions and QuantumCode Models credits.",
     ],
     ["h2", { id: "requesting-a-refund" }, "Requesting a refund"],
     [
@@ -39,7 +39,7 @@ export const refundPolicy: LegalDocumentContent = {
       ["a", { href: "#your-legal-rights" }, "Your legal rights"],
       ").",
     ],
-    ["h2", { id: "opencode-models-credits" }, "OpenCode Models credits"],
+    ["h2", { id: "opencode-models-credits" }, "QuantumCode Models credits"],
     [
       "p",
       {},

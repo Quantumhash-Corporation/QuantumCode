@@ -234,7 +234,7 @@ async function main(): Promise<void> {
       }
       const artifact = process.arch === "arm64" ? "windows-arm64" : "windows-x64"
       const receipt = JSON.stringify({
-        app: "OpenCode Dev",
+        app: "QuantumCode Dev",
         artifact,
         channel: "dev",
         method: "direct",

@@ -5,7 +5,7 @@ import {
   isInvalidRequestError,
   isMachineNotFoundError,
   isServiceUnavailableError,
-  OpenCode,
+  QuantumCode,
 } from "@opencode/client"
 import { Identity } from "@opencode/core/machine/identity"
 import { Machine } from "@opencode/core/machine/index"
@@ -49,7 +49,7 @@ const start = Effect.fnUntraced(function* (machines: boolean) {
   return {
     base,
     link,
-    api: OpenCode.make({ baseUrl: base, headers: { authorization } }),
+    api: QuantumCode.make({ baseUrl: base, headers: { authorization } }),
   }
 })
 

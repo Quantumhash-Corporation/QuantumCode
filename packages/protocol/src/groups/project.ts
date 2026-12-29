@@ -1,6 +1,7 @@
 import { Project } from "@opencode/schema/project"
+import { InstructionEntry } from "@opencode/schema/instruction-entry"
 import { Schema, SchemaGetter, Struct } from "effect"
-import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
+import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ProjectNotFoundError } from "../errors.js"
 
 const root = "/api/project"
@@ -40,6 +41,60 @@ export const ProjectGroup = HttpApiGroup.make("server.project")
         identifier: "project.update",
         summary: "Update project",
         description: "Update the project canonical directory, display metadata, and workspace commands.",
+      }),
+    ),
+  )
+  .add(
+    HttpApiEndpoint.get(
+      "project.instructions.entry.list",
+      "/api/experimental/project/:projectID/instructions/entries",
+      {
+        params: { projectID: Project.ID },
+        success: Schema.Struct({ data: Schema.Array(InstructionEntry.Info) }),
+        error: ProjectNotFoundError,
+      },
+    ).annotateMerge(
+      OpenApi.annotations({
+        identifier: "experimental.project.instructions.entry.list",
+        summary: "List project instruction entries",
+        description: "List project-scoped instruction entries. Loaded by every session in the project.",
+      }),
+    ),
+  )
+  .add(
+    HttpApiEndpoint.put(
+      "project.instructions.entry.put",
+      "/api/experimental/project/:projectID/instructions/entries/:key",
+      {
+        params: { projectID: Project.ID, key: InstructionEntry.Key },
+        payload: Schema.Struct({ value: Schema.Json }),
+        success: HttpApiSchema.NoContent,
+        error: [ProjectNotFoundError, InstructionEntry.ValueTooLargeError],
+      },
+    ).annotateMerge(
+      OpenApi.annotations({
+        identifier: "experimental.project.instructions.entry.put",
+        summary: "Put project instruction entry",
+        description:
+          "Attach or replace one project-scoped instruction entry. Updates reach active sessions at the next step boundary.",
+      }),
+    ),
+  )
+  .add(
+    HttpApiEndpoint.delete(
+      "project.instructions.entry.remove",
+      "/api/experimental/project/:projectID/instructions/entries/:key",
+      {
+        params: { projectID: Project.ID, key: InstructionEntry.Key },
+        success: HttpApiSchema.NoContent,
+        error: ProjectNotFoundError,
+      },
+    ).annotateMerge(
+      OpenApi.annotations({
+        identifier: "experimental.project.instructions.entry.remove",
+        summary: "Remove project instruction entry",
+        description:
+          "Remove one project-scoped instruction entry. The removal is announced to all sessions in the project at the next step boundary.",
       }),
     ),
   )

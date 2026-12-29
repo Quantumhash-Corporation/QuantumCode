@@ -6,14 +6,14 @@ import { OpenAI } from "../../src/providers/openai.js"
 import { OpenAIDecisions } from "../../src/protocols/openai-decisions.js"
 import { SystemOne } from "../../src/protocols/system-one.js"
 import { Provider } from "../../src/provider.js"
-import { OpenCode, opencode } from "../../src/providers/opencode.js"
+import { QuantumCode, opencode } from "../../src/providers/opencode.js"
 import { it } from "../lib/effect.js"
 import { dynamicResponse, observe, type Call } from "../lib/http.js"
 
 const provider = opencode({ apiKey: "opencode-key" })
 const text = (model: ReturnType<typeof provider.model>) => ai.generate({ model, prompt: "Say hello." })
 
-describe("OpenCode", () => {
+describe("QuantumCode", () => {
   test("a bundled model gets its models.dev definition unless the caller defines it", () => {
     const bundled = provider.model("claude-opus-5-5")
     expect(bundled.api.name).toBe("messages")
@@ -113,7 +113,7 @@ describe("OpenCode", () => {
       "kimi-k3",
       "new-model",
     ] as const) {
-      const fromPath = OpenCode.model(id, settings)
+      const fromPath = QuantumCode.model(id, settings)
       const fromProvider = opencode(settings).model(id)
       expect(fromPath.api.name).toBe(fromProvider.api.name)
       expect(fromPath.api.baseURL).toBe(fromProvider.api.baseURL)
@@ -122,7 +122,7 @@ describe("OpenCode", () => {
       expect(fromPath.capabilities).toEqual(fromProvider.capabilities)
       expect(fromPath.options).toEqual(fromProvider.options)
     }
-    expect(OpenCode.model("claude-opus-5-5", { apiKey: "opencode-key", custom: true }).options?.native).toEqual({
+    expect(QuantumCode.model("claude-opus-5-5", { apiKey: "opencode-key", custom: true }).options?.native).toEqual({
       custom: true,
     })
   })

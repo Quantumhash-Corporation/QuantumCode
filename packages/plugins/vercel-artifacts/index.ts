@@ -241,7 +241,7 @@ export default Plugin.define({
   },
 })
 
-/** Extensions Vercel already serves with the right Content-Type. Others get the type OpenCode detected. */
+/** Extensions Vercel already serves with the right Content-Type. Others get the type QuantumCode detected. */
 const known = /\.(html?|css|m?js|json|map|txt|xml|svg|png|jpe?g|gif|webp|avif|ico|woff2?|wasm|pdf|mp4|webm)$/i
 
 /** Readable and stable: the prefix, the title when it was created, and a hash of the artifact ID. */

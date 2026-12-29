@@ -1104,7 +1104,7 @@ describe("Code Mode scripts across a graceful restart", () => {
 
   // A planned update hands the script to a server of another version, which resumes it: only the run state format and
   // the program's own engine build decide whether a snapshot resumes.
-  it.live("resumes a script saved by the previous OpenCode version", () =>
+  it.live("resumes a script saved by the previous QuantumCode version", () =>
     Effect.gen(function* () {
       const built = yield* world
       const gate = yield* Deferred.make<void>()
@@ -1408,7 +1408,7 @@ describe("Code Mode scripts across a graceful restart", () => {
       const gate = yield* Deferred.make<void>()
       const { tool, session, calls, store } = yield* bootScript(built, gate)
       const runID = calls[0]!.runID
-      // Builds before the run state format saved their OpenCode version in its place.
+      // Builds before the run state format saved their QuantumCode version in its place.
       const saved = Option.getOrThrow(yield* store.read(runID))
       yield* store.write(runID, { ...saved.header, fingerprint: "1.0.0" }, saved.bytes).pipe(Effect.orDie)
       const { app, sessions } = yield* bootNext(built, session, tool)

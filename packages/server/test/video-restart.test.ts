@@ -1,7 +1,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@opencode/client"
+import { QuantumCode } from "@opencode/client"
 import { Agent } from "@opencode/core/agent"
 import { Environment } from "@opencode/core/environment/index"
 import { Generate } from "@opencode/core/generate"
@@ -70,7 +70,7 @@ it.live("resumes a running video job in ServerProcess.start with the route servi
         const { handler, context } = yield* ServerFetch.makeWithContext(options, {
           overrides: [Generate.node.replace(generate)],
         })
-        const client = OpenCode.make({
+        const client = QuantumCode.make({
           baseUrl: "http://opencode.local",
           fetch: Object.assign(
             (input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)),
@@ -133,7 +133,7 @@ it.live("resumes a running video job in ServerProcess.start with the route servi
       },
       { onListen: () => Effect.succeed(Effect.void) },
     )
-    const api = OpenCode.make({
+    const api = QuantumCode.make({
       baseUrl: HttpServer.formatAddress(server.address),
       headers: { authorization: `Basic ${btoa("opencode:secret")}` },
     })

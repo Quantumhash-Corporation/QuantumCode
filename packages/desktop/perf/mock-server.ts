@@ -1,4 +1,4 @@
-// Lightweight deterministic Bun HTTP + SSE server implementing the minimal OpenCode v2 API for
+// Lightweight deterministic Bun HTTP + SSE server implementing the minimal QuantumCode v2 API for
 // `streaming.bench.ts` (and compatible with `launch.bench.ts`'s `OPENCODE_LAUNCH_FIXTURE` CLI).
 //
 // Never listens on port 4096 (the desktop app's default address). Enforces HTTP Basic auth

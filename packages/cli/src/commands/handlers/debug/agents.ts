@@ -1,6 +1,6 @@
 import { EOL } from "os"
 import { Effect } from "effect"
-import { OpenCode } from "@opencode/client"
+import { QuantumCode } from "@opencode/client"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 import { Service } from "@opencode/client/effect/service"
@@ -12,7 +12,7 @@ export default Runtime.handler(
   Effect.fn("cli.debug.agents")(
     function* () {
       const { endpoint } = yield* ServerConnection.resolve()
-      const client = OpenCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) })
+      const client = QuantumCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) })
       yield* waitForPlugins(client, process.cwd())
       const response = yield* Effect.promise(() => client.agent.list({ location: { directory: process.cwd() } }))
       process.stdout.write(

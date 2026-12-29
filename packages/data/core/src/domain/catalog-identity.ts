@@ -93,7 +93,7 @@ export function catalogIdentity(value: unknown): CatalogLabs {
       })
     })
   })
-  if (offerings.size === 0) throw new Error("Model catalog has no canonical OpenCode offerings")
+  if (offerings.size === 0) throw new Error("Model catalog has no canonical QuantumCode offerings")
 
   return {
     offerings,

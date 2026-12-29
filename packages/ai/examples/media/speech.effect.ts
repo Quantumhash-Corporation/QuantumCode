@@ -8,12 +8,12 @@ const model = openai().speech("gpt-4o-mini-tts")
 export const program = Effect.gen(function* () {
   const response = yield* ai.speech.generate({
     model,
-    text: "Hello from OpenCode.",
+    text: "Hello from QuantumCode.",
     voice: "coral",
     format: "mp3",
     instructions: "Warm and unhurried.",
   })
-  const received = yield* ai.speech.stream({ model, text: "Hello from OpenCode.", voice: "coral", format: "pcm" }).pipe(
+  const received = yield* ai.speech.stream({ model, text: "Hello from QuantumCode.", voice: "coral", format: "pcm" }).pipe(
     Stream.runFold(
       () => 0,
       (total, event) => (event.type === "audio-delta" ? total + event.chunk.byteLength : total),

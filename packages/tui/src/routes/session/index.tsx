@@ -821,7 +821,7 @@ export function Session(props: {
   onCleanup(() => {
     sessionDisposed = true
   })
-  // Restore the prompt when the free allowance, an OpenCode Go limit or Go's standing stops it, and offer OpenCode Go on
+  // Restore the prompt when the free allowance, an QuantumCode Go limit or Go's standing stops it, and offer QuantumCode Go on
   // the first free allowance hit in a day.
   onCleanup(
     data.on("session.step.failed", async (event) => {
@@ -3219,14 +3219,14 @@ function QueuedPromptDock(props: { prompts: { id: string; text: string }[]; onOp
   )
 }
 
-// OpenCode Console jitters a free-tier refusal's retry-after on purpose, so it is not a reset time to show.
+// QuantumCode Console jitters a free-tier refusal's retry-after on purpose, so it is not a reset time to show.
 function FreeLimitNotice() {
   const theme = useTheme()
   return (
     <box paddingLeft={3} flexDirection="column">
       <text fg={theme.text.muted}>You've used today's free messages.</text>
       <text fg={theme.text.muted}>
-        Upgrade to OpenCode Go → <span style={{ fg: theme.text.base }}>/connect</span> · Switch model →{" "}
+        Upgrade to QuantumCode Go → <span style={{ fg: theme.text.base }}>/connect</span> · Switch model →{" "}
         <span style={{ fg: theme.text.base }}>/models</span>
       </text>
     </box>

@@ -39,13 +39,13 @@ const xai = { baseURL: "https://opencode.ai/inference/xai/v1" }
 const openrouter = { baseURL: "https://opencode.ai/inference/openrouter/api/v1" }
 
 /**
- * OpenCode's pay-as-you-go API. Each format is served under its own path with the auth header and `native`
+ * QuantumCode's pay-as-you-go API. Each format is served under its own path with the auth header and `native`
  * metadata key of the provider it follows. A bundled model uses the API models.dev recommends for it; any other model uses Chat
  * Completions unless `{ api }` picks another.
  */
 export const opencode = Provider.make({
   id: "opencode",
-  name: "OpenCode",
+  name: "QuantumCode",
   baseURL: "https://opencode.ai/inference/openai/v1",
   auth: Provider.apiKey(env),
   catalog,
@@ -82,7 +82,7 @@ export const opencode = Provider.make({
       OpenRouterVideo.api.with(openrouter),
     ],
     transcription: OpenAITranscription.api,
-    // Every speech model, whoever makes it, speaks OpenAI's speech API at OpenCode's inference, which also takes a
+    // Every speech model, whoever makes it, speaks OpenAI's speech API at QuantumCode's inference, which also takes a
     // `language` that OpenAI's own rejects.
     speech: { ...OpenAISpeech.api, protocol: { ...OpenAISpeech.protocol, unsupported: [] } },
     embedding: OpenAIEmbeddings.api.with<OpenAIEmbeddingOptions>({}),
@@ -100,7 +100,7 @@ export const opencode = Provider.make({
 export type Settings = Provider.SettingsOf<typeof opencode>
 
 /**
- * Resolves `modelID` through `opencode(settings).model(modelID)` so bundled OpenCode models select their API,
+ * Resolves `modelID` through `opencode(settings).model(modelID)` so bundled QuantumCode models select their API,
  * endpoint, and auth header from the bundled catalog; any other ID defaults to Chat Completions.
  */
 type Built = ReturnType<typeof opencode>
@@ -117,4 +117,4 @@ export const model = <const ID extends LanguageID>(
 ): Built extends { readonly model: (id: ID) => infer M } ? M : never =>
   opencode(settings as Settings).model(modelID) as never
 
-export * as OpenCode from "./opencode.js"
+export * as QuantumCode from "./opencode.js"

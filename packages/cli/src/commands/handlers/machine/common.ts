@@ -4,7 +4,7 @@ import {
   isInvalidRequestError,
   isMachineNotFoundError,
   isServiceUnavailableError,
-  OpenCode,
+  QuantumCode,
   type MachineInfo,
   type MachineInvite,
   type MachineStatus,
@@ -33,7 +33,7 @@ export const ensureMachineClient = Effect.fn("cli.machine.client")(function* () 
       new Error("Managing machines requires the background service; run `opencode service unset disabled` first."),
     )
   const server = yield* ServerConnection.resolve()
-  return OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
+  return QuantumCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
 })
 
 export function machineReach(urls: ReadonlyArray<string>): Array<Machine.Reach> {
@@ -106,7 +106,7 @@ export function formatMachineDetails(status: MachineStatus) {
   if (reason.type === "protocol-error")
     return "worker sent a first message this server can't read; update opencode-worker on that machine"
   const update =
-    reason.worker < reason.server ? "update opencode-worker on that machine" : "update OpenCode on this server"
+    reason.worker < reason.server ? "update opencode-worker on that machine" : "update QuantumCode on this server"
   return `worker speaks protocol ${reason.worker}, this server needs ${reason.server}; ${update}`
 }
 

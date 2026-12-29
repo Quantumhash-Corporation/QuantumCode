@@ -61,7 +61,7 @@ test("re-exports canonical contracts directly from Schema", () => {
     "Integration",
     "Location",
     "Model",
-    "OpenCode",
+    "QuantumCode",
     "Permission",
     "PermissionSaved",
     "Project",

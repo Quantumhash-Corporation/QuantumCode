@@ -128,6 +128,9 @@ impl Client {
     endpoint!(" `DELETE /api/credential/:credentialID` (`remove`)", credential_remove, credential_remove_call, empty, (), input: CredentialRemoveInput);
     endpoint!(" `GET /api/project` (`list`)", project_list, project_list_call, json, ProjectListOutput, input: ProjectListInput);
     endpoint!(" `PATCH /api/project/:projectID` (`update`)", project_update, project_update_call, json, ProjectUpdateOutput, input: ProjectUpdateInput);
+    endpoint!(" `GET /api/experimental/project/:projectID/instructions/entries` (`instructions.entry.list`)", experimental_project_instructions_entry_list, experimental_project_instructions_entry_list_call, data, ExperimentalProjectInstructionsEntryListOutput, input: ExperimentalProjectInstructionsEntryListInput);
+    endpoint!(" `PUT /api/experimental/project/:projectID/instructions/entries/:key` (`instructions.entry.put`)", experimental_project_instructions_entry_put, experimental_project_instructions_entry_put_call, empty, (), input: ExperimentalProjectInstructionsEntryPutInput);
+    endpoint!(" `DELETE /api/experimental/project/:projectID/instructions/entries/:key` (`instructions.entry.remove`)", experimental_project_instructions_entry_remove, experimental_project_instructions_entry_remove_call, empty, (), input: ExperimentalProjectInstructionsEntryRemoveInput);
     endpoint!(" `GET /api/form` (`list`)", form_list, form_list_call, json, FormListOutput, input: FormListInput);
     endpoint!(" `GET /api/permission/request` (`request.list`)", permission_request_list, permission_request_list_call, json, PermissionRequestListOutput, input: PermissionRequestListInput);
     endpoint!(" `GET /api/permission/saved` (`saved.list`)", permission_saved_list, permission_saved_list_call, data, PermissionSavedListOutput, input: PermissionSavedListInput);

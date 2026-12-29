@@ -197,6 +197,12 @@ import type {
   ProjectListOutput,
   ProjectUpdateInput,
   ProjectUpdateOutput,
+  ExperimentalProjectInstructionsEntryListInput,
+  ExperimentalProjectInstructionsEntryListOutput,
+  ExperimentalProjectInstructionsEntryPutInput,
+  ExperimentalProjectInstructionsEntryPutOutput,
+  ExperimentalProjectInstructionsEntryRemoveInput,
+  ExperimentalProjectInstructionsEntryRemoveOutput,
   FormListInput,
   FormListOutput,
   PermissionRequestListInput,
@@ -1599,6 +1605,46 @@ export function make(options: ClientOptions) {
               },
               requestOptions,
             ),
+        },
+      },
+      project: {
+        instructions: {
+          entry: {
+            list: (input: ExperimentalProjectInstructionsEntryListInput, requestOptions?: RequestOptions) =>
+              request<{ readonly data: ExperimentalProjectInstructionsEntryListOutput }>(
+                {
+                  method: "GET",
+                  path: `/api/experimental/project/${encodeURIComponent(input.projectID)}/instructions/entries`,
+                  successStatus: 200,
+                  declaredStatuses: [400, 401, 404],
+                  empty: false,
+                },
+                requestOptions,
+              ).then((value) => value.data),
+            put: (input: ExperimentalProjectInstructionsEntryPutInput, requestOptions?: RequestOptions) =>
+              request<ExperimentalProjectInstructionsEntryPutOutput>(
+                {
+                  method: "PUT",
+                  path: `/api/experimental/project/${encodeURIComponent(input.projectID)}/instructions/entries/${encodeURIComponent(input.key)}`,
+                  body: { value: input["value"] },
+                  successStatus: 204,
+                  declaredStatuses: [400, 401, 404, 413],
+                  empty: true,
+                },
+                requestOptions,
+              ),
+            remove: (input: ExperimentalProjectInstructionsEntryRemoveInput, requestOptions?: RequestOptions) =>
+              request<ExperimentalProjectInstructionsEntryRemoveOutput>(
+                {
+                  method: "DELETE",
+                  path: `/api/experimental/project/${encodeURIComponent(input.projectID)}/instructions/entries/${encodeURIComponent(input.key)}`,
+                  successStatus: 204,
+                  declaredStatuses: [400, 401, 404],
+                  empty: true,
+                },
+                requestOptions,
+              ),
+          },
         },
       },
       file: {

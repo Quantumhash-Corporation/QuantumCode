@@ -1,4 +1,4 @@
-// Shared runtime harness for OpenCode core Tear models.
+// Shared runtime harness for QuantumCode core Tear models.
 // One private migrated SQLite database per trial that outlives simulated restarts,
 // a deterministic wall clock, isolated temp directories, and a serialized restart lock.
 import { mkdirSync } from "node:fs"

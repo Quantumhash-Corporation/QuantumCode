@@ -1,4 +1,4 @@
-import type { CredentialApi, ExperimentalApi, ExperimentalGenerateApi, PluginApi } from "@opencode/client/effect/api"
+import type { CredentialApi, ExperimentalApi, ExperimentalGenerateApi, ExperimentalProjectApi, PluginApi } from "@opencode/client/effect/api"
 import type { Location } from "@opencode/schema/location"
 import type { Effect, Scope } from "effect"
 import type { PluginOptions } from "../options.js"
@@ -42,6 +42,8 @@ export interface Context {
      */
     readonly generate: Omit<ExperimentalGenerateApi<unknown>, "video" | "speech">
     readonly artifact: ExperimentalArtifactDomain
+    /** Project-scoped key-value memory loaded into every Session in the project. */
+    readonly project: Pick<ExperimentalProjectApi<unknown>, "instructions">
     /** Create, list and delete automations. Creation fails while automations are off where they would run. */
     readonly automation: Pick<ExperimentalApi<unknown>["automation"], "create" | "list" | "delete">
     /** Send phone notifications, and edit or drop them before they are sent. */

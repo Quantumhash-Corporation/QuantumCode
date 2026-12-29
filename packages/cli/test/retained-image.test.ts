@@ -96,12 +96,12 @@ it.live("installed accepts package-manager and curl binaries only", () =>
           "Microsoft",
           "WinGet",
           "Packages",
-          "Anomaly.OpenCode_Microsoft.Winget.Source_8wekyb3d8bbwe",
+          "Anomaly.QuantumCode_Microsoft.Winget.Source_8wekyb3d8bbwe",
           "opencode.exe",
         ),
         true,
       ],
-      [path.join(home, "AppData", "Local", "Programs", "OpenCode", "resources", "opencode-cli.exe"), false],
+      [path.join(home, "AppData", "Local", "Programs", "QuantumCode", "resources", "opencode-cli.exe"), false],
       [path.join(home, "node_modules", "bun", "bin", "bun.exe"), false],
     ] as const
     const original = process.execPath

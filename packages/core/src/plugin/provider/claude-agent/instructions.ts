@@ -14,7 +14,7 @@ const InstructionsMetadata = Schema.Struct({
   }),
 })
 
-// Claude Code writes its own date and environment, so OpenCode's would repeat them.
+// Claude Code writes its own date and environment, so QuantumCode's would repeat them.
 const SUPPLIED_BY_CLAUDE = new Set(["core/date", "core/environment"])
 
 export const register = Effect.fn("ClaudeInstructions.register")(function* (ctx: Context) {
@@ -35,7 +35,7 @@ export const register = Effect.fn("ClaudeInstructions.register")(function* (ctx:
   )
 })
 
-// The first part is OpenCode's own prompt, which Claude Code's prompt replaces.
+// The first part is QuantumCode's own prompt, which Claude Code's prompt replaces.
 export function fromSystem(system: ReadonlyArray<SystemPart>) {
   const texts: string[] = []
   for (const part of system.slice(1)) {

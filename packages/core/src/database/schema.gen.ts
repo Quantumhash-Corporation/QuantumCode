@@ -240,6 +240,18 @@ const schema: Omit<DatabaseMigration.Imperative, "id"> = {
         );
       `)
       yield* tx.run(`
+        CREATE TABLE \`project_instruction_entry\` (
+          \`project_id\` text NOT NULL,
+          \`key\` text NOT NULL,
+          \`value\` text,
+          \`removed\` integer DEFAULT false NOT NULL,
+          \`time_created\` integer NOT NULL,
+          \`time_updated\` integer NOT NULL,
+          CONSTRAINT \`project_instruction_entry_pk\` PRIMARY KEY(\`project_id\`, \`key\`),
+          CONSTRAINT \`fk_project_instruction_entry_project_id_project_id_fk\` FOREIGN KEY (\`project_id\`) REFERENCES \`project\`(\`id\`) ON DELETE CASCADE
+        );
+      `)
+      yield* tx.run(`
         CREATE TABLE \`blob_ref_v2\` (
           \`session_id\` text NOT NULL,
           \`message_id\` text NOT NULL,

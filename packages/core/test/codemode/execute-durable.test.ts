@@ -375,7 +375,7 @@ describe("execute as a durable tool", () => {
     expect(Exit.isFailure(exit) && Option.getOrUndefined(Exit.findErrorOption(exit))?.message).toContain("was lost")
   })
 
-  test("a run suspended by one OpenCode version resumes in the next", async () => {
+  test("a run suspended by one QuantumCode version resumes in the next", async () => {
     const store = CodeModeSnapshots.memory()
     const tool = registration("slow", idempotent(unreached))
     const first = slow()
@@ -404,7 +404,7 @@ describe("execute as a durable tool", () => {
     const data = startData(await run(phases.start({ code: "return await tools.sh({ value: 12 })" }, context), store))
     await shell.waited()
     await run(CodeModeTool.suspend(data.runID), store)
-    // Builds before the run state format saved their OpenCode version in its place.
+    // Builds before the run state format saved their QuantumCode version in its place.
     const saved = Option.getOrThrow(await run(store.read(data.runID), store))
     await run(store.write(data.runID, { ...saved.header, fingerprint: "1.0.0" }, saved.bytes), store)
     const exit = await runExit(executeTool(tool, { durable: shell.durable }).phases.wait(data, context), store)

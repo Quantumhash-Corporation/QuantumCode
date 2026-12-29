@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
 import { expect, spyOn, test } from "bun:test"
-import type { OpenCodeEvent } from "@opencode/client"
+import type { QuantumCodeEvent } from "@opencode/client"
 import { testRender } from "@opentui/solid"
 import { mkdirSync, watch } from "fs"
 import path from "path"
@@ -206,7 +206,7 @@ async function renderSessionTabs(
     setSessionTime(sessionID: string, time: { idle?: number; viewed?: number }) {
       sessionTimes[sessionID] = time
     },
-    emit: (event: OpenCodeEvent) => events.emit({ ...event, location: { directory } }),
+    emit: (event: QuantumCodeEvent) => events.emit({ ...event, location: { directory } }),
     focus: () => app.renderer.emit("focus"),
     blur: () => app.renderer.emit("blur"),
     flush: () => storage.flush(),
@@ -223,7 +223,7 @@ async function renderSessionTabs(
   }
 }
 
-function admitted(sessionID: string, inboxID: string, created = Date.now()): OpenCodeEvent {
+function admitted(sessionID: string, inboxID: string, created = Date.now()): QuantumCodeEvent {
   return {
     id: `evt_${inboxID}`,
     created,
@@ -431,7 +431,7 @@ test("an input left pending by a run that failed before promotion does not keep 
       type: "session.execution.failed",
       durable: { aggregateID: "root", seq: 2, version: 1 },
       data: { sessionID: "root", error: { type: "unknown", message: "Agent not found" } },
-    } as OpenCodeEvent)
+    } as QuantumCodeEvent)
     await wait(() => setup.data.session.get("root")?.time.idle === created + 5)
     expect(setup.data.session.pending.list("root").map((item) => item.id)).toEqual(["msg_1"])
     await wait(() => !setup.tabs.status("root").busy)

@@ -3,9 +3,9 @@
 In-process QuantumCode host for Promise and Effect applications. The SDK executes Server's assembled HTTP router in memory, opening no listener and adding no network hop.
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { QuantumCode } from "@opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using opencode = await QuantumCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -18,7 +18,7 @@ The Promise API uses the same values, errors, request options, and `AsyncIterabl
 Embedded hosts are silent by default. Set `log` to receive structured log entries:
 
 ```ts
-await using opencode = await OpenCode.create({
+await using opencode = await QuantumCode.create({
   log: {
     level: "warn",
     emit: (entry) => console.error(entry.message, entry.attributes, entry.cause),
@@ -33,11 +33,11 @@ await using opencode = await OpenCode.create({
 Use `instances` when Sessions in the same directory need different application plugins. The application selects a stable key from Session metadata; the SDK constructs and caches an instance for that key and the Session's current Location.
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { QuantumCode } from "@opencode/sdk"
 import { threads } from "./threads"
 import { slackPlugin } from "./slack-plugin"
 
-await using opencode = await OpenCode.create({
+await using opencode = await QuantumCode.create({
   database: { path: "./sessions.db" },
   instances: {
     key(session) {
@@ -80,15 +80,15 @@ Promise plugin resources should be acquired in `setup` and released by its clean
 Use the Workerd entrypoint inside a Cloudflare Durable Object. Hold one host for the lifetime of the object instance rather than creating one per request.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { QuantumCodeWorkerd } from "@opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
-export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+export class QuantumCodeDO {
+  private readonly opencode: Promise<QuantumCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
-      OpenCodeWorkerd.create({
+      QuantumCodeWorkerd.create({
         storage: state.storage,
         config: { default_agent: "build" },
         plugins: [myPlugin],
@@ -115,9 +115,9 @@ export class OpenCodeDO {
 The Effect-native API remains available from `@opencode/sdk/effect`:
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { QuantumCode } from "@opencode/sdk/effect"
 
-const opencode = yield * OpenCode.create()
+const opencode = yield * QuantumCode.create()
 const session = yield * opencode.sessions.get({ sessionID })
 ```
 
@@ -126,13 +126,13 @@ The Effect Workerd entrypoint is `@opencode/sdk/workerd/effect` (forward the Dur
 Effect configuration uses the same keys and lifetime rules, with canonical `Session.Info` values and an Effect-returning factory. `configure` may require services; `QuantumCode.create` and `QuantumCode.layer` carry those requirements, so the application satisfies them where it builds the SDK, as with any other Effect callback:
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { QuantumCode } from "@opencode/sdk/effect"
 import { Effect, Layer, Schema } from "effect"
 import { Threads } from "./threads-effect"
 import { slackPlugin } from "./slack-plugin-effect"
 
 const threadMetadata = Schema.decodeUnknownSync(Schema.Struct({ threadID: Schema.String }))
-const opencode = OpenCode.layer({
+const opencode = QuantumCode.layer({
   database: { path: "./sessions.db" },
   instances: {
     key: (session) => threadMetadata(session.metadata).threadID,

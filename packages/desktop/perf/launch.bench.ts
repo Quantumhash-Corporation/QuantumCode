@@ -1,4 +1,4 @@
-// The launch of OpenCode (Rune), measured by strobe from the process's spawn: the four launches a
+// The launch of QuantumCode (Rune), measured by strobe from the process's spawn: the four launches a
 // person gets, against three sizes of profile. README.md beside this file says how to run it and
 // how to get a build with symbols.
 //
@@ -8,7 +8,7 @@
 //
 // Cases (the launch):
 //   first            a fresh profile, never run before (target `none` only)
-//   first-desktop    a fresh profile on a machine where OpenCode Desktop (the official app) left a database:
+//   first-desktop    a fresh profile on a machine where QuantumCode Desktop (the official app) left a database:
 //                    the first launch seeds its windows, tabs and drafts from it (target `none` only)
 //   first-desktop-running   the same while Desktop runs: its database has a WAL with frames
 //   first-new-build  a profile an earlier run made, a new exe file, none of the exe's own caches: the launch after an update
@@ -29,7 +29,7 @@ import { bench, native } from "@hona/strobe"
 import { desktopProfile } from "./desktop-profile"
 import { evict, warm } from "./linux-pages"
 
-// The OpenCode server the app talks to: a fixture that answers the v2 API with a profile's worth of
+// The QuantumCode server the app talks to: a fixture that answers the v2 API with a profile's worth of
 // data. It is not in this repository yet. Give running servers (OPENCODE_LAUNCH_SERVER_SMALL, _BIG:
 // their URLs) or a script this file starts once per size and leaves to its own exit
 // (OPENCODE_LAUNCH_FIXTURE: `bun <script> --port <p> --projects <n> --sessions <n> --messages <n>`).
@@ -52,7 +52,7 @@ async function up(shape: Shape) {
 async function server(shape: Shape) {
   if (await up(shape)) return
   const script = process.env.OPENCODE_LAUNCH_FIXTURE
-  if (!script) throw new Error(`no OpenCode server answers at ${serverUrl(shape)}: start one, or set OPENCODE_LAUNCH_FIXTURE to the fixture server's script (perf/README.md)`)
+  if (!script) throw new Error(`no QuantumCode server answers at ${serverUrl(shape)}: start one, or set OPENCODE_LAUNCH_FIXTURE to the fixture server's script (perf/README.md)`)
   const s = SHAPES[shape]
   Bun.spawn(["bun", script, "--port", String(s.port), "--projects", String(s.projects), "--sessions", String(s.sessions), "--messages", String(s.messages)], { stdout: "ignore", stderr: "ignore", stdin: "ignore", windowsHide: true }).unref()
   for (let i = 0; i < 150 && !(await up(shape)); i++) await Bun.sleep(100)
@@ -241,9 +241,9 @@ const launch = (profile: "fresh" | "warm") => ({ until: { milestone: "content_li
 
 export default bench({
   targets: {
-    none: app("none", "OpenCode (Rune), no profile"),
-    small: app("small", "OpenCode (Rune), small profile"),
-    big: app("big", "OpenCode (Rune), big profile"),
+    none: app("none", "QuantumCode (Rune), no profile"),
+    small: app("small", "QuantumCode (Rune), small profile"),
+    big: app("big", "QuantumCode (Rune), big profile"),
   },
   cases: {
     first: { primary: "launch.first_frame", hero: true, targets: ["none"], gpuCache: "cold", metrics, launch: launch("fresh") },

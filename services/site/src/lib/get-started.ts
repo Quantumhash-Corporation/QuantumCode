@@ -2,11 +2,11 @@ import { byos } from "~/lib/byos"
 import { docsUrl } from "~/lib/docs"
 
 /**
- * The home page's "Get started" section, before "Bring your own subs": download OpenCode, start with
+ * The home page's "Get started" section, before "Bring your own subs": download QuantumCode, start with
  * the free models, then bring a subscription or use OpenCode Go. Shared by the page and its
  * Markdown version. Checked on 2026-11-04:
- * - Free models need no account: with no OpenCode key, core plugin/provider/opencode.ts sets the
- *   OpenCode provider's key to "public" and turns off every model that costs anything, so only the
+ * - Free models need no account: with no QuantumCode key, core plugin/provider/opencode.ts sets the
+ *   QuantumCode provider's key to "public" and turns off every model that costs anything, so only the
  *   free ones are offered (the FAQ: "a set of free models that you can use without creating an
  *   account").
  * - The free models today (models.dev's opencode provider, cost 0, not deprecated): Big Pickle,
@@ -27,10 +27,10 @@ export function getStarted(route: (path: string) => string, consoleHref = route)
   }
   return {
     title: "Get started",
-    lead: "The easiest way to start is to download OpenCode and use the free models. No account needed. For more, bring your own subscription or use OpenCode Go.",
+    lead: "The easiest way to start is to download QuantumCode and use the free models. No account needed. For more, bring your own subscription or use OpenCode Go.",
     // Phrases in the lead (and its Design mode options) that link.
     phrases: [
-      { text: "download OpenCode", href: links.download },
+      { text: "download QuantumCode", href: links.download },
       { text: "free models", href: links.free },
       { text: "your own subscription", href: links.subs },
       { text: "a subscription you already have", href: links.subs },
@@ -45,13 +45,13 @@ export function getStarted(route: (path: string) => string, consoleHref = route)
     ],
     steps: [
       { title: "Download", line: "Desktop, terminal or mobile." },
-      { title: "Use free models", line: "OpenCode comes with a set of free models. No account needed." },
+      { title: "Use free models", line: "QuantumCode comes with a set of free models. No account needed." },
       {
         title: "Add more models",
         line: "Bring your own subscription, or use OpenCode Go's curated models from $10/month.",
       },
     ],
     sentence:
-      "Download OpenCode, start with free models, and bring your own subscription or OpenCode Go when you want more.",
+      "Download QuantumCode, start with free models, and bring your own subscription or OpenCode Go when you want more.",
   }
 }

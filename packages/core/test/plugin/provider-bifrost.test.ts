@@ -340,7 +340,7 @@ describe("BifrostPlugin", () => {
     ),
   )
 
-  it.effect("sends a key OpenCode knows in x-bf-vk and leaves other bearer tokens alone", () =>
+  it.effect("sends a key QuantumCode knows in x-bf-vk and leaves other bearer tokens alone", () =>
     withEnv(unset, () =>
       Effect.gen(function* () {
         const bifrost = yield* gateway
@@ -358,7 +358,7 @@ describe("BifrostPlugin", () => {
     ),
   )
 
-  it.effect("explains Bifrost's refusals in OpenCode's terms", () =>
+  it.effect("explains Bifrost's refusals in QuantumCode's terms", () =>
     withEnv(unset, () =>
       Effect.gen(function* () {
         yield* configure()

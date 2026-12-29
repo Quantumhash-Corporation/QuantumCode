@@ -6,7 +6,7 @@ import { Google } from "../src/providers/google.js"
 import { Groq } from "../src/providers/groq.js"
 import { OpenAI } from "../src/providers/openai.js"
 import { OpenAICompatible } from "../src/providers/openai-compatible.js"
-import { OpenCode } from "../src/providers/opencode.js"
+import { QuantumCode } from "../src/providers/opencode.js"
 import { OpenRouter } from "../src/providers/openrouter.js"
 import { TypeSafeAI } from "../src/providers/typesafe-ai.js"
 import { VercelAIGateway } from "../src/providers/vercel-ai-gateway.js"
@@ -27,15 +27,15 @@ Google.model("gemini-2.5-flash")
 Groq.model("llama-3.3-70b-versatile")
 OpenRouter.openrouter().decision("openai/gpt-5", { api: "system-one" })
 XAI.model("grok-4")
-OpenCode.opencode().decision("decision", { api: "system-one" })
+QuantumCode.opencode().decision("decision", { api: "system-one" })
 
 // A bundled model takes the provider options of the API models.dev recommends for it; any other ID, the default API's.
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
-const claude = OpenCode.opencode().model("claude-opus-5-5")
-const unknown = OpenCode.opencode().model("new-model")
-const claudeDefined = OpenCode.opencode().model("claude-opus-5-5", { limits: { context: 200_000 } })
-const claudePath = OpenCode.model("claude-opus-5-5", { apiKey: "key", custom: true })
-const unknownPath = OpenCode.model("new-model", { apiKey: "key" })
+const claude = QuantumCode.opencode().model("claude-opus-5-5")
+const unknown = QuantumCode.opencode().model("new-model")
+const claudeDefined = QuantumCode.opencode().model("claude-opus-5-5", { limits: { context: 200_000 } })
+const claudePath = QuantumCode.model("claude-opus-5-5", { apiKey: "key", custom: true })
+const unknownPath = QuantumCode.model("new-model", { apiKey: "key" })
 true satisfies Same<NativeOptionsOf<typeof claude>, Anthropic.AnthropicNativeOptionsInput>
 true satisfies Same<NativeOptionsOf<typeof unknown>, OpenAINativeOptionsInput>
 true satisfies Same<NativeOptionsOf<typeof claudePath>, Anthropic.AnthropicNativeOptionsInput>
@@ -94,13 +94,13 @@ true satisfies Same<NativeOptionsOf<typeof luna>, OpenAINativeOptionsInput>
 const lunaDecision = OpenAI.openai().decision("gpt-6-luna")
 true satisfies Same<NativeOptionsOf<typeof lunaDecision>, OpenAI.OpenAIDecisionOptions>
 
-type OC = ReturnType<typeof OpenCode.opencode>
+type OC = ReturnType<typeof QuantumCode.opencode>
 true satisfies Suggests<OC["model"], "claude-opus-5-5">
 false satisfies Suggests<OC["model"], "seedream-5.5">
 true satisfies Suggests<OC["model"], "gemini-nano-banana-2.1">
 true satisfies Suggests<OC["model"], "gemini-nano-banana-3">
-true satisfies "claude-opus-5-5" extends Literals<Parameters<typeof OpenCode.model>[0]> ? true : false
-false satisfies "seedream-5.5" extends Literals<Parameters<typeof OpenCode.model>[0]> ? true : false
+true satisfies "claude-opus-5-5" extends Literals<Parameters<typeof QuantumCode.model>[0]> ? true : false
+false satisfies "seedream-5.5" extends Literals<Parameters<typeof QuantumCode.model>[0]> ? true : false
 true satisfies Suggests<OC["image"], "seedream-5.5">
 true satisfies Suggests<OC["image"], "gemini-nano-banana-3">
 true satisfies Suggests<OC["image"], "minimax-h3-image">

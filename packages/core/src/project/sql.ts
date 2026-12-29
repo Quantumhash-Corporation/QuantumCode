@@ -5,6 +5,7 @@ import { absoluteArrayColumn, absoluteColumn } from "../database/path.js"
 import { Timestamps } from "../database/schema.sql.js"
 import type { AbsolutePath } from "../schema.js"
 import { ProjectSchema } from "./schema.js"
+import type { Schema } from "effect"
 
 type DatabaseClient = EffectDrizzleSqlite.EffectSQLiteDatabase
 type Transaction = Parameters<Parameters<DatabaseClient["transaction"]>[0]>[0]
@@ -47,6 +48,21 @@ export const ProjectDirectoryTable = sqliteTable(
       .$default(() => Date.now()),
   },
   (table) => [primaryKey({ columns: [table.project_id, table.directory] })],
+)
+
+export const ProjectInstructionEntryTable = sqliteTable(
+  "project_instruction_entry",
+  {
+    project_id: text()
+      .$type<ProjectSchema.ID>()
+      .notNull()
+      .references(() => ProjectTable.id, { onDelete: "cascade" }),
+    key: text().notNull(),
+    value: text({ mode: "json" }).$type<Schema.Json>(),
+    removed: integer({ mode: "boolean" }).notNull().default(false),
+    ...Timestamps,
+  },
+  (table) => [primaryKey({ columns: [table.project_id, table.key] })],
 )
 
 export function upsertProject(

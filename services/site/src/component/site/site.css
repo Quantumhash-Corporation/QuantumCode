@@ -237,7 +237,7 @@ html:has([data-site][data-theme="dark"]) {
   --mono-size: var(--fs-ui);
   /* Body copy. Phones raise it (see the mobile type scale near the end of this file). */
   --body-size: var(--fs-body);
-  /* Section titles ("What is OpenCode?", "FAQ") and product names. The site serves OpenMono
+  /* Section titles ("What is QuantumCode?", "FAQ") and product names. The site serves OpenMono
      in Regular and Bold only, so a hairline stroke adds the "medium" weight; drop it for a real medium face. */
   --title-size: var(--fs-title);
   --title-stroke: 0.2px currentColor;

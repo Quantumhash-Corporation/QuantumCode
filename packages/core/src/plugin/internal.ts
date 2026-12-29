@@ -63,6 +63,7 @@ import { Ripgrep } from "../ripgrep.js"
 import { RipgrepBinary } from "../ripgrep/binary.js"
 import { Automation } from "../automation.js"
 import { Session } from "../session.js"
+import { InstructionEntry } from "../session/instruction-entry.js"
 import { SessionCompaction } from "../session/compaction.js"
 import { SessionContext } from "../session/context.js"
 import { SessionInstructions } from "../session/instructions.js"
@@ -88,7 +89,8 @@ import { CdTool } from "../tool/plugin/cd.js"
 import { MachineTools } from "../tool/plugin/machine.js"
 import { McpEventTools } from "../tool/plugin/mcp-events.js"
 import { McpResourceTools } from "../tool/plugin/mcp-resource.js"
-import { OpenCodeTools } from "../tool/plugin/opencode.js"
+import { QuantumCodeTools } from "../tool/plugin/opencode.js"
+import { ProjectMemoryTools } from "../tool/plugin/project-memory.js"
 import { QuestionTool } from "../tool/plugin/question.js"
 import { HandoffTool } from "../tool/plugin/handoff.js"
 import { ReadTool } from "../tool/plugin/read.js"
@@ -195,6 +197,7 @@ const nodes = [
   RipgrepBinary.node,
   Automation.node,
   Session.node,
+  InstructionEntry.node,
   SessionCompaction.node,
   SessionContext.node,
   SessionInstructions.node,
@@ -252,9 +255,10 @@ const pre = [
   ImageGenerateTool.Plugin,
   VideoGenerateTool.Plugin,
   ClassifyTool.Plugin,
-  OpenCodeTools.Plugin,
+  QuantumCodeTools.Plugin,
   McpEventTools.Plugin,
   McpResourceTools.Plugin,
+  ProjectMemoryTools.Plugin,
   QuestionTool.Plugin,
   HandoffTool.Plugin,
   ReadTool.Plugin,

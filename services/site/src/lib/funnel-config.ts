@@ -29,7 +29,7 @@ const stores: Record<string, string> = {
   "open-vsx.org": "ide",
   "plugins.jetbrains.com": "ide",
 }
-// Anomaly's other apps in the App Store, by their listing's id, so they don't count as OpenCode's mobile app.
+// Anomaly's other apps in the App Store, by their listing's id, so they don't count as QuantumCode's mobile app.
 const storeApps: Record<string, string> = { "6836837368": "hex" }
 
 /** The config `start` of `/console/funnel/v1.js` takes for this site's and the docs' pages. */

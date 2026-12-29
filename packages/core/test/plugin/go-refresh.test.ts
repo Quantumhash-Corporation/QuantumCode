@@ -63,7 +63,7 @@ describe("Go activation in a location", () => {
         }),
       })
 
-      // The real instance graph: the supervisor activates the OpenCode plugin and usage limits read Console, so a
+      // The real instance graph: the supervisor activates the QuantumCode plugin and usage limits read Console, so a
       // registration in one and a request from the other only meet if both resolve the same ProviderRefresh service.
       const instances = yield* makeLocationServiceMap(
         (ref) => Instance.layer(ref, { discovery: false, replacements: bindings }),

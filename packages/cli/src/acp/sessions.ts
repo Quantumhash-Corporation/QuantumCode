@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util"
 import type { McpServer, SessionConfigOption, SessionModeState } from "@agentclientprotocol/sdk"
-import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client/effect"
+import type { QuantumCodeClient, QuantumCodeEvent } from "@opencode/client/effect"
 import { Goal } from "@opencode/schema/goal"
 import { Mcp } from "@opencode/schema/mcp"
 import type { Model } from "@opencode/schema/model"
@@ -56,11 +56,11 @@ type McpState = {
 
 const GoalMeta = "opencode/goal"
 
-type SelectedEvent = Extract<OpenCodeEvent, { type: "session.model.selected" | "session.agent.selected" }>
-type ForwardedEvent = Extract<OpenCodeEvent, { type: "session.renamed" | "location.shutdown" }> | SelectedEvent
+type SelectedEvent = Extract<QuantumCodeEvent, { type: "session.model.selected" | "session.agent.selected" }>
+type ForwardedEvent = Extract<QuantumCodeEvent, { type: "session.renamed" | "location.shutdown" }> | SelectedEvent
 
 export const make = Effect.fnUntraced(function* (input: {
-  readonly client: OpenCodeClient
+  readonly client: QuantumCodeClient
   readonly connection: ACPConnection.Interface
   readonly catalog: ACPCatalog.Interface
 }) {

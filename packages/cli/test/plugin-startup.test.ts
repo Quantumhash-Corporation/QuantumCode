@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
-import type { OpenCodeClient } from "@opencode/client"
+import type { QuantumCodeClient } from "@opencode/client"
 import { Effect, Exit } from "effect"
 import { PluginsNotLoadedError, waitForPlugins } from "../src/services/plugin-startup"
 
-const client = (list: () => Promise<{ data: unknown[] }>) => ({ plugin: { list } }) as unknown as OpenCodeClient
+const client = (list: () => Promise<{ data: unknown[] }>) => ({ plugin: { list } }) as unknown as QuantumCodeClient
 
 test("waits until plugins are listed", async () => {
   let calls = 0

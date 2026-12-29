@@ -1,4 +1,4 @@
-import { OpenCode } from "@opencode/client"
+import { QuantumCode } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
 import { Effect } from "effect"
 import { EOL } from "node:os"
@@ -12,7 +12,7 @@ export default Runtime.handler(
   Effect.fn("cli.models")(
     function* () {
       const server = yield* ServerConnection.resolve()
-      const client = OpenCode.make({
+      const client = QuantumCode.make({
         baseUrl: server.endpoint.url,
         headers: Service.headers(server.endpoint),
       })

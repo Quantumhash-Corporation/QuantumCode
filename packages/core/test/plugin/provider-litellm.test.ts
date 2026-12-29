@@ -250,7 +250,7 @@ describe("acceptsLiteLLMToken", () => {
   })
 })
 
-// The browser: it follows the proxy's redirect back to OpenCode's loopback callback.
+// The browser: it follows the proxy's redirect back to QuantumCode's loopback callback.
 const signIn = Effect.fn(function* (id = integrationID) {
   const integrations = yield* Integration.Service
   const attempt = yield* integrations.oauth.connect({ integrationID: id, methodID })
@@ -261,7 +261,7 @@ const signIn = Effect.fn(function* (id = integrationID) {
   )
 })
 
-// Moves the stored sign-in to within the five minutes before expiry in which OpenCode renews it.
+// Moves the stored sign-in to within the five minutes before expiry in which QuantumCode renews it.
 const expireSoon = Effect.fn(function* (id = integrationID) {
   const credentials = yield* Credential.Service
   const [stored] = yield* credentials.list(id)

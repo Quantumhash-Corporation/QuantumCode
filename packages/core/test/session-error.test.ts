@@ -105,7 +105,7 @@ describe("toSessionError", () => {
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
       message:
-        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "Free usage limit reached. Connect a provider or subscribe to QuantumCode Go to keep going, or switch models.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
@@ -116,7 +116,7 @@ describe("toSessionError", () => {
       error: {
         type: "FreeLimitGoActiveError",
         message:
-          "Free usage limit reached. This workspace has OpenCode Go: switch to an OpenCode Go model to keep going.",
+          "Free usage limit reached. This workspace has QuantumCode Go: switch to an QuantumCode Go model to keep going.",
       },
       metadata: { workspace: "wrk_go_active", reason: "go_active" },
     }
@@ -128,7 +128,7 @@ describe("toSessionError", () => {
     expect(goActive.isRetryable).toBe(false)
     expect(toSessionError(goActive)).toEqual({
       type: "provider.go-active",
-      message: "Free usage limit reached. Switch to an OpenCode Go model to keep going.",
+      message: "Free usage limit reached. Switch to an QuantumCode Go model to keep going.",
       status: 429,
       response: { body: JSON.stringify(goActiveBody) },
       retryAfterMs: 3_600_000,
@@ -152,7 +152,7 @@ describe("toSessionError", () => {
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
       message:
-        "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+        "QuantumCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in QuantumCode Console to keep going.",
       status: 429,
       response: { body: JSON.stringify(goBody) },
       retryAfterMs: 120_000,
@@ -179,7 +179,7 @@ describe("toSessionError", () => {
     expect(toSessionError(other)).toMatchObject({ type: "provider.rate-limit", retryAfterMs: 10_000 })
   })
 
-  test("types OpenCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
+  test("types QuantumCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
     const refuse = async (body: unknown) =>
       toSessionError(
         await Effect.runPromise(
@@ -191,7 +191,7 @@ describe("toSessionError", () => {
       reason: "ended",
       action: { kind: "renew", url: "https://opencode.ai/console/wrk_go/go?comeback=1" },
     }
-    const message = "An active OpenCode Go subscription is required to use OpenCode Go models."
+    const message = "An active QuantumCode Go subscription is required to use QuantumCode Go models."
     const openai = { error: { type: "permission_error", message }, metadata }
     expect(await refuse(openai)).toEqual({
       type: "provider.go-access",

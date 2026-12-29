@@ -96,7 +96,7 @@ Organized by **progressive disclosure** across four tiers: start at Tier 1 and s
   <picture>
     <source srcset="docs/assets/architecture-dark.svg" media="(prefers-color-scheme: dark)">
     <source srcset="docs/assets/architecture-light.svg" media="(prefers-color-scheme: light)">
-    <img src="docs/assets/architecture-light.svg" alt="OpenCode (Rune) four-tier progressive disclosure architecture" width="100%">
+    <img src="docs/assets/architecture-light.svg" alt="QuantumCode (Rune) four-tier progressive disclosure architecture" width="100%">
   </picture>
 </p>
 

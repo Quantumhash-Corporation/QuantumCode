@@ -211,7 +211,7 @@ export const services: Effect.Effect<Context.Context<Services>, never, Services>
   return Option.isSome(environment) ? Context.add(picked, Environment.Service, environment.value) : picked
 })
 
-/** What `opencode://` fetch acts through: this process's OpenCode API and the session's Location. */
+/** What `opencode://` fetch acts through: this process's QuantumCode API and the session's Location. */
 export type Api = CodeModeApi.Service | Location.Service
 
 export type Inventory = {
@@ -410,8 +410,8 @@ type RunData = typeof RunData.Type
  * The format of the run state saved beside a snapshot. Bump it on any change to the data a saved run holds: `RunState`
  * and the calls it records, `agent()`'s `AgentData`, any durable tool's start data, what a durable wait or cancel
  * expects to receive, or what the extensions expect on resume. psychoscript pins the program bytes to the engine build
- * that wrote them and refuses another's with a `SnapshotError`, so no OpenCode version check is needed and a run saved
- * before an update resumes after it. It does not pin OpenCode's host data: without a bump, old snapshots resume with
+ * that wrote them and refuses another's with a `SnapshotError`, so no QuantumCode version check is needed and a run saved
+ * before an update resumes after it. It does not pin QuantumCode's host data: without a bump, old snapshots resume with
  * stale data. On the update that bumps it, the new build still cancels the old run's in-flight durable work by passing
  * the old saved data to the new cancel (when the old `RunState` still decodes), so cancel must accept the previous
  * shape; its errors are ignored, so the work could be left running.
@@ -420,7 +420,7 @@ const RUN_STATE_FORMAT = "run-state/1"
 
 const lost = (runID: string) =>
   new ToolError({
-    message: `Script ${runID} was lost: its saved state is gone or can't be resumed by this OpenCode build.`,
+    message: `Script ${runID} was lost: its saved state is gone or can't be resumed by this QuantumCode build.`,
   })
 
 /** A saved run this build can resume. */

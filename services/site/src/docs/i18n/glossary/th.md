@@ -7,7 +7,7 @@ anomalyco/opencode-console) ใช้แนวทางเดียวกัน�
 ## สำนวนและรูปแบบ
 
 - ภาษาไทยเขียนเอกสารนักพัฒนาที่สุภาพ เป็นธรรมชาติ กระชับ ใช้ "คุณ" กับผู้อ่าน และไม่ลงท้ายด้วย ครับ/ค่ะ
-- ใส่ช่องว่างระหว่างข้อความไทยกับอักษรละตินและตัวเลข (`ติดตั้ง OpenCode`, `ใช้ 5 นาที`, `โมเดล 200 ราย`)
+- ใส่ช่องว่างระหว่างข้อความไทยกับอักษรละตินและตัวเลข (`ติดตั้ง QuantumCode`, `ใช้ 5 นาที`, `โมเดล 200 ราย`)
 - ไม่แปลคำสั่ง ตัวเลือกการกำหนดค่า พาธ URL ตัวแปรสภาพแวดล้อม ชื่อแพ็กเกจ หรือโค้ดใน backtick
 - รักษาหัวข้อให้มีจำนวน ลำดับ และระดับเดียวกับภาษาอังกฤษ เพราะ anchor ใช้หัวข้ออังกฤษ
 - รักษาลิงก์ภายในแบบ root-relative (`/config`) แปลเฉพาะข้อความลิงก์
@@ -16,7 +16,7 @@ anomalyco/opencode-console) ใช้แนวทางเดียวกัน�
 
 ## คำที่ไม่แปล
 
-- ชื่อผลิตภัณฑ์: QuantumCode, QuantumCode Console, Console, QuantumCode Models, Zen, Go, Go Plus, Go Teams, Desktop,
+- ชื่อผลิตภัณฑ์: QuantumCode, OpenCode Console, Console, QuantumCode Models, Zen, Go, Go Plus, Go Teams, Desktop,
   Enterprise, Anomaly
 - ชื่อผู้ให้บริการ โมเดล บริษัท แอป เครื่องมือ: Anthropic, OpenAI, Claude, Codex, Gemini, GPT, Kimi, Qwen, DeepSeek,
   MiniMax, GLM, Grok, Muse, Nemotron, Big Pickle, Ollama, LM Studio, vLLM, Zed, Raycast, Hermes, OpenClaw, Pi,

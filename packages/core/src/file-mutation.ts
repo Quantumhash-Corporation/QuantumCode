@@ -119,7 +119,7 @@ const lockKey = (target: Environment.Place) =>
   })
 
 /**
- * Mutation locking is host-local and serializes cooperating OpenCode
+ * Mutation locking is host-local and serializes cooperating QuantumCode
  * changes; external writes can still race.
  */
 const layer = Layer.effect(

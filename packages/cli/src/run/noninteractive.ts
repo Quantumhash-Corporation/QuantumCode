@@ -6,7 +6,7 @@ import {
   type JsonValue,
   type LocationRef,
   type ModelRef,
-  type OpenCodeClient,
+  type QuantumCodeClient,
   type PermissionRequest,
   type SessionMessageAssistantTool,
   type SessionMessageIdle,
@@ -18,7 +18,7 @@ import { toolOutputText, type MiniToolPart } from "@opencode/tui/mini/tool"
 import { UI } from "./ui"
 
 type Input = {
-  client: OpenCodeClient
+  client: QuantumCodeClient
   sessionID: string
   location: LocationRef
   message: string
@@ -370,7 +370,7 @@ function terminalOutcome(event: Event): Outcome | undefined {
   }
 }
 
-async function projectedMessages(client: OpenCodeClient, sessionID: string, messageID: string) {
+async function projectedMessages(client: QuantumCodeClient, sessionID: string, messageID: string) {
   const messages: SessionMessageInfo[] = []
   let cursor: string | undefined
   while (true) {

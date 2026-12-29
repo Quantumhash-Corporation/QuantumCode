@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | agent | وكيل | `coding agent` ← وكيل برمجة؛ `primary agent` ← الوكيل الرئيسي؛ أسماء الوكلاء (`build`, `plan`) تبقى إنجليزية |
 | subagent | وكيل فرعي | child agent ← وكيل فرعي؛ child session ← جلسة فرعية |
-| Console (the product) | Console | QuantumCode Console كما هي؛ لا تُترجم إلى «وحدة التحكم». تبقى في URL والمسارات والتسميات الغامقة |
+| Console (the product) | Console | OpenCode Console كما هي؛ لا تُترجم إلى «وحدة التحكم». تبقى في URL والمسارات والتسميات الغامقة |
 | workspace | مساحة عمل | مساحات عمل |
 | team | فريق | Go Teams تبقى إنجليزية |
 | account | حساب | |
@@ -46,7 +46,7 @@
 | stream / streaming | بثّ / البثّ | |
 | permission / permissions | إذن / أذونات | |
 | policy / policies | سياسة / سياسات | |
-| config / configuration | إعدادات | `config file` ← ملف الإعدادات؛ تُحفظ العبارة `OpenCode config` كما هي وفق قائمة عدم الترجمة العامة |
+| config / configuration | إعدادات | `config file` ← ملف الإعدادات؛ تُحفظ العبارة `QuantumCode config` كما هي وفق قائمة عدم الترجمة العامة |
 | setting | إعداد | |
 | formatter | منسّق | |
 | theme | سمة | سمات |

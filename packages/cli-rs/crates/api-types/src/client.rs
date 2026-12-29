@@ -1327,6 +1327,41 @@ pub fn project_update(input: &ProjectUpdateInput) -> Call<ProjectUpdateOutput> {
     call
 }
 
+/// `GET /api/experimental/project/:projectID/instructions/entries` (`instructions.entry.list`)
+pub fn experimental_project_instructions_entry_list(
+    input: &ExperimentalProjectInstructionsEntryListInput,
+) -> Call<ExperimentalProjectInstructionsEntryListOutput> {
+    let mut call = Call::new("GET", String::new(), Reply::Data, 200, &[400, 401, 404]);
+    call.path = format!("/api/experimental/project/{}/instructions/entries", call.param(&input.project_id));
+    call
+}
+
+/// `PUT /api/experimental/project/:projectID/instructions/entries/:key` (`instructions.entry.put`)
+pub fn experimental_project_instructions_entry_put(input: &ExperimentalProjectInstructionsEntryPutInput) -> Call<()> {
+    let mut call = Call::new("PUT", String::new(), Reply::Empty, 204, &[400, 401, 404, 413]);
+    call.path = format!(
+        "/api/experimental/project/{}/instructions/entries/{}",
+        call.param(&input.project_id),
+        call.param(&input.key)
+    );
+    call.object();
+    call.field("value", &input.value);
+    call
+}
+
+/// `DELETE /api/experimental/project/:projectID/instructions/entries/:key` (`instructions.entry.remove`)
+pub fn experimental_project_instructions_entry_remove(
+    input: &ExperimentalProjectInstructionsEntryRemoveInput,
+) -> Call<()> {
+    let mut call = Call::new("DELETE", String::new(), Reply::Empty, 204, &[400, 401, 404]);
+    call.path = format!(
+        "/api/experimental/project/{}/instructions/entries/{}",
+        call.param(&input.project_id),
+        call.param(&input.key)
+    );
+    call
+}
+
 /// `GET /api/form` (`list`)
 pub fn form_list(input: &FormListInput) -> Call<FormListOutput> {
     let mut call = Call::new("GET", "/api/form".to_owned(), Reply::Json, 200, &[400, 401, 404]);
@@ -3286,6 +3321,27 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
                 name: field(input, "name")?,
                 icon: field(input, "icon")?,
                 commands: field(input, "commands")?,
+            })
+            .cast())
+        })()),
+        "experimental.project.instructions.entry.list" => Some((|| {
+            Ok(experimental_project_instructions_entry_list(&ExperimentalProjectInstructionsEntryListInput {
+                project_id: field(input, "projectID")?,
+            })
+            .cast())
+        })()),
+        "experimental.project.instructions.entry.put" => Some((|| {
+            Ok(experimental_project_instructions_entry_put(&ExperimentalProjectInstructionsEntryPutInput {
+                project_id: field(input, "projectID")?,
+                key: field(input, "key")?,
+                value: field(input, "value")?,
+            })
+            .cast())
+        })()),
+        "experimental.project.instructions.entry.remove" => Some((|| {
+            Ok(experimental_project_instructions_entry_remove(&ExperimentalProjectInstructionsEntryRemoveInput {
+                project_id: field(input, "projectID")?,
+                key: field(input, "key")?,
             })
             .cast())
         })()),

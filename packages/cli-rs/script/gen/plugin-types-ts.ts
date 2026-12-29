@@ -392,7 +392,7 @@ const api = `  // The plugin's objects -----------------------------------------
     models(location?: LocationRef): ${server("Model.Info")}[] | undefined
     /** The providers of \`location\`, or where the TUI works; \`undefined\` while they are not loaded. */
     providers(location?: LocationRef): ${server("Provider.Info")}[] | undefined
-    /** The OpenCode Console workspace's usage limits; \`undefined\` while they are not loaded. */
+    /** The QuantumCode Console workspace's usage limits; \`undefined\` while they are not loaded. */
     limits(): ${server("UsageLimits.Info")} | undefined
     model(): ${server("Model.Ref")} | undefined
     info(): Info
@@ -654,7 +654,7 @@ const served = [
   ...[...written.keys()].toSorted().map((name) => written.get(name)!),
 ]
 
-const header = `// OpenCode plugin contract ${schema["x-abi"].major}.${schema["x-abi"].minor}: the types of a script plugin, as the module \`opencode:plugin\`.
+const header = `// QuantumCode plugin contract ${schema["x-abi"].major}.${schema["x-abi"].minor}: the types of a script plugin, as the module \`opencode:plugin\`.
 // Generated from crates/plugin-abi/schema/v2.json by \`bun run generate\` (script/gen/plugin-types-ts.ts). Do not edit.
 //
 // The host registers the real module; this file only types it for \`tsc\` and editors. Place it beside your plugin

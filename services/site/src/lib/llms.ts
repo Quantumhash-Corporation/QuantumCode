@@ -9,7 +9,7 @@ import type { Locale } from "~/lib/language"
 import { blocks, feedbackLine, link, markdownPath, richToMarkdown, sourceNote } from "~/lib/markdown"
 import { markdownContext, pageMarkdown } from "~/lib/page-markdown"
 
-/** The llms.txt index (https://llmstxt.org): what OpenCode is and the Markdown version of every page. */
+/** The llms.txt index (https://llmstxt.org): what QuantumCode is and the Markdown version of every page. */
 export async function llmsText(locale: Locale) {
   const context = await markdownContext(locale)
   const content = homeContent(context.t, context.route, context.consoleRoute)
@@ -18,9 +18,9 @@ export async function llmsText(locale: Locale) {
   const docs = (title: string, path: string, description: string) => `- ${link(title, docsUrl(path))}: ${description}`
 
   return blocks(
-    "# OpenCode",
+    "# QuantumCode",
     `> ${richToMarkdown(content.what.lead)}`,
-    "opencode.ai is the source of truth for OpenCode: its apps, install commands, docs and releases. The current version is OpenCode v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
+    "opencode.ai is the source of truth for QuantumCode: its apps, install commands, docs and releases. The current version is QuantumCode v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
     `Install the terminal app with \`${installs[0].command}\`. The source code is on ${link("GitHub", config.github.repoUrl)} under the MIT License.`,
     "## Products",
     [
@@ -54,7 +54,7 @@ export async function llmsText(locale: Locale) {
       `- ${link("Console", "/console.md")}: model inference, Go subscriptions and tools for teams`,
       `- ${link("Go", "/console/go.md")}: a subscription to open-weight models, $10/month for Go and $40/month for Go Plus, or 3-, 6-, and 12-month terms for up to 10% off`,
       `- ${link("Go Teams", "/console/teams.md")}: Go for your team at $20 per member per month, plus SSO, budgets and model access`,
-      `- ${link("Models", "/console/models.md")}: the models OpenCode Models serves, with list prices per million tokens`,
+      `- ${link("Models", "/console/models.md")}: the models QuantumCode Models serves, with list prices per million tokens`,
       `- ${link("Console API reference", "https://opencode.ai/console/api/v2/llms.txt")}: the Markdown reference, with a link to the OpenAPI spec, for Console models, usage export, budget policies, members, tags, and invitations`,
       `- ${link("Enterprise", "/console/enterprise.md")}: SSO, SCIM, budgets and policies for larger organizations, and how to talk to our team`,
     ].join("\n"),
@@ -62,18 +62,18 @@ export async function llmsText(locale: Locale) {
     ["/", "/changelog"].map(page).join("\n"),
     "## Docs",
     [
-      `- ${link("Docs index", docsLlms)}: the llms.txt of the OpenCode v2 docs, listing every docs page`,
-      docs("Intro", "/", "install OpenCode and connect a provider"),
-      docs("Config", "/config/", "the OpenCode config file"),
+      `- ${link("Docs index", docsLlms)}: the llms.txt of the QuantumCode v2 docs, listing every docs page`,
+      docs("Intro", "/", "install QuantumCode and connect a provider"),
+      docs("Config", "/config/", "the QuantumCode config file"),
       docs("Models", "/models/", "choose and configure models"),
       docs("Providers", "/providers/", "connect model providers"),
       docs("Agents", "/agents/", "built-in and custom agents"),
       docs("CLI", "/cli/", "the terminal interface and its commands"),
-      docs("SDK", "/build/sdk/", "run OpenCode inside your own app with @opencode/sdk"),
+      docs("SDK", "/build/sdk/", "run QuantumCode inside your own app with @opencode/sdk"),
       docs("AI", "/build/ai/", "call language and media models across 38 providers with @opencode/ai and opencode-ai"),
-      docs("JavaScript client", "/build/client/", "connect to a running OpenCode server from your own code"),
+      docs("JavaScript client", "/build/client/", "connect to a running QuantumCode server from your own code"),
       docs("Console", "/console/", "OpenCode Console: models, Go subscriptions and workspaces"),
-      docs("Migrate from V1", "/migrate-v1/", "upgrade from OpenCode 1"),
+      docs("Migrate from V1", "/migrate-v1/", "upgrade from QuantumCode 1"),
     ].join("\n"),
     "## Optional",
     [
@@ -84,7 +84,7 @@ export async function llmsText(locale: Locale) {
       page("/legal/terms-of-service"),
       `- ${link("Full site", context.route("/llms-full.txt"))}: the site's own pages in one Markdown file, without the docs or Console`,
       `- ${link("Discord", config.social.discord)}: the community`,
-      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind OpenCode, as plain text`,
+      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind QuantumCode, as plain text`,
       `- ${link("X", config.social.twitter)}: announcements`,
       `- ${link("Status", "https://status.opencode.ai")}: service status`,
     ].join("\n"),
@@ -97,7 +97,7 @@ export async function llmsFullText(locale: Locale) {
   const paths = Object.keys(pageMarkdown).filter((path) => path !== "/legal" && !pageMarkdown[path].draft)
   const contexts = await Promise.all(paths.map((path) => markdownContext(locale, pageMarkdown[path])))
   return blocks(
-    "# OpenCode: the full site",
+    "# QuantumCode: the full site",
     [
       sourceNote,
       "> Each page below starts with a heading that links its canonical URL. Cite that URL, not this file.",

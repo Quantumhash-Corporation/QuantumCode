@@ -1896,7 +1896,7 @@ A privileged host capability a plugin requests in `plugin.toml` (`capabilities =
 | `"network"` | Make outbound HTTP and WebSocket connections (`Http`, `WebSocket`). Since 1.20. |
 | `"workspace-write"` | Write, rename, delete, download, or open workspace files externally (`Workspace.WriteFileAsync`, `CreateDirAsync`, `DeleteFileAsync`, `RenameFileAsync`, `SaveDownloadAsync`, `SaveFileAsAsync`, `OpenIn`). Since 1.20. |
 | `"terminal"` | Create, attach to, and control workspace terminals (`Terminal`). Since 1.20. |
-| `"server-write"` | Send mutating requests to OpenCode servers (`Server.RequestAsync` non-GET/HEAD, `Server.PairAsync`, `Server.RpcAsync`, `Composer.SendAttachment`, and session-mutating `Commands.Run` ids: `session.undo`, `session.redo`, `session.compact`, `prompt.stop`). Since 1.20. |
+| `"server-write"` | Send mutating requests to QuantumCode servers (`Server.RequestAsync` non-GET/HEAD, `Server.PairAsync`, `Server.RpcAsync`, `Composer.SendAttachment`, and session-mutating `Commands.Run` ids: `session.undo`, `session.redo`, `session.compact`, `prompt.stop`). Since 1.20. |
 | `"servers"` | Register server sources and switch connected servers (`ctx.AddServerSource`, `Servers.Connect`). Since 1.20. |
 | `"secrets"` | Read, write, and delete credentials in the OS keychain (`Secrets`). Since 1.20. |
 | `"embeds"` | Create and control embedded web views and browser tabs (`Embeds`, `Browser`, `Contracts.Use("browser")`). Since 1.20. |
@@ -3523,7 +3523,7 @@ A short inline annotation a plugin attaches to a model row in the model picker (
 
 ### GoUsageWindow
 
-One OpenCode Go allowance window (`rolling`, `weekly`, or `monthly`).
+One QuantumCode Go allowance window (`rolling`, `weekly`, or `monthly`).
 
 | Field | Type | Description |
 |---|---|---|
@@ -3533,7 +3533,7 @@ One OpenCode Go allowance window (`rolling`, `weekly`, or `monthly`).
 
 ### GoUsage
 
-OpenCode Go allowance windows published to the model picker header (`Models.SetGoUsage`).
+QuantumCode Go allowance windows published to the model picker header (`Models.SetGoUsage`).
 
 | Field | Type | Description |
 |---|---|---|

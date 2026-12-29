@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
-import { isInvalidRequestError, OpenCode } from "@opencode/client"
+import { isInvalidRequestError, QuantumCode } from "@opencode/client"
 import { Database } from "@opencode/core/database/database"
 import { Environment } from "@opencode/core/environment/index"
 import { KV } from "@opencode/core/kv"
@@ -158,7 +158,7 @@ const home = Effect.fnUntraced(function* (
     state,
     context,
     machines: Context.get(context, Machines.Service),
-    api: OpenCode.make({
+    api: QuantumCode.make({
       baseUrl: HttpServer.formatAddress(http.address),
       headers: { authorization: `Basic ${btoa("opencode:secret")}` },
     }),

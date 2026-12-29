@@ -105,6 +105,9 @@ Call any endpoint below from Code Mode with `fetch("opencode:///api/...")`. Each
 
 - GET /api/project: List projects
 - PATCH /api/project/{projectID}: Update project
+- GET /api/experimental/project/{projectID}/instructions/entries (experimental): List project instruction entries
+- PUT /api/experimental/project/{projectID}/instructions/entries/{key} (experimental): Put project instruction entry
+- DELETE /api/experimental/project/{projectID}/instructions/entries/{key} (experimental): Remove project instruction entry
 
 ## api/provider.md
 

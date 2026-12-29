@@ -411,7 +411,7 @@ describe("image and decision generation", () => {
       ),
     available: (types) => Effect.succeed(catalog.filter((model) => (types ?? ["chat"]).includes(model.type ?? "chat"))),
   })
-  // An OpenCode Console login keeps its server and organization as credential metadata.
+  // An QuantumCode Console login keeps its server and organization as credential metadata.
   const mediaIntegrations = Layer.mock(Integration.Service, {
     revision: () => 0,
     connection: {
@@ -681,7 +681,7 @@ describe("image and decision generation", () => {
     }),
   )
 
-  mediaIt.effect("streams speech from OpenCode's speech API as it's made", () =>
+  mediaIt.effect("streams speech from QuantumCode's speech API as it's made", () =>
     Effect.gen(function* () {
       requests.length = 0
       const generate = yield* Generate.Service
@@ -905,12 +905,12 @@ describe("image and decision generation", () => {
         model: ref("opencode", "grok-voice-transcribe-2.0"),
         audio: { data: Buffer.from(WAV).toString("base64"), mime: "audio/wav" },
         language: "en",
-        prompt: "OpenCode",
+        prompt: "QuantumCode",
       })
       expect(requests[0]).toMatchObject({
         url: "https://opencode.ai/inference/openai/v1/audio/transcriptions",
         headers: { authorization: "Bearer console-token" },
-        body: { model: "grok-voice-transcribe-2.0", file: expect.anything(), language: "en", prompt: "OpenCode" },
+        body: { model: "grok-voice-transcribe-2.0", file: expect.anything(), language: "en", prompt: "QuantumCode" },
       })
       expect(JSON.parse(JSON.stringify(result))).toStrictEqual(result)
       expect(result).toMatchObject({
@@ -1014,7 +1014,7 @@ describe("image and decision generation", () => {
         model: ref("lalm", "chat-audio", "high"),
         audio,
         language: " en ",
-        prompt: " Names: OpenCode ",
+        prompt: " Names: QuantumCode ",
       })
       expect(JSON.parse(JSON.stringify(result))).toStrictEqual(result)
       expect(result).toStrictEqual({ text: "Spin the wheel.", tokens: { input: 11, output: 3 } })
@@ -1039,7 +1039,7 @@ describe("image and decision generation", () => {
         {
           role: "user",
           content: [
-            { type: "text", text: "<transcription-context>\nNames: OpenCode\n</transcription-context>" },
+            { type: "text", text: "<transcription-context>\nNames: QuantumCode\n</transcription-context>" },
             { type: "text", text: "<audio-starts>" },
             { type: "input_audio", input_audio: { data: audio.data, format: "wav" } },
             { type: "text", text: "<audio-ends>" },
@@ -1061,7 +1061,7 @@ describe("image and decision generation", () => {
       const result = yield* generate.transcription({
         model: ref("lalm", "chat-audio-image"),
         audio,
-        prompt: " Names: OpenCode ",
+        prompt: " Names: QuantumCode ",
         images: [{ data: "iVBORw0KGgo=", mime: "image/png" }],
       })
       expect(result).toStrictEqual({ text: "Spin the wheel.", tokens: { input: 11, output: 3 } })
@@ -1078,7 +1078,7 @@ describe("image and decision generation", () => {
         {
           role: "user",
           content: [
-            { type: "text", text: "<transcription-context>\nNames: OpenCode\n</transcription-context>" },
+            { type: "text", text: "<transcription-context>\nNames: QuantumCode\n</transcription-context>" },
             { type: "image_url", image_url: { url: "data:image/png;base64,iVBORw0KGgo=" } },
             { type: "text", text: "<audio-starts>" },
             { type: "input_audio", input_audio: { data: audio.data, format: "wav" } },
@@ -1094,7 +1094,7 @@ describe("image and decision generation", () => {
       yield* generate.transcription({
         model: ref("lalm", "chat-audio-image"),
         audio,
-        prompt: " Names: OpenCode ",
+        prompt: " Names: QuantumCode ",
         images: [],
       })
       expect(requests).toHaveLength(1)
@@ -1199,7 +1199,7 @@ describe("image and decision generation", () => {
         model: ref("alibaba-cn", "qwen3-asr-flash"),
         audio,
         language: "zh",
-        prompt: "Product name: OpenCode",
+        prompt: "Product name: QuantumCode",
       })
       expect(result).toStrictEqual({ text: "你好", tokens: { input: 8, output: 2 } })
       expect(requests).toHaveLength(1)
@@ -1216,7 +1216,7 @@ describe("image and decision generation", () => {
       expect(body.messages[0]?.role).toBe("system")
       expect(JSON.stringify(body.messages[0])).toContain("The spoken language is zh.")
       expect(JSON.stringify(body.messages[0])).toContain("<transcription-context>")
-      expect(JSON.stringify(body.messages[0])).toContain("Product name: OpenCode")
+      expect(JSON.stringify(body.messages[0])).toContain("Product name: QuantumCode")
       const content = (body.messages[1] as { content: ReadonlyArray<{ readonly type: string } & Record<string, unknown>> })
         ?.content
       expect(content).toHaveLength(1)

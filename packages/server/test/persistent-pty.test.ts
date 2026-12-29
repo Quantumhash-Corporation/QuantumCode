@@ -8,7 +8,7 @@ import { PersistentPty } from "@opencode/schema/persistent-pty"
 import { Session } from "@opencode/schema/session"
 import { Effect, Exit, Schema, Scope } from "effect"
 import { HttpServer } from "effect/http"
-import { OpenCode } from "../../client/src/promise/index"
+import { QuantumCode } from "../../client/src/promise/index"
 import { fakeDaemon } from "../../core/test/fixture/persistent-pty-daemon"
 import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
@@ -36,7 +36,7 @@ smoke(
         fs: { filewatcher: false },
       })
       const base = HttpServer.formatAddress(server.address)
-      const client = OpenCode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("opencode:secret")}` } })
+      const client = QuantumCode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("opencode:secret")}` } })
       const sessionID = "ses_terminal_read"
       expect(yield* Effect.promise(() => client.experimental.persistentPty.read({ sessionID }))).toBeNull()
       expect(existsSync(fixture.directory)).toBeFalse()
@@ -152,7 +152,7 @@ smoke(
         fs: { filewatcher: false },
       })
       const base = HttpServer.formatAddress(server.address)
-      const client = OpenCode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("opencode:secret")}` } })
+      const client = QuantumCode.make({ baseUrl: base, headers: { authorization: `Basic ${btoa("opencode:secret")}` } })
       const sessionID = Session.ID.make("ses_persistent_pty_rename")
       const terminal = yield* Effect.promise(() =>
         client.experimental.persistentPty.create({
@@ -330,14 +330,14 @@ const fallbackShell = process.platform === "win32" ? undefined : (Bun.which("sh"
     }),
 )
 
-async function waitForTitle(client: ReturnType<typeof OpenCode.make>, ptyID: string, title: string) {
+async function waitForTitle(client: ReturnType<typeof QuantumCode.make>, ptyID: string, title: string) {
   while (true) {
     if ((await client.experimental.persistentPty.get({ ptyID })).title === title) return
     await turn()
   }
 }
 
-async function waitForRead(client: ReturnType<typeof OpenCode.make>, sessionID: string, ptyID: string) {
+async function waitForRead(client: ReturnType<typeof QuantumCode.make>, sessionID: string, ptyID: string) {
   while (true) {
     const result = await client.experimental.persistentPty.read({ sessionID })
     if (result?.ptyID === ptyID) return result

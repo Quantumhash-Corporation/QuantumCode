@@ -1,4 +1,4 @@
-import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client"
+import type { QuantumCodeClient, QuantumCodeEvent } from "@opencode/client"
 import { createClientConnection, createPersistentPtyClient } from "@opencode/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { onCleanup } from "solid-js"
@@ -7,11 +7,11 @@ import { createMediaCache } from "../util/media"
 import { useLog } from "./log"
 
 type ManagedService = {
-  reconnect: (signal: AbortSignal) => Promise<{ api: OpenCodeClient; url?: string; headers?: Record<string, string> }>
+  reconnect: (signal: AbortSignal) => Promise<{ api: QuantumCodeClient; url?: string; headers?: Record<string, string> }>
   restart: () => Promise<void>
 }
 
-type ClientEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
+type ClientEventMap = { [Type in QuantumCodeEvent["type"]]: Extract<QuantumCodeEvent, { type: Type }> }
 
 export const {
   use: useClient,
@@ -20,7 +20,7 @@ export const {
 } = createSimpleContext({
   name: "Client",
   init: (props: {
-    api: OpenCodeClient
+    api: QuantumCodeClient
     url?: string
     headers?: Record<string, string>
     service?: ManagedService

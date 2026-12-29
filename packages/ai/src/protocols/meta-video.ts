@@ -39,7 +39,7 @@ export type Token = Schema.Schema.Type<typeof Token>
 
 const StartResponse = Schema.Struct({ id: Schema.String, status: optionalNull(Schema.String) })
 
-// OpenCode's inference serves the same job without `model`, `size` or `seconds`, and with its own billing in `usage`.
+// QuantumCode's inference serves the same job without `model`, `size` or `seconds`, and with its own billing in `usage`.
 const Job = Schema.Struct({
   id: optionalNull(Schema.String),
   status: Schema.String,
@@ -191,7 +191,7 @@ const decodeResult = Effect.fn("MetaVideo.decodeResult")(function* (
 })
 
 // Meta meters seconds of video in and out and the input images, reporting zero for inputs a request didn't use;
-// OpenCode's inference reports the USD it charged as `cost` instead.
+// QuantumCode's inference reports the USD it charged as `cost` instead.
 const toUsage = (usage: JsonObject) => {
   const positive = (key: string) => {
     const value = usage[key]

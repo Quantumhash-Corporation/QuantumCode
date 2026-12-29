@@ -6,7 +6,7 @@ import { onCleanup } from "solid-js"
 import { resolveThemeDocument } from "@opencode/theme/tui"
 import { ConfigProvider, useConfig, type Info } from "../../src/config"
 import { ThemeProvider, useTheme, useThemes } from "../../src/context/theme"
-import { getOpenCodeTheme, getOpenCodeClassicTheme } from "../../src/theme"
+import { getQuantumCodeTheme, getQuantumCodeClassicTheme } from "../../src/theme"
 import { emptyThemeSource, tmpdir } from "../fixture/fixture"
 import { TestTuiContexts } from "../fixture/tui-environment"
 import { createTuiResolvedConfig } from "../fixture/tui-runtime"
@@ -93,8 +93,8 @@ test("names the new theme opencode and the previous one opencode-classic", async
   try {
     app.renderer.start()
     await app.waitForFrame(() => themes !== undefined)
-    const newTheme = resolveThemeDocument(getOpenCodeTheme(), "dark").background.base
-    const classic = resolveThemeDocument(getOpenCodeClassicTheme(), "dark").background.base
+    const newTheme = resolveThemeDocument(getQuantumCodeTheme(), "dark").background.base
+    const classic = resolveThemeDocument(getQuantumCodeClassicTheme(), "dark").background.base
     expect(theme.background.base.equals(newTheme)).toBeTrue()
     expect(themes.set("opencode-classic")).toBeTrue()
     expect(theme.background.base.equals(classic)).toBeTrue()
@@ -150,7 +150,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
 
   try {
     await app.renderOnce()
-    const opencodeLight = resolveThemeDocument(getOpenCodeTheme(), "light").background.base
+    const opencodeLight = resolveThemeDocument(getQuantumCodeTheme(), "light").background.base
     expect(themes.selected).toBe("gruvbox")
     expect(themes.mode()).toBe("light")
     expect(theme.background.base.equals(opencodeLight)).toBeFalse()

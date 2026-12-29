@@ -269,6 +269,7 @@ const layer = Layer.effect(
           references: referenceInstructions.load(),
           mcp: mcpInstructions.load(tools),
           machines: machineInstructions.load(),
+          projectEntries: entries.loadProject(session.projectID),
           entries: entries.load(sessionID),
         },
         { concurrency: "unbounded" },
@@ -290,6 +291,9 @@ const layer = Layer.effect(
           loaded.discovery,
           loaded.builtins,
           loaded.cwd,
+          // Project memory loads before session entries: a same-key session entry still renders
+          // under its own `api/<key>` namespace, but the project source stays intact and visible.
+          loaded.projectEntries,
           loaded.entries,
           // Last: it changes whenever the user switches agents, so the sources above stay cached.
           AgentInstructions.make(agent.info),

@@ -16,7 +16,7 @@ export const content = {
     },
     "steer-your-sessions-from-your-phone": {
       text: "Steruj sesjami z telefonu.",
-      link: "Poznaj OpenCode Mobile",
+      link: "Poznaj QuantumCode Mobile",
     },
     "a-refreshed-desktop-app": {
       text: "Odświeżona aplikacja desktopowa.",
@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "Steruj OpenCode z własnych skryptów, zadań CI i narzędzi.",
+      body: "Steruj QuantumCode z własnych skryptów, zadań CI i narzędzi.",
       action: "Dokumentacja",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Aplikacja desktopowa na macOS, Windows i Linux",
+      title: "QuantumCode | Aplikacja desktopowa na macOS, Windows i Linux",
       description:
-        "Uruchamiaj dowolną liczbę agentów OpenCode równolegle, sprawdzaj każdą zmianę w przeglądarce obok sesji i wracaj do pracy na dowolnym urządzeniu. Na macOS, Windows i Linux.",
+        "Uruchamiaj dowolną liczbę agentów QuantumCode równolegle, sprawdzaj każdą zmianę w przeglądarce obok sesji i wracaj do pracy na dowolnym urządzeniu. Na macOS, Windows i Linux.",
       intro:
         "Uruchamiaj kilku agentów naraz, każdą sesję w osobnej karcie. Przeglądaj każdą zmianę jako diff, komentuj dowolną linię i sprawdzaj wynik we wbudowanej przeglądarce. Na macOS, Windows i Linux.",
       showcase: {
@@ -71,17 +71,17 @@ export const content = {
           body: "Uruchamiaj agentów na wszystkich swoich urządzeniach i kontynuuj w aplikacji desktopowej, terminalu lub na telefonie.",
         },
         "extend-it": {
-          title: "Rozszerzaj OpenCode",
-          body: "Podłącz swoje narzędzia i usługi, by agent mógł z nich korzystać. Możesz też zlecić OpenCode napisanie pluginów do samego OpenCode, z własnym interfejsem na pasku bocznym.",
+          title: "Rozszerzaj QuantumCode",
+          body: "Podłącz swoje narzędzia i usługi, by agent mógł z nich korzystać. Możesz też zlecić QuantumCode napisanie pluginów do samego QuantumCode, z własnym interfejsem na pasku bocznym.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile – sesje programowania na telefonie",
+      title: "QuantumCode | Mobile – sesje programowania na telefonie",
       description:
-        "Uruchamiaj sesje OpenCode i steruj nimi z telefonu. Rozmawiaj z agentem, który pracuje na Twoim komputerze.",
+        "Uruchamiaj sesje QuantumCode i steruj nimi z telefonu. Rozmawiaj z agentem, który pracuje na Twoim komputerze.",
       intro:
-        "Uruchamiaj sesje i steruj nimi z telefonu, gdziekolwiek jesteś. Połącz się głosowo z agentem albo otwórz dowolną sesję i wróć do pracy. Wszystko nadal działa w OpenCode na Twoim komputerze.",
+        "Uruchamiaj sesje i steruj nimi z telefonu, gdziekolwiek jesteś. Połącz się głosowo z agentem albo otwórz dowolną sesję i wróć do pracy. Wszystko nadal działa w QuantumCode na Twoim komputerze.",
       showcase: {
         voice: {
           title: "Głos",
@@ -98,9 +98,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Interfejs terminalowy agenta open source do programowania",
+      title: "QuantumCode | Interfejs terminalowy agenta open source do programowania",
       description:
-        "Szybki interfejs terminalowy OpenCode działa w każdej powłoce, w edytorze lub na zdalnym serwerze. Opisz zadanie, przeglądaj zmiany w widoku Diff i zatwierdzaj polecenia.",
+        "Szybki interfejs terminalowy QuantumCode działa w każdej powłoce, w edytorze lub na zdalnym serwerze. Opisz zadanie, przeglądaj zmiany w widoku Diff i zatwierdzaj polecenia.",
       intro:
         "Szybki interfejs terminalowy działa w każdej powłoce, w edytorze lub na zdalnym serwerze. Opisz zadanie własnymi słowami, śledź zmiany w widoku Diff i wybierz, które polecenia mają się uruchamiać automatycznie.",
       features: {
@@ -130,7 +130,7 @@ export const content = {
         },
         "any-server": {
           title: "Każdy serwer",
-          body: "Podaj URL serwera OpenCode z flagą --server, aby się z nim połączyć.",
+          body: "Podaj URL serwera QuantumCode z flagą --server, aby się z nim połączyć.",
         },
         "usage-stats": {
           title: "Statystyki użycia",
@@ -157,11 +157,11 @@ export const content = {
       },
     },
     sdk: {
-      title: "OpenCode | SDK TypeScript dla skryptów, zadań CI i narzędzi",
+      title: "QuantumCode | SDK TypeScript dla skryptów, zadań CI i narzędzi",
       description:
-        "Steruj OpenCode z własnych skryptów, zadań CI i narzędzi. Typowany klient TypeScript tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie na bieżąco.",
+        "Steruj QuantumCode z własnych skryptów, zadań CI i narzędzi. Typowany klient TypeScript tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie na bieżąco.",
       intro:
-        "Steruj OpenCode z własnych skryptów, zadań CI i narzędzi. SDK uruchamia OpenCode w Twoim procesie, z Twoją konfiguracją i modelami, a typowany klient tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie.",
+        "Steruj QuantumCode z własnych skryptów, zadań CI i narzędzi. SDK uruchamia QuantumCode w Twoim procesie, z Twoją konfiguracją i modelami, a typowany klient tworzy sesje, wysyła prompty i strumieniuje każde zdarzenie.",
       features: {
         "typescript-client": {
           title: "Klient TypeScript",
@@ -173,7 +173,7 @@ export const content = {
         },
         "any-model": {
           title: "Każdy model",
-          body: "Używa modeli skonfigurowanych w Twoim OpenCode.",
+          body: "Używa modeli skonfigurowanych w Twoim QuantumCode.",
         },
         "npm-or-bun": {
           title: "npm lub Bun",
@@ -181,7 +181,7 @@ export const content = {
         },
         "in-process-host": {
           title: "Host w procesie",
-          body: "Uruchamia OpenCode w pamięci, bez ruchu sieciowego.",
+          body: "Uruchamia QuantumCode w pamięci, bez ruchu sieciowego.",
         },
         "your-plugins": {
           title: "Twoje pluginy",
@@ -193,13 +193,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Uruchamiaj OpenCode w Durable Object Cloudflare na Workers.",
+          body: "Uruchamiaj QuantumCode w Durable Object Cloudflare na Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Napraw CI z kodu",
-          body: "Krótki skrypt zleca OpenCode naprawę testów, które nie przeszły, i uruchamia je ponownie.",
+          body: "Krótki skrypt zleca QuantumCode naprawę testów, które nie przeszły, i uruchamia je ponownie.",
         },
         "follow-every-step": {
           title: "Śledź każdy krok",
@@ -207,20 +207,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Twórz własne narzędzia",
-          body: "Wystarczy kilka linii kodu, by podłączyć OpenCode do botów, paneli i procesów.",
+          body: "Wystarczy kilka linii kodu, by podłączyć QuantumCode do botów, paneli i procesów.",
         },
         "in-your-process": {
           title: "W Twoim procesie",
-          body: "Uruchamia OpenCode w Twoim procesie, z Twoją konfiguracją i modelami.",
+          body: "Uruchamia QuantumCode w Twoim procesie, z Twoją konfiguracją i modelami.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, minimalny interfejs terminalowy dla agenta",
+      title: "QuantumCode | Mini, minimalny interfejs terminalowy dla agenta",
       description:
-        "Mini uruchamia OpenCode w minimalistycznym interfejsie terminalowym. Odpowiedzi trafiają do historii przewijania, a na dole zostają tylko pole na prompt i wiersz stanu.",
+        "Mini uruchamia QuantumCode w minimalistycznym interfejsie terminalowym. Odpowiedzi trafiają do historii przewijania, a na dole zostają tylko pole na prompt i wiersz stanu.",
       intro:
-        "Minimalistyczny interfejs terminalowy OpenCode. Uruchom opencode mini, a odpowiedzi trafią wprost do historii przewijania terminala. Przewijaj, wyszukuj i kopiuj je jak każdy inny wynik. Na dole zostają tylko pole na prompt i wiersz stanu.",
+        "Minimalistyczny interfejs terminalowy QuantumCode. Uruchom opencode mini, a odpowiedzi trafią wprost do historii przewijania terminala. Przewijaj, wyszukuj i kopiuj je jak każdy inny wynik. Na dole zostają tylko pole na prompt i wiersz stanu.",
       features: {
         "your-scrollback": {
           title: "Historia przewijania",
@@ -243,7 +243,7 @@ export const content = {
           body: "Wznów ostatnią sesję za pomocą -c lub wybierz dowolną sesję za pomocą -s.",
         },
         "same-opencode": {
-          title: "Ten sam OpenCode",
+          title: "Ten sam QuantumCode",
           body: "Ten sam serwer, agenci i modele co w innych aplikacjach.",
         },
         agents: {
@@ -259,16 +259,16 @@ export const content = {
   },
   extensionCard: {
     name: "Rozszerzenia",
-    body: "Używaj OpenCode w VS Code lub przez ACP w Zed i innych edytorach.",
+    body: "Używaj QuantumCode w VS Code lub przez ACP w Zed i innych edytorach.",
     action: "Zainstaluj",
   },
   extensions: {
     browse: {
       name: "Browse",
       body: "Pozwól agentom korzystać z Twojej przeglądarki.",
-      title: "OpenCode | Browse – Twoja przeglądarka dla agentów kodujących",
+      title: "QuantumCode | Browse – Twoja przeglądarka dla agentów kodujących",
       description:
-        "Browse pozwala OpenCode i innym klientom MCP korzystać z Twojej przeglądarki. Agenci czytają strony, klikają, wpisują tekst, robią zrzuty ekranu i nagrywają karty. Gdy trzeba się zalogować lub przejść 2FA, przekazują Ci kartę.",
+        "Browse pozwala QuantumCode i innym klientom MCP korzystać z Twojej przeglądarki. Agenci czytają strony, klikają, wpisują tekst, robią zrzuty ekranu i nagrywają karty. Gdy trzeba się zalogować lub przejść 2FA, przekazują Ci kartę.",
       intro:
         "Serwer MCP i rozszerzenie Chromium pozwalają agentom korzystać z Twojej własnej przeglądarki, wraz z kartami, aktywnymi logowaniami i rozszerzeniami. Agenci otwierają karty w grupach w tle, czytają strony, klikają, wpisują tekst, robią zrzuty ekranu i nagrywają karty. Gdy trzeba się zalogować, przejść 2FA lub zapłacić, przekazują Ci kartę i wznawiają pracę po kliknięciu Continue.",
       features: {
@@ -294,7 +294,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Każdy klient MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed i wiele innych.",
+          body: "QuantumCode, Claude Code, Cursor, Codex, Zed i wiele innych.",
         },
         "all-your-logins": {
           title: "Twoje aktywne logowania",
@@ -329,10 +329,10 @@ export const content = {
   },
   getStarted: {
     title: "Zacznij",
-    lead: "Najłatwiej zacząć od pobrania OpenCode i użycia darmowych modeli. Nie potrzebujesz konta. Jeśli chcesz więcej, skorzystaj z własnej subskrypcji lub wybierz OpenCode Go.",
+    lead: "Najłatwiej zacząć od pobrania QuantumCode i użycia darmowych modeli. Nie potrzebujesz konta. Jeśli chcesz więcej, skorzystaj z własnej subskrypcji lub wybierz OpenCode Go.",
     phrases: {
       "download-opencode": {
-        text: "pobrania OpenCode",
+        text: "pobrania QuantumCode",
       },
       "free-models": {
         text: "darmowych modeli",
@@ -370,7 +370,7 @@ export const content = {
       },
       "use-free-models": {
         title: "Używaj darmowych modeli",
-        line: "OpenCode ma zestaw darmowych modeli. Konto nie jest potrzebne.",
+        line: "QuantumCode ma zestaw darmowych modeli. Konto nie jest potrzebne.",
       },
       "add-more-models": {
         title: "Więcej modeli",
@@ -378,12 +378,12 @@ export const content = {
       },
     },
     sentence:
-      "Pobierz OpenCode, zacznij od darmowych modeli, a gdy zechcesz więcej, użyj własnej subskrypcji lub OpenCode Go.",
+      "Pobierz QuantumCode, zacznij od darmowych modeli, a gdy zechcesz więcej, użyj własnej subskrypcji lub OpenCode Go.",
   },
   byos: {
     title: "Twoja subskrypcja",
     headline: "Korzystaj z subskrypcji, które już masz.",
-    line: "Zaloguj się przez ChatGPT Plus lub Pro albo GitHub Copilot. Możesz też wybrać subskrypcję OpenCode.",
+    line: "Zaloguj się przez ChatGPT Plus lub Pro albo GitHub Copilot. Możesz też wybrać subskrypcję QuantumCode.",
     yours: {
       label: "Twoja subskrypcja",
       items: {
@@ -395,9 +395,9 @@ export const content = {
         },
       },
     },
-    planLinks: ["subskrypcję OpenCode", "OpenCode Go"],
+    planLinks: ["subskrypcję QuantumCode", "OpenCode Go"],
     ours: {
-      label: "Plany OpenCode",
+      label: "Plany QuantumCode",
     },
   },
   brand: {
@@ -409,7 +409,7 @@ export const content = {
     },
     naming: {
       title: "Nazwa",
-      body: "Pisz OpenCode jako jedno słowo, z wielkim O i wielkim C. Nie pisz Opencode, Open Code, OpenCode AI ani Open-Code.",
+      body: "Pisz QuantumCode jako jedno słowo, z wielkim O i wielkim C. Nie pisz Opencode, Open Code, QuantumCode AI ani Open-Code.",
       code: "Zapisu `opencode` małymi literami używaj tylko w kodzie i nazwach pakietów, takich jak `opencode-figma` czy `@acme/opencode-plugin`.",
     },
     families: {
@@ -433,7 +433,7 @@ export const content = {
       },
       wordmark: {
         title: "Logotyp",
-        body: "Pełna nazwa zapisana charakterystycznymi literami OpenCode. Używaj logotypu, gdy masz miejsce na całą nazwę.",
+        body: "Pełna nazwa zapisana charakterystycznymi literami QuantumCode. Używaj logotypu, gdy masz miejsce na całą nazwę.",
         assets: {
           light: {
             name: "Jasny",
@@ -638,7 +638,7 @@ export const content = {
     },
     integrations: {
       title: "Integracje",
-      body: "Za pomocą odznaki lub zestawienia logotypów pokaż, że Twój plugin, narzędzie lub usługa współpracują z OpenCode albo że Twój projekt z niego korzysta. Nazwij projekt tak, by było jasne, że jest Twój.",
+      body: "Za pomocą odznaki lub zestawienia logotypów pokaż, że Twój plugin, narzędzie lub usługa współpracują z QuantumCode albo że Twój projekt z niego korzysta. Nazwij projekt tak, by było jasne, że jest Twój.",
       badges: {
         body: "Umieść odznakę w README, dokumentacji lub na stronie i ustaw odsyłacz do opencode.ai. Dobierz jasny lub ciemny plik do tła (HTML przełącza wersje automatycznie). Nie zmieniaj kolorów ani tekstu.",
         sizes: "Każdy styl jest dostępny w rozmiarach 20, 32 i 44 px (Shields tylko 20 px), w formacie SVG i jako PNG w skali 2×.",
@@ -646,13 +646,13 @@ export const content = {
         groups: {
           "works-with": {
             title: "Działa z",
-            alt: "Działa z OpenCode",
-            body: "Dla pluginów, dostawców i narzędzi, które działają z OpenCode.",
+            alt: "Działa z QuantumCode",
+            body: "Dla pluginów, dostawców i narzędzi, które działają z QuantumCode.",
           },
           "built-with": {
             title: "Zbudowane z",
-            alt: "Zbudowane z OpenCode",
-            body: "Dla projektów stworzonych z OpenCode.",
+            alt: "Zbudowane z QuantumCode",
+            body: "Dla projektów stworzonych z QuantumCode.",
           },
         },
         styles: {
@@ -672,7 +672,7 @@ export const content = {
       },
       lockup: {
         title: "Zestawienie logo partnerów",
-        body: "Umieść logo OpenCode obok logo partnera i oddziel je znakiem ×. Zostaw po 3 kreski odstępu z obu stron znaku. Dobierz rozmiar logo partnera tak, by optycznie miało tę samą wysokość co logo OpenCode. Zachowaj pole ochronne wokół całości.",
+        body: "Umieść logo QuantumCode obok logo partnera i oddziel je znakiem ×. Zostaw po 3 kreski odstępu z obu stron znaku. Dobierz rozmiar logo partnera tak, by optycznie miało tę samą wysokość co logo QuantumCode. Zachowaj pole ochronne wokół całości.",
         partners: {
           github: {
             name: "GitHub",
@@ -682,12 +682,12 @@ export const content = {
       naming: {
         title: "Nazwa projektu",
         body: "Zacznij od własnej nazwy, aby było jasne, że projekt jest Twój.",
-        rule: "Pisz `Linear for OpenCode` albo nazwij pakiet `opencode-linear`. Nie pisz `OpenCode Linear` ani `Linear by OpenCode`.",
+        rule: "Pisz `Linear for QuantumCode` albo nazwij pakiet `opencode-linear`. Nie pisz `QuantumCode Linear` ani `Linear by QuantumCode`.",
       },
     },
     trademarks: {
       title: "Znaki towarowe",
-      body: "OpenCode i logo OpenCode są znakami towarowymi Anomaly. Nie używaj ich, aby sugerować, że Anomaly Cię popiera lub sponsoruje, w nazwie produktu czy firmy ani na gadżetach bez zgody.",
+      body: "QuantumCode i logo QuantumCode są znakami towarowymi Anomaly. Nie używaj ich, aby sugerować, że Anomaly Cię popiera lub sponsoruje, w nazwie produktu czy firmy ani na gadżetach bez zgody.",
       contact: {
         before: "W razie pytań napisz na ",
         after: ".",
@@ -695,21 +695,21 @@ export const content = {
     },
   },
   press: {
-    title: "OpenCode | Materiały prasowe, informacje o firmie i zasoby marki",
+    title: "QuantumCode | Materiały prasowe, informacje o firmie i zasoby marki",
     description:
-      "Materiały prasowe OpenCode: informacje o OpenCode i firmie Anomaly, logo i logotypy do pobrania oraz kontakt dla prasy.",
+      "Materiały prasowe QuantumCode: informacje o QuantumCode i firmie Anomaly, logo i logotypy do pobrania oraz kontakt dla prasy.",
     hero: {
       title: "Prasa",
-      body: "Informacje, zasoby marki i kontakty dla osób piszących o OpenCode i Anomaly.",
+      body: "Informacje, zasoby marki i kontakty dla osób piszących o QuantumCode i Anomaly.",
     },
     company: {
       title: "O Anomaly",
-      lead: "Anomaly to firma, która stoi za OpenCode. Tworzy narzędzia open source dla programistów.",
+      lead: "Anomaly to firma, która stoi za QuantumCode. Tworzy narzędzia open source dla programistów.",
       more: "Pozostałe projekty, m.in. SST i OpenTUI, mają otwarty kod dostępny na [GitHub](github).",
       learnMore: "Więcej informacji znajdziesz na [anoma.ly](site).",
       projects: {
         opencode: {
-          name: "OpenCode",
+          name: "QuantumCode",
           body: "Agent do programowania z otwartym kodem źródłowym, dostępny jako aplikacja desktopowa, terminalowa i mobilna oraz SDK. Licencja MIT i ponad 220 000 gwiazdek na GitHubie.",
         },
         sst: {
@@ -718,7 +718,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "Biblioteka do interfejsów terminalowych w TypeScript, React lub Solid, z rdzeniem w Zig. OpenCode używa jej produkcyjnie. Ponad 13 000 gwiazdek na GitHubie.",
+          body: "Biblioteka do interfejsów terminalowych w TypeScript, React lub Solid, z rdzeniem w Zig. QuantumCode używa jej produkcyjnie. Ponad 13 000 gwiazdek na GitHubie.",
         },
         "models-dev": {
           name: "Models.dev",
@@ -735,31 +735,31 @@ export const content = {
       },
     },
     about: {
-      title: "O OpenCode",
-      body: "Opisy OpenCode i jego produktów w wersji długiej i krótkiej, gotowe do skopiowania.",
+      title: "O QuantumCode",
+      body: "Opisy QuantumCode i jego produktów w wersji długiej i krótkiej, gotowe do skopiowania.",
       boilerplate: {
-        long: "OpenCode to agent do programowania z otwartym kodem źródłowym. Jest dostępny jako aplikacja desktopowa, interfejs terminalowy, aplikacja mobilna i SDK. Działa z modelami dowolnego dostawcy, w tym Claude, GPT i Gemini. Anomaly rozwija OpenCode na licencji MIT. Projekt ma ponad 220 000 gwiazdek na GitHubie i ponad 1000 współtwórców. Co miesiąc korzysta z niego ponad 22 mln programistów.",
+        long: "QuantumCode to agent do programowania z otwartym kodem źródłowym. Jest dostępny jako aplikacja desktopowa, interfejs terminalowy, aplikacja mobilna i SDK. Działa z modelami dowolnego dostawcy, w tym Claude, GPT i Gemini. Anomaly rozwija QuantumCode na licencji MIT. Projekt ma ponad 220 000 gwiazdek na GitHubie i ponad 1000 współtwórców. Co miesiąc korzysta z niego ponad 22 mln programistów.",
         short:
-          "OpenCode to agent do programowania z otwartym kodem źródłowym od Anomaly. Jest dostępny w aplikacji desktopowej, terminalu, na telefonie i przez SDK.",
+          "QuantumCode to agent do programowania z otwartym kodem źródłowym od Anomaly. Jest dostępny w aplikacji desktopowej, terminalu, na telefonie i przez SDK.",
       },
       products: {
         "opencode-console": {
           name: "OpenCode Console",
-          long: "OpenCode Console to aplikacja webowa, w której programiści i zespoły kupują dostęp do modeli AI dla OpenCode i innych agentów kodujących oraz nim zarządzają. Oferuje subskrypcje OpenCode Go oraz inferencję z najnowocześniejszymi modelami i modelami z otwartymi wagami. W rozliczeniu za użycie opłata za każde żądanie jest pobierana z wcześniej doładowanego salda. Zespoły mają do dyspozycji obszary robocze z rolami Member, Admin i Owner, limity wydatków dla obszaru roboczego i poszczególnych użytkowników, logowanie jednokrotne przez Okta, Microsoft Entra ID lub Google Workspace oraz SCIM. Console obsługuje ponad 30 dostawców, więc zespoły mogą podłączyć swoje dotychczasowe konta. Inferencja OpenCode jest opcjonalna. Adres: opencode.ai/console.",
+          long: "OpenCode Console to aplikacja webowa, w której programiści i zespoły kupują dostęp do modeli AI dla QuantumCode i innych agentów kodujących oraz nim zarządzają. Oferuje subskrypcje OpenCode Go oraz inferencję z najnowocześniejszymi modelami i modelami z otwartymi wagami. W rozliczeniu za użycie opłata za każde żądanie jest pobierana z wcześniej doładowanego salda. Zespoły mają do dyspozycji obszary robocze z rolami Member, Admin i Owner, limity wydatków dla obszaru roboczego i poszczególnych użytkowników, logowanie jednokrotne przez Okta, Microsoft Entra ID lub Google Workspace oraz SCIM. Console obsługuje ponad 30 dostawców, więc zespoły mogą podłączyć swoje dotychczasowe konta. Inferencja QuantumCode jest opcjonalna. Adres: opencode.ai/console.",
           short:
             "OpenCode Console to aplikacja webowa Anomaly. Oferuje dostęp do modeli AI z rozliczeniem za użycie, subskrypcje OpenCode Go i funkcje dla zespołów, takie jak budżety i logowanie jednokrotne.",
         },
         "opencode-go": {
           name: "OpenCode Go",
-          long: "OpenCode Go to subskrypcja dla programistów, którzy wolą stałą miesięczną opłatę za dostęp do modeli do programowania. Go kosztuje $10 miesięcznie, Go Plus z wyższymi limitami kosztuje $40 miesięcznie, a Go Teams $20 miesięcznie za członka. Każdy plan obejmuje wybrane modele przetestowane z myślą o agentach kodujących. Limit miesięczny dla każdego modelu jest wyrażony w dolarach. W oknach kroczących limit wynosi 20% miesięcznej kwoty na 5 godzin i 50% na tydzień. Subskrybenci mogą doładować saldo, z którego pobierane są opłaty za użycie poza limitem, i zrezygnować w każdej chwili. Go działa z OpenCode i innymi agentami. Adres: opencode.ai/console/go.",
+          long: "OpenCode Go to subskrypcja dla programistów, którzy wolą stałą miesięczną opłatę za dostęp do modeli do programowania. Go kosztuje $10 miesięcznie, Go Plus z wyższymi limitami kosztuje $40 miesięcznie, a Go Teams $20 miesięcznie za członka. Każdy plan obejmuje wybrane modele przetestowane z myślą o agentach kodujących. Limit miesięczny dla każdego modelu jest wyrażony w dolarach. W oknach kroczących limit wynosi 20% miesięcznej kwoty na 5 godzin i 50% na tydzień. Subskrybenci mogą doładować saldo, z którego pobierane są opłaty za użycie poza limitem, i zrezygnować w każdej chwili. Go działa z QuantumCode i innymi agentami. Adres: opencode.ai/console/go.",
           short:
             "OpenCode Go to miesięczna subskrypcja Anomaly dla programistów. Obejmuje wybrane modele do programowania z miesięcznymi limitami użycia. Cena od $10 miesięcznie.",
         },
         "opencode-data": {
-          name: "OpenCode Data",
-          long: "OpenCode Data to publiczny dashboard, który pokazuje, jakich modeli AI programiści używają w OpenCode i jak ta struktura zmienia się w czasie. Publikuje ranking najpopularniejszych modeli, zużycie tokenów, koszty sesji i tokenów, współczynniki cache, udziały w rynku i podział na kraje. Dane są agregowane co godzinę, z dniami i tygodniami w UTC. Liczby użytkowników i sesji są przybliżone, a koszty opierają się na cenach katalogowych z katalogu modeli OpenCode. Dziennikarze mogą cytować go jako OpenCode Data (opencode.ai/data) z godziną aktualizacji podaną na stronie.",
+          name: "QuantumCode Data",
+          long: "QuantumCode Data to publiczny dashboard, który pokazuje, jakich modeli AI programiści używają w QuantumCode i jak ta struktura zmienia się w czasie. Publikuje ranking najpopularniejszych modeli, zużycie tokenów, koszty sesji i tokenów, współczynniki cache, udziały w rynku i podział na kraje. Dane są agregowane co godzinę, z dniami i tygodniami w UTC. Liczby użytkowników i sesji są przybliżone, a koszty opierają się na cenach katalogowych z katalogu modeli QuantumCode. Dziennikarze mogą cytować go jako QuantumCode Data (opencode.ai/data) z godziną aktualizacji podaną na stronie.",
           short:
-            "OpenCode Data to publiczny dashboard pod adresem opencode.ai/data, który szereguje modele AI według rzeczywistego użycia w OpenCode, z tokenami, kosztami i udziałami w rynku aktualizowanymi co godzinę.",
+            "QuantumCode Data to publiczny dashboard pod adresem opencode.ai/data, który szereguje modele AI według rzeczywistego użycia w QuantumCode, z tokenami, kosztami i udziałami w rynku aktualizowanymi co godzinę.",
         },
       },
     },
@@ -790,7 +790,7 @@ export const content = {
         },
         "opencode-1-0": {
           date: "Paź 2025",
-          text: "OpenCode 1.0",
+          text: "QuantumCode 1.0",
         },
         "desktop-app-ships": {
           date: "Gru 2025",
@@ -802,7 +802,7 @@ export const content = {
         },
         "opencode-2-0": {
           date: "Wrz 2026",
-          text: "OpenCode 2.0",
+          text: "QuantumCode 2.0",
         },
         "220-000-github-stars": {
           date: "Lis 2026",
@@ -812,7 +812,7 @@ export const content = {
     },
     news: {
       title: "Najnowsze wydania",
-      intro: "Często wydajemy nowe wersje OpenCode. Oto najnowsze wydania, które wprowadzają nowe funkcje.",
+      intro: "Często wydajemy nowe wersje QuantumCode. Oto najnowsze wydania, które wprowadzają nowe funkcje.",
       changelog: {
         text: "Dziennik zmian",
       },
@@ -823,7 +823,7 @@ export const content = {
     media: {
       title: "Media",
       intro:
-        "Zrzuty i krótkie filmy każdej aplikacji, nagrane z prawdziwego produktu. Możesz ich używać, pisząc o OpenCode.",
+        "Zrzuty i krótkie filmy każdej aplikacji, nagrane z prawdziwego produktu. Możesz ich używać, pisząc o QuantumCode.",
       note: "Wszystkie nagrania używają ciemnego motywu. Zrzuty i okładki to pliki JPG do 1920 × 1080 lub 1080 × 1350 w pionie. Filmy to klipy MP4 bez dźwięku.",
       products: {
         desktop: {
@@ -990,13 +990,13 @@ export const content = {
     brand: {
       title: "Marka",
       before:
-        "Pobierz logo i logotypy OpenCode w jednym pliku ZIP. Pojedyncze pliki, warianty i zasady użycia znajdziesz na ",
+        "Pobierz logo i logotypy QuantumCode w jednym pliku ZIP. Pojedyncze pliki, warianty i zasady użycia znajdziesz na ",
       link: {
         text: "stronie marki",
       },
       after: ".",
       usage:
-        "Możesz używać tych plików, pisząc o OpenCode. Nie zmieniaj ich i nie sugeruj, że OpenCode popiera Twoją pracę.",
+        "Możesz używać tych plików, pisząc o QuantumCode. Nie zmieniaj ich i nie sugeruj, że QuantumCode popiera Twoją pracę.",
     },
     product: {
       title: "Produkt",
@@ -1007,7 +1007,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "Najnowsza aplikacja OpenCode. Połącz się głosowo z agentem w sesji, a potem przeglądaj i zatwierdzaj jego zmiany z telefonu, gdziekolwiek jesteś.",
+          body: "Najnowsza aplikacja QuantumCode. Połącz się głosowo z agentem w sesji, a potem przeglądaj i zatwierdzaj jego zmiany z telefonu, gdziekolwiek jesteś.",
         },
         terminal: {
           name: "Terminal",
@@ -1028,7 +1028,7 @@ export const content = {
         },
         support: {
           title: "Pomoc",
-          body: "Aby uzyskać pomoc z OpenCode, dodaj zgłoszenie lub zapytaj społeczność. W sprawie konta i rozliczeń napisz do nas.",
+          body: "Aby uzyskać pomoc z QuantumCode, dodaj zgłoszenie lub zapytaj społeczność. W sprawie konta i rozliczeń napisz do nas.",
           links: {
             "github-issues": {
               text: "Zgłoszenia na GitHubie",
@@ -1105,7 +1105,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini jest częścią OpenCode CLI. Zainstaluj go dowolnym z tych sposobów, a potem uruchom opencode mini.",
+      lead: "Mini jest częścią QuantumCode CLI. Zainstaluj go dowolnym z tych sposobów, a potem uruchom opencode mini.",
       commands: {
         curl: {
           name: "Skrypt",
@@ -1124,11 +1124,11 @@ export const content = {
     title: "Połącz telefon",
     cardTitle: "Sparuj telefon jednym poleceniem",
     intro:
-      "OpenCode Mobile pozwala zdalnie sterować OpenCode na Twoim komputerze. Sesje nadal działają na komputerze. W aplikacji możesz je przeglądać i nimi sterować.",
+      "QuantumCode Mobile pozwala zdalnie sterować QuantumCode na Twoim komputerze. Sesje nadal działają na komputerze. W aplikacji możesz je przeglądać i nimi sterować.",
     steps: {
       "get-the-app": {
         title: "Pobierz aplikację",
-        body: "Zainstaluj OpenCode na iPhonie z App Store lub na telefonie z systemem Android z Google Play.",
+        body: "Zainstaluj QuantumCode na iPhonie z App Store lub na telefonie z systemem Android z Google Play.",
       },
       "run-this-on-your-computer": {
         title: "Uruchom polecenie na komputerze",

@@ -37,7 +37,7 @@ import type { PtyTicket } from "@opencode/schema/pty-ticket"
 import type { PermissionSaved } from "@opencode/schema/permission-saved"
 import type { FileSystem } from "@opencode/schema/filesystem"
 import type { Command } from "@opencode/schema/command"
-import type { OpenCodeEvent } from "@opencode/protocol/groups/event"
+import type { QuantumCodeEvent } from "@opencode/protocol/groups/event"
 import type { Pty } from "@opencode/schema/pty"
 import type { BlobStore } from "@opencode/schema/blob-store"
 import type { Automation } from "@opencode/schema/automation"
@@ -2085,6 +2085,41 @@ export interface ProjectApi<E = never> {
   readonly update: ProjectUpdateOperation<E>
 }
 
+export type ExperimentalProjectInstructionsEntryListInput = { readonly projectID: Project.ID }
+export type ExperimentalProjectInstructionsEntryListOutput = ReadonlyArray<InstructionEntry.Info>
+export type ExperimentalProjectInstructionsEntryListOperation<E = never> = (
+  input: ExperimentalProjectInstructionsEntryListInput,
+) => Effect.Effect<ExperimentalProjectInstructionsEntryListOutput, E>
+
+export type ExperimentalProjectInstructionsEntryPutInput = {
+  readonly projectID: Project.ID
+  readonly key: InstructionEntry.Key
+  readonly value: Schema.Json
+}
+export type ExperimentalProjectInstructionsEntryPutOutput = void
+export type ExperimentalProjectInstructionsEntryPutOperation<E = never> = (
+  input: ExperimentalProjectInstructionsEntryPutInput,
+) => Effect.Effect<ExperimentalProjectInstructionsEntryPutOutput, E>
+
+export type ExperimentalProjectInstructionsEntryRemoveInput = {
+  readonly projectID: Project.ID
+  readonly key: InstructionEntry.Key
+}
+export type ExperimentalProjectInstructionsEntryRemoveOutput = void
+export type ExperimentalProjectInstructionsEntryRemoveOperation<E = never> = (
+  input: ExperimentalProjectInstructionsEntryRemoveInput,
+) => Effect.Effect<ExperimentalProjectInstructionsEntryRemoveOutput, E>
+
+export interface ExperimentalProjectApi<E = never> {
+  readonly instructions: {
+    readonly entry: {
+      readonly list: ExperimentalProjectInstructionsEntryListOperation<E>
+      readonly put: ExperimentalProjectInstructionsEntryPutOperation<E>
+      readonly remove: ExperimentalProjectInstructionsEntryRemoveOperation<E>
+    }
+  }
+}
+
 export type FormListInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
 export type FormListOutput = { readonly location: Location.PublicRef; readonly data: ReadonlyArray<Form.Info> }
 export type FormListOperation<E = never> = (input?: FormListInput) => Effect.Effect<FormListOutput, E>
@@ -2361,7 +2396,7 @@ export type EventSubscribeInput = {
       >
     | undefined
 }
-export type EventSubscribeOutput = OpenCodeEvent
+export type EventSubscribeOutput = QuantumCodeEvent
 export type EventSubscribeOperation<E = never> = (input?: EventSubscribeInput) => Stream.Stream<EventSubscribeOutput, E>
 
 export interface EventApi<E = never> {
@@ -3619,6 +3654,7 @@ export interface AppApi<E = never> {
     readonly voice: ExperimentalVoiceApi<E>
     readonly integration: ExperimentalIntegrationApi<E>
     readonly mcp: ExperimentalMcpApi<E>
+    readonly project: ExperimentalProjectApi<E>
     readonly file: ExperimentalFileApi<E>
     readonly migration: ExperimentalMigrationApi<E>
     readonly usage: ExperimentalUsageApi<E>

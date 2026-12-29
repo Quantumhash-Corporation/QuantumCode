@@ -32,8 +32,8 @@ const EXCLUDED_WIN_BINARIES = new Set(["opencode.exe", "ssh.exe", "wsl.exe"])
 
 const PREFERRED_MAC_BINARIES = [
   "opencode-desktop",
-  "OpenCode",
-  "OpenCode Dev",
+  "QuantumCode",
+  "QuantumCode Dev",
   "opencode-dev",
   "opencode-rune",
 ]
@@ -585,10 +585,10 @@ function shouldUnsetEnv(key: string): boolean {
 function findExecutableInDir(dir: string): string | null {
   if (!existsSync(dir)) return null
   const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
-  // On case-insensitive NTFS, omit `OpenCode.exe` so it cannot match the `opencode.exe` CLI shim.
+  // On case-insensitive NTFS, omit `QuantumCode.exe` so it cannot match the `opencode.exe` CLI shim.
   const candidates = process.platform === "win32"
-    ? ["opencode-desktop.exe", "OpenCode Dev.exe"]
-    : ["opencode-desktop", "OpenCode", "OpenCode Dev"]
+    ? ["opencode-desktop.exe", "QuantumCode Dev.exe"]
+    : ["opencode-desktop", "QuantumCode", "QuantumCode Dev"]
 
   for (const name of candidates) {
     const full = join(dir, name)

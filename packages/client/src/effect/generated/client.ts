@@ -203,6 +203,12 @@ import type {
   ProjectListOutput,
   ProjectUpdateInput,
   ProjectUpdateOutput,
+  ExperimentalProjectInstructionsEntryListInput,
+  ExperimentalProjectInstructionsEntryListOutput,
+  ExperimentalProjectInstructionsEntryPutInput,
+  ExperimentalProjectInstructionsEntryPutOutput,
+  ExperimentalProjectInstructionsEntryRemoveInput,
+  ExperimentalProjectInstructionsEntryRemoveOutput,
   FormListInput,
   FormListOutput,
   PermissionRequestListInput,
@@ -1515,6 +1521,42 @@ const adaptGroupProject = (raw: RawClient["server.project"]) => ({
   update: EndpointProjectUpdate(raw),
 })
 
+const EndpointExperimentalProjectInstructionsEntryList =
+  (raw: RawClient["server.project"]) => (input: ExperimentalProjectInstructionsEntryListInput) =>
+    preserveEffect<ExperimentalProjectInstructionsEntryListOutput>()(
+      raw["project.instructions.entry.list"]({ params: { projectID: input["projectID"] } }).pipe(
+        Effect.mapError(mapClientError),
+        Effect.map((value) => value.data),
+      ),
+    )
+
+const EndpointExperimentalProjectInstructionsEntryPut =
+  (raw: RawClient["server.project"]) => (input: ExperimentalProjectInstructionsEntryPutInput) =>
+    preserveEffect<ExperimentalProjectInstructionsEntryPutOutput>()(
+      raw["project.instructions.entry.put"]({
+        params: { projectID: input["projectID"], key: input["key"] },
+        payload: { value: input["value"] },
+      }).pipe(Effect.mapError(mapClientError)),
+    )
+
+const EndpointExperimentalProjectInstructionsEntryRemove =
+  (raw: RawClient["server.project"]) => (input: ExperimentalProjectInstructionsEntryRemoveInput) =>
+    preserveEffect<ExperimentalProjectInstructionsEntryRemoveOutput>()(
+      raw["project.instructions.entry.remove"]({ params: { projectID: input["projectID"], key: input["key"] } }).pipe(
+        Effect.mapError(mapClientError),
+      ),
+    )
+
+const adaptGroupExperimentalProject = (raw: RawClient["server.project"]) => ({
+  instructions: {
+    entry: {
+      list: EndpointExperimentalProjectInstructionsEntryList(raw),
+      put: EndpointExperimentalProjectInstructionsEntryPut(raw),
+      remove: EndpointExperimentalProjectInstructionsEntryRemove(raw),
+    },
+  },
+})
+
 const EndpointFormList = (raw: RawClient["server.form"]) => (input?: FormListInput) =>
   preserveEffect<FormListOutput>()(
     raw["form.list"]({ query: { location: input?.["location"] } }).pipe(Effect.mapError(mapClientError)),
@@ -2563,6 +2605,7 @@ const adaptClient = (raw: RawClient) => {
       voice: adaptGroupExperimentalVoice(raw["server.voice"]),
       integration: adaptGroupExperimentalIntegration(raw["server.integration"]),
       mcp: adaptGroupExperimentalMcp(raw["server.mcp"]),
+      project: adaptGroupExperimentalProject(raw["server.project"]),
       file: adaptGroupExperimentalFile(raw["server.fs"]),
       migration: adaptGroupExperimentalMigration(raw["server.migration"]),
       usage: adaptGroupExperimentalUsage(raw["server.usage"]),

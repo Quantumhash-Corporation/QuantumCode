@@ -81,7 +81,7 @@ describe.concurrent("Snapshot", () => {
   )
 
   testEffect(Layer.empty).live(
-    "doesn't snapshot a home folder, or a folder that holds OpenCode's data, as a Git worktree",
+    "doesn't snapshot a home folder, or a folder that holds QuantumCode's data, as a Git worktree",
     () =>
       withTempDir((tmp) =>
         Effect.gen(function* () {

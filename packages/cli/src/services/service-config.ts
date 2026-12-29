@@ -2,7 +2,7 @@ import { Global } from "@opencode/util/global"
 import { OPENCODE_CHANNEL, OPENCODE_VERSION } from "../version"
 import { Hash } from "@opencode/util/hash"
 import { Service } from "@opencode/client/effect/service"
-import { OpenCode } from "@opencode/client/promise"
+import { QuantumCode } from "@opencode/client/promise"
 import { Effect, FileSystem, Option, Result, Schedule, Schema } from "effect"
 import { randomBytes } from "crypto"
 import path from "path"
@@ -175,13 +175,13 @@ const matchesStar = /^\**[*?]\**$/
 // Read-only policy check against an already-running service (never starts one or mints a pairing code) so a deny
 // policy fails before the consent prompt, tunnel provisioning, restart, or saving remote=true.
 export const assertRemoteAllowed = Effect.fn("cli.service-config.assert-remote-allowed")(function* (
-  client?: ReturnType<typeof OpenCode.make>,
+  client?: ReturnType<typeof QuantumCode.make>,
 ) {
   const target =
     client ??
     (yield* Service.discover({ file: yield* registrationFile() }).pipe(
       Effect.map((endpoint) =>
-        endpoint ? OpenCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) }) : undefined,
+        endpoint ? QuantumCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) }) : undefined,
       ),
     ))
   if (target === undefined) return

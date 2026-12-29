@@ -221,7 +221,7 @@ A plugin is its folder and nothing else: `plugin.toml`, `*.js`/`*.jsx`/`*.ts`/`*
 
 ## 9. Zero-build TypeScript, JSX, and bundling
 
-OpenCode Desktop compiles `.ts`, `.jsx`, and `.tsx` entry files (`entry` / `app` in `plugin.toml`) and sibling modules directly on load using its embedded transformer, with no external build step required during development:
+QuantumCode Desktop compiles `.ts`, `.jsx`, and `.tsx` entry files (`entry` / `app` in `plugin.toml`) and sibling modules directly on load using its embedded transformer, with no external build step required during development:
 
 - **Desktop (`.js`, `.jsx`, `.ts`, `.tsx`):** Plain `.js` files use CommonJS (`require` / `module.exports`). `.ts` and `.tsx` files may use ESM `import` / `export default` (transpiled to the host module loader) or CommonJS; `.tsx` lowers JSX via `__rune_jsx` / `__rune_frag`. Built-in repository plugins under `packages/desktop/plugins/` stay on CommonJS `.js` (enforced by `arch-check.mjs`).
 - **Web (`wasm32`):** The browser build ships the bytecode runtime only and executes precompiled built-in `.psbc` bundles (it does not embed the compiler or load third-party folders).
@@ -369,7 +369,7 @@ function load(query) {
 
 ## 13. Porting from Electron (`@opencode/plugin/gui`) to Rune
 
-| Legacy Electron (`@opencode/plugin/gui`) | OpenCode Desktop (Rune, Contract 1.22) |
+| Legacy Electron (`@opencode/plugin/gui`) | QuantumCode Desktop (Rune, Contract 1.22) |
 | --- | --- |
 | `Plugin.define(...)` | `plugin.defineWindow((ctx) => ...)` in `init.js`/`init.ts` and `plugin.defineApp((ctx) => ...)` in `app.js` |
 | `Registry.define`, `ctx.add`, `ctx.list` | `Contracts.Register(id, item)`, `Contracts.List(id)`, `Contracts.RegistryChanged(id)` |

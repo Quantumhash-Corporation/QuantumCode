@@ -97,7 +97,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "OpenCode" }] })
+        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "QuantumCode" }] })
       if (url.pathname === "/api/model")
         return json({
           location,
@@ -109,7 +109,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
           data: [
             {
               id: "opencode",
-              name: "OpenCode Console",
+              name: "QuantumCode Console",
               methods: [],
               connections: [{ type: "credential", method: "oauth", id: "cred_console", label: "Acme" }],
             },
@@ -127,7 +127,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
     (frame) =>
       frame.includes("GPT 5.6 Sol usage limit reached") &&
       frame.includes("Switch model with") &&
-      /GPT 5\.6 Sol OpenCode +\$6 left/.test(frame) &&
+      /GPT 5\.6 Sol QuantumCode +\$6 left/.test(frame) &&
       frame.includes("Running low on GPT 5.6 Sol"),
   )
 
@@ -195,7 +195,7 @@ test("a Go-active refusal points at the model picker", async () => {
               finish: "error",
               error: {
                 type: "provider.go-active",
-                message: "Free usage limit reached. Switch to an OpenCode Go model to keep going.",
+                message: "Free usage limit reached. Switch to an QuantumCode Go model to keep going.",
                 status: 429,
               },
               time: { created: 2, completed: 3 },
@@ -209,7 +209,7 @@ test("a Go-active refusal points at the model picker", async () => {
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "OpenCode" }] })
+        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "QuantumCode" }] })
       if (url.pathname === "/api/model")
         return json({ location, data: [model("gpt-5.6-sol", "GPT 5.6 Sol", 4)] })
       if (url.pathname === "/api/experimental/usage/limits")
@@ -228,7 +228,7 @@ test("a Go-active refusal points at the model picker", async () => {
   await setup.waitForFrame((frame) => frame.includes("Refactor the parser"))
   await setup.waitForFrame((frame) => frame.includes("Free usage limit reached"))
   const frame = setup.captureCharFrame()
-  expect(frame).toContain("Switch to an OpenCode Go model with")
+  expect(frame).toContain("Switch to an QuantumCode Go model with")
   expect(frame).toContain("to continue.")
 })
 
@@ -271,7 +271,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
         if (url.pathname === "/api/agent")
           return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
         if (url.pathname === "/api/provider")
-          return json({ location, data: [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] })
+          return json({ location, data: [{ id: "opencode-go", integrationID: "opencode", name: "QuantumCode Go" }] })
         if (url.pathname === "/api/model")
           return json({ location, data: [{ ...model("glm-5-go", "GLM-5", 1), providerID: "opencode-go" }] })
         if (url.pathname === "/api/experimental/usage/limits")
@@ -295,7 +295,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
   }
 
   const on = await open(true)
-  expect(on).toContain("OpenCode Go")
+  expect(on).toContain("QuantumCode Go")
   // The list holds Go windows as well as models, so the search names neither.
   expect(on).toContain("Search limits")
   expect(on).not.toContain("Search models")
@@ -304,7 +304,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
   expect(on).toMatch(/Monthly resets .+30% used/)
   expect(on).not.toContain("No limits apply")
   // The prompt stays as it was: the allowance shows only in /usage.
-  expect(on).not.toMatch(/OpenCode Go +\d+% used/)
+  expect(on).not.toMatch(/QuantumCode Go +\d+% used/)
 
   const off = await open(false)
   expect(off).not.toContain("5-hour")

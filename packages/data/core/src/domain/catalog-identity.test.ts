@@ -17,7 +17,7 @@ describe("public Zen models", () => {
 })
 
 describe("stats catalog identity", () => {
-  test("resolves OpenCode offerings to canonical labs", () => {
+  test("resolves QuantumCode offerings to canonical labs", () => {
     const identity = catalogIdentity({
       models: { "meituan/longcat-2.5-preview": {} },
       providers: {
@@ -59,7 +59,7 @@ describe("stats catalog identity", () => {
 
   test("rejects a catalog without published canonical identities", () => {
     expect(() => catalogIdentity({ models: {}, providers: { opencode: { models: { model: {} } } } })).toThrow(
-      "Model catalog has no canonical OpenCode offerings",
+      "Model catalog has no canonical QuantumCode offerings",
     )
   })
 })

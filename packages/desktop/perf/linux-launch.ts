@@ -1,4 +1,4 @@
-// The launch of OpenCode (Rune) on a Linux desktop, in one command, for pasting back:
+// The launch of QuantumCode (Rune) on a Linux desktop, in one command, for pasting back:
 //
 //   bun perf/linux-launch.ts [path to opencode-rune] [launches per case, 5]
 //
@@ -9,7 +9,7 @@
 //   cold    a later launch with the exe's pages dropped from memory first: the first launch after a
 //           boot or an update reads the exe from the disk
 //   warm    a later launch, everything in memory
-// The stages are the app's own launch marks (`--launch-trace`). With no OpenCode server at
+// The stages are the app's own launch marks (`--launch-trace`). With no QuantumCode server at
 // OPENCODE_LAUNCH_SERVER_SMALL the app has nothing to list, so `content.live` is left out and each
 // launch ends by the app's own fallback about 12 s after it starts (the whole run: about 4 minutes).
 // A published build's first launch of a home downloads the browser engine in the background (350 MB)

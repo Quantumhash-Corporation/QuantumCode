@@ -4,7 +4,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { expect } from "bun:test"
-import { OpenCode, type SessionMessageInfo, type SessionMessageToolStateCompleted } from "@opencode/client"
+import { QuantumCode, type SessionMessageInfo, type SessionMessageToolStateCompleted } from "@opencode/client"
 import { Session } from "@opencode/schema/session"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -27,7 +27,7 @@ const serve = Effect.fnUntraced(function* (root: string, experimental = { sessio
     models: { fetch: false },
     fs: { filewatcher: false },
   })
-  const client = OpenCode.make({
+  const client = QuantumCode.make({
     baseUrl: "http://opencode.local",
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
@@ -688,7 +688,7 @@ it.live("keeps what it found while a session's environment can't be checked, and
     const warm = Session.ID.create()
     const cold = Session.ID.create()
     // Each run is its own server, as after a restart, so the second indexes every session again.
-    const restart = <A>(run: (client: ReturnType<typeof OpenCode.make>) => Promise<A>) =>
+    const restart = <A>(run: (client: ReturnType<typeof QuantumCode.make>) => Promise<A>) =>
       Effect.scoped(serve(root).pipe(Effect.flatMap(({ client }) => Effect.promise(() => run(client)))))
     const messages = (prefix: string): SessionMessageInfo[] => [
       {

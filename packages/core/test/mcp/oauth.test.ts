@@ -612,7 +612,7 @@ describe("MCP OAuth sign-in", () => {
 })
 
 // Two instances over one database file, each with its own connection, lock table and file lock client, like two
-// OpenCode processes sharing credentials.
+// QuantumCode processes sharing credentials.
 const instance = (file: string) =>
   ManagedRuntime.make(
     AppNodeBuilder.build(Credential.node, [Database.node.replace(Database.configured({ path: file }))]),

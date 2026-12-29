@@ -31,7 +31,7 @@ test("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON and 
   const etag = first.headers["etag"]
   expect(etag).toMatch(/^W\/"[A-Za-z0-9_-]+"$/)
   expect(first.headers["cache-control"]).toBe("no-cache")
-  expect(first.headers["vary"]).toBe("Accept-Encoding, Authorization, X-OpenCode-Directory")
+  expect(first.headers["vary"]).toBe("Accept-Encoding, Authorization, X-QuantumCode-Directory")
 
   const strong = etag!.slice(2)
   for (const ifNoneMatch of [etag!, strong, "*", `"other", ${etag!}`, `w/${strong}`]) {
@@ -42,7 +42,7 @@ test("emits weak ETag, Cache-Control, and Vary on allowlisted GET/HEAD JSON and 
     expect(hit.body._tag).toBe("Empty")
     expect(hit.headers["etag"]).toBe(etag)
     expect(hit.headers["cache-control"]).toBe("no-cache")
-    expect(hit.headers["vary"]).toBe("Accept-Encoding, Authorization, X-OpenCode-Directory")
+    expect(hit.headers["vary"]).toBe("Accept-Encoding, Authorization, X-QuantumCode-Directory")
   }
 
   const headHit = await runMiddleware("/api/model", HttpServerResponse.jsonUnsafe(payload), {
@@ -77,7 +77,7 @@ test("merges existing Vary tokens without duplicates and preserves wildcard Vary
     "/api/config",
     HttpServerResponse.jsonUnsafe({ ok: true }, { headers: { vary: "Origin, accept-encoding" } }),
   )
-  expect(merged.headers["vary"]).toBe("Origin, accept-encoding, Authorization, X-OpenCode-Directory")
+  expect(merged.headers["vary"]).toBe("Origin, accept-encoding, Authorization, X-QuantumCode-Directory")
 
   const wildcard = await runMiddleware(
     "/api/config",

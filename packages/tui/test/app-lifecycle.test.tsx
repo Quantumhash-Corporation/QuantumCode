@@ -256,7 +256,7 @@ test("SIGHUP clears title and disposes scoped resources once", async () => {
   })
   const setTitle = setup.renderer.setTerminalTitle.bind(setup.renderer)
   setup.renderer.setTerminalTitle = (title) => {
-    if (title === "OpenCode") started()
+    if (title === "QuantumCode") started()
     setTitle(title)
   }
   const listeners = new Set(process.listeners("SIGHUP"))
@@ -457,7 +457,7 @@ test("session title generated while an untitled session is loading remains visib
 
     const generated = titles.lastIndexOf("OC | Generated title")
     expect(generated).toBeGreaterThan(-1)
-    expect(titles.slice(generated + 1)).not.toContain("OpenCode")
+    expect(titles.slice(generated + 1)).not.toContain("QuantumCode")
     setup.renderer.destroy()
     await task
   } finally {
@@ -1820,7 +1820,7 @@ test("server plugin failures share one notice and use source names before an ID 
   expect(setup.captureCharFrame()).toContain("Open plugins")
 })
 
-test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
+test("free usage limit offers QuantumCode Go once per 24h, transitions Subscribe to Connect Go, and restores focus", async () => {
   await using state = await tmpdir()
   const baseNow = 1_700_000_000_000
   let currentNow = baseNow
@@ -1892,8 +1892,8 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode Zen" },
-            ...(authorized ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
+            { id: "opencode", name: "QuantumCode Zen" },
+            ...(authorized ? [{ id: "opencode-go", integrationID: "opencode", name: "QuantumCode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model")
@@ -1907,12 +1907,12 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
           data: [
             {
               id: "opencode",
-              name: "OpenCode Console",
+              name: "QuantumCode Console",
               methods: [
                 {
                   id: "device",
                   type: "oauth",
-                  label: "OpenCode Console account",
+                  label: "QuantumCode Console account",
                   form: [
                     {
                       key: "server",
@@ -1931,7 +1931,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
             },
             {
               id: "opencode-go",
-              name: "OpenCode Go",
+              name: "QuantumCode Go",
               methods: [{ type: "key", label: "Enter Go API key" }],
               connections: [],
             },
@@ -2015,7 +2015,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   using openSpy = spyOn(Open, "openUrl").mockResolvedValue(undefined as never)
   await setup.waitForFrame((frame) => frame.includes("Free limit reached"))
   const upsell = setup.captureCharFrame()
-  expect(upsell).toContain("OpenCode Go gives you reliable access")
+  expect(upsell).toContain("QuantumCode Go gives you reliable access")
   expect(upsell).toContain("▀▀▀▀ ▀▀▀▀")
   expect(upsell).toContain("opencode.ai/go")
   expect(upsell).toContain("don't show again")
@@ -2023,7 +2023,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   expect(upsell).toContain("subscribe")
   expect(upsell).toContain("You've used today's free messages.")
   expect(upsell).not.toContain("Resets at")
-  expect(upsell).not.toContain("Connect OpenCode Go")
+  expect(upsell).not.toContain("Connect QuantumCode Go")
   expect(upsell).not.toContain("Session failed")
   // Dismiss closes the modal, leaves the muted notice, and restores focus to the composer.
   setup.mockInput.pressArrow("left")
@@ -2032,7 +2032,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
   const frame = setup.captureCharFrame()
   expect(frame).toContain("You've used today's free messages.")
   expect(frame).not.toContain("reset at")
-  expect(frame).toContain("Upgrade to OpenCode Go → /connect · Switch model → /models")
+  expect(frame).toContain("Upgrade to QuantumCode Go → /connect · Switch model → /models")
   expect(frame).not.toContain("Error:")
   expect(frame).not.toContain("Session failed")
   // The delivered prompt (not the queued one) shows once in the transcript and once more back in the composer.
@@ -2071,9 +2071,9 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
       frame.split("You've used today's free messages").length === 3 && frame.split("Queued follow-up").length === 3,
   )
   expect(setup.captureCharFrame()).not.toContain("Free limit reached")
-  expect(setup.captureCharFrame()).not.toContain("Connect OpenCode Go")
+  expect(setup.captureCharFrame()).not.toContain("Connect QuantumCode Go")
 
-  // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Free limit reached, and Subscribe starts OpenCode device OAuth directly, selects Go, and resends the saved prompt.
+  // Exactly at 24h (86_400_000 ms) with an empty composer: reopens Free limit reached, and Subscribe starts QuantumCode device OAuth directly, selects Go, and resends the saved prompt.
   currentNow = baseNow + 86_400_000
   setup.mockInput.pressKey("c", { ctrl: true })
   await setup.waitForFrame((frame) => frame.split("Queued follow-up").length === 2)
@@ -2099,7 +2099,7 @@ test("free usage limit offers OpenCode Go once per 24h, transitions Subscribe to
     { methodID: "device", answer: { server: "https://opencode.ai/console" } },
   ])
   const connectFrame = setup.captureCharFrame()
-  expect(connectFrame).toContain("OpenCode Console account")
+  expect(connectFrame).toContain("QuantumCode Console account")
   expect(connectFrame).not.toContain("Enter Go API key")
   expect(connectFrame).not.toContain("API key (service account)")
   releaseOAuth()
@@ -2188,8 +2188,8 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode Zen" },
-            ...(goEntitled ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
+            { id: "opencode", name: "QuantumCode Zen" },
+            ...(goEntitled ? [{ id: "opencode-go", integrationID: "opencode", name: "QuantumCode Go" }] : []),
           ],
         })
       if (url.pathname === "/api/model") {
@@ -2205,9 +2205,9 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
           data: [
             {
               id: "opencode",
-              name: "OpenCode Console",
+              name: "QuantumCode Console",
               methods: [
-                { id: "device", type: "oauth", label: "OpenCode Console account" },
+                { id: "device", type: "oauth", label: "QuantumCode Console account" },
                 { type: "key", label: "API key (service account)" },
               ],
               connections: connected
@@ -2502,7 +2502,7 @@ test("free usage limit Subscribe handles mid-auth/mid-sync Escape, sync failure,
       if (url.pathname === "/api/integration")
         return json({
           location: { directory, project: { id: "proj_test", directory, canonical: directory } },
-          data: [{ id: "opencode-go", name: "OpenCode Go", methods: [{ type: "key" }], connections: [] }],
+          data: [{ id: "opencode-go", name: "QuantumCode Go", methods: [{ type: "key" }], connections: [] }],
         })
       if (url.pathname === `/api/session/${session.id}/message`)
         return json({
@@ -2566,8 +2566,8 @@ test("free usage limit claims suppression atomically across two TUI instances an
         data: [
           {
             id: "opencode-go",
-            name: "OpenCode Go",
-            methods: [{ id: "device", type: "oauth", label: "Sign in with your OpenCode account" }, { type: "key" }],
+            name: "QuantumCode Go",
+            methods: [{ id: "device", type: "oauth", label: "Sign in with your QuantumCode account" }, { type: "key" }],
             connections: [],
           },
         ],
@@ -2655,7 +2655,7 @@ test("free usage limit claims suppression atomically across two TUI instances an
   expect(frame).toContain("Draft in progress")
   expect(frame.split("Refactor the parser").length).toBe(2)
   expect(frame).not.toContain("Free limit reached")
-  expect(frame).not.toContain("Connect OpenCode Go")
+  expect(frame).not.toContain("Connect QuantumCode Go")
 })
 
 test("Go usage limit restores the prompt and explains the limit with its reset time instead of an error", async () => {
@@ -2671,7 +2671,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   }
   const error = {
     type: "provider.go-limit",
-    message: "OpenCode Go 5 hour usage limit reached.",
+    message: "QuantumCode Go 5 hour usage limit reached.",
     status: 429,
     response: {
       body: JSON.stringify({
@@ -2721,7 +2721,7 @@ test("Go usage limit restores the prompt and explains the limit with its reset t
   })
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("OpenCode Go 5-hour limit reached") &&
+      frame.includes("QuantumCode Go 5-hour limit reached") &&
       frame.includes("An owner or admin can turn on Use balance.") &&
       frame.split("Refactor the parser").length === 3,
   )
@@ -2765,7 +2765,7 @@ async function goNoticeFrame(
         return json({
           location: { directory, project: { id: "proj_test", directory, canonical: directory } },
           data: [
-            { id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" },
+            { id: "opencode-go", integrationID: "opencode", name: "QuantumCode Go" },
             { id: "acme", name: "Acme" },
           ],
         })
@@ -2817,10 +2817,10 @@ async function goNoticeFrame(
 const goPage = "https://opencode.ai/console/wrk_go/go"
 const goEnded = {
   type: "provider.go-access",
-  message: "An active OpenCode Go subscription is required to use OpenCode Go models.",
+  message: "An active QuantumCode Go subscription is required to use QuantumCode Go models.",
   status: 403,
   body: {
-    error: { type: "permission_error", message: "An active OpenCode Go subscription is required." },
+    error: { type: "permission_error", message: "An active QuantumCode Go subscription is required." },
     metadata: { workspace: "wrk_go", reason: "ended", action: { kind: "renew", url: `${goPage}?comeback=1` } },
   },
 }
@@ -2829,12 +2829,12 @@ test("a Go usage limit on Go links Use balance and Go Plus from the gateway's me
   const frame = await goNoticeFrame(
     {
       type: "provider.go-limit",
-      message: "OpenCode Go 5 hour usage limit reached.",
+      message: "QuantumCode Go 5 hour usage limit reached.",
       status: 429,
       retryAfterMs: 3_600_000,
       body: {
         type: "error",
-        error: { type: "GoUsageLimitError", message: "OpenCode Go usage limit reached" },
+        error: { type: "GoUsageLimitError", message: "QuantumCode Go usage limit reached" },
         metadata: {
           workspace: "wrk_go",
           limitName: "5 hour",
@@ -2846,7 +2846,7 @@ test("a Go usage limit on Go links Use balance and Go Plus from the gateway's me
     },
     { until: "Upgrade to Go Plus:" },
   )
-  expect(frame).toContain("OpenCode Go 5-hour limit reached")
+  expect(frame).toContain("QuantumCode Go 5-hour limit reached")
   expect(frame).toContain("Resets ")
   expect(frame).toContain("Switch to a free model with")
   expect(frame).toContain("Turn on Use balance:")
@@ -2864,26 +2864,26 @@ test.each(["go", "go-teams"])(
     const frame = await goNoticeFrame(
       {
         type: "provider.go-limit",
-        message: "OpenCode Go monthly usage limit reached.",
+        message: "QuantumCode Go monthly usage limit reached.",
         status: 429,
         body: {
           type: "error",
-          error: { type: "GoUsageLimitError", message: "OpenCode Go usage limit reached" },
+          error: { type: "GoUsageLimitError", message: "QuantumCode Go usage limit reached" },
           metadata: { workspace: "wrk_go", limitName: "monthly", product },
         },
       },
       { until: "An owner or admin can turn on Use balance." },
     )
-    expect(frame).toContain(`OpenCode ${product === "go-teams" ? "Go Teams" : "Go"} monthly limit reached`)
+    expect(frame).toContain(`QuantumCode ${product === "go-teams" ? "Go Teams" : "Go"} monthly limit reached`)
     expect(frame).not.toContain("https://")
   },
 )
 
 const goEmptyBalance = (metadata: unknown) => ({
   type: "provider.quota",
-  message: "Your OpenCode Go limit is used up. Use balance is on, but your balance is empty.",
+  message: "Your QuantumCode Go limit is used up. Use balance is on, but your balance is empty.",
   status: 402,
-  body: { type: "error", error: { type: "CreditsError", message: "Your OpenCode Go limit is used up." }, metadata },
+  body: { type: "error", error: { type: "CreditsError", message: "Your QuantumCode Go limit is used up." }, metadata },
 })
 
 test("an empty balance behind Use balance links Add balance", async () => {
@@ -2892,7 +2892,7 @@ test("an empty balance behind Use balance links Add balance", async () => {
     goEmptyBalance({ workspace: "wrk_go", source: "go_balance", action: { kind: "add_balance", url: billing } }),
     { until: "Add balance:" },
   )
-  expect(frame).toContain("OpenCode Go limit used up")
+  expect(frame).toContain("QuantumCode Go limit used up")
   expect(frame).toContain("Your balance has run out.")
   expect(frame).toContain(billing)
   expect(frame).not.toContain("Error:")
@@ -2907,7 +2907,7 @@ test("another provider's 402 never reads as Go's empty balance", async () => {
     }),
     { until: "Error:", providerID: "acme" },
   )
-  expect(frame).not.toContain("OpenCode Go limit used up")
+  expect(frame).not.toContain("QuantumCode Go limit used up")
   expect(frame).not.toContain("Add balance:")
 })
 
@@ -2920,7 +2920,7 @@ test("a member at an empty balance hears an owner or admin can add balance", asy
 
 test("an ended Go subscription offers to renew instead of an error", async () => {
   const frame = await goNoticeFrame(goEnded, { until: "Renew Go:" })
-  expect(frame).toContain("OpenCode Go has ended")
+  expect(frame).toContain("QuantumCode Go has ended")
   expect(frame).toContain("Your sessions and settings are unchanged.")
   expect(frame).toContain(`${goPage}?comeback=1`)
   expect(frame).not.toContain("Error:")
@@ -2937,7 +2937,7 @@ test("an ended Go Teams subscription names Go Teams for its owner", async () => 
     },
     { until: "Renew Go Teams:" },
   )
-  expect(frame).toContain("OpenCode Go Teams has ended")
+  expect(frame).toContain("QuantumCode Go Teams has ended")
 })
 
 test("an ended Go Plus subscription names Go Plus", async () => {
@@ -2951,7 +2951,7 @@ test("an ended Go Plus subscription names Go Plus", async () => {
     },
     { until: "Renew Go Plus:" },
   )
-  expect(frame).toContain("OpenCode Go Plus has ended")
+  expect(frame).toContain("QuantumCode Go Plus has ended")
 })
 
 test("an ended Go subscription without a step, as a Go Teams member or service key gets, stays an error", async () => {
@@ -2962,7 +2962,7 @@ test("an ended Go subscription without a step, as a Go Teams member or service k
     },
     { until: "Error:" },
   )
-  expect(frame).toContain("Error: An active OpenCode Go subscription")
+  expect(frame).toContain("Error: An active QuantumCode Go subscription")
   expect(frame).not.toContain("Renew Go")
 })
 
@@ -2971,7 +2971,7 @@ test("a paused Go subscription says the day it resumes", async () => {
     {
       ...goEnded,
       body: {
-        error: { type: "permission_error", message: "Your OpenCode Go subscription is paused." },
+        error: { type: "permission_error", message: "Your QuantumCode Go subscription is paused." },
         metadata: {
           workspace: "wrk_go",
           reason: "paused",
@@ -2982,7 +2982,7 @@ test("a paused Go subscription says the day it resumes", async () => {
     },
     { until: "Resume Go:" },
   )
-  expect(frame).toContain("OpenCode Go is paused until Jan 10")
+  expect(frame).toContain("QuantumCode Go is paused until Jan 10")
   expect(frame).toContain("It resumes on its own then.")
 })
 

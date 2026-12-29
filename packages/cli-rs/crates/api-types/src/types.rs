@@ -8418,6 +8418,30 @@ pub struct ProjectUpdateInput {
 /// Output of `Client::project_update`.
 pub type ProjectUpdateOutput = Project;
 
+/// Input of `Client::experimental_project_instructions_entry_list`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ExperimentalProjectInstructionsEntryListInput {
+    pub project_id: ProjectID,
+}
+
+/// Output of `Client::experimental_project_instructions_entry_list`.
+pub type ExperimentalProjectInstructionsEntryListOutput = Vec<InstructionEntryInfo>;
+
+/// Input of `Client::experimental_project_instructions_entry_put`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ExperimentalProjectInstructionsEntryPutInput {
+    pub project_id: ProjectID,
+    pub key: InstructionEntryKey,
+    pub value: serde_json::Value,
+}
+
+/// Input of `Client::experimental_project_instructions_entry_remove`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ExperimentalProjectInstructionsEntryRemoveInput {
+    pub project_id: ProjectID,
+    pub key: InstructionEntryKey,
+}
+
 /// Input of `Client::form_list`.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct FormListInput {

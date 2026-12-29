@@ -1258,7 +1258,7 @@ describe("ModelsDev Service", () => {
                   },
                 },
               }),
-              // No OpenCode protocol for this API, so nothing can call it.
+              // No QuantumCode protocol for this API, so nothing can call it.
               "transcribe-unknown": sourceModel("transcribe-unknown", {
                 type: "transcription",
                 api: { transcriptions: { base_url: "https://api.acme.test/v1", sdk: {} } },
