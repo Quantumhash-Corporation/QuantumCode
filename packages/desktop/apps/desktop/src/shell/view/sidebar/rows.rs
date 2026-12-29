@@ -25,6 +25,7 @@ impl TopAnchor {
         true
     }
 
+    #[allow(dead_code)]
     pub(crate) const fn is_pinned_top(self) -> bool {
         matches!(self, Self::PinnedTop)
     }
@@ -55,6 +56,7 @@ pub(crate) fn start_at_top(s: &mut App, tx: &mut Tx) {
 /// Binds `viewport` to its [`TopAnchor`] slot before `Scroller::hidden` / `Scroller::build`:
 /// disables scroll anchoring while `PinnedTop` (`scrollY <= 0.5`) and re-enables it once `Free`,
 /// touching `get_mut` only on `PinnedTop <-> Free` threshold crossings.
+#[allow(dead_code)]
 pub(crate) fn bind_top_anchor(
     s: &App,
     viewport: El,

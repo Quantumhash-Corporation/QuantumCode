@@ -487,6 +487,7 @@ pub fn screen_reader(app: &App) -> bool { app.kernel.slots.get(&SPEECH).screen_r
 
 /// Resolves whether assistive speech is active for `mode` and a runtime probe result.
 #[inline]
+#[allow(dead_code)]
 pub const fn resolve_listening(mode: ScreenReaderMode, detected: bool) -> bool { mode.resolve(detected) }
 
 /// Whether assistive speech and timelines should be active for `app`.

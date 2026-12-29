@@ -176,7 +176,7 @@ fn dev_executable_name() -> &'static str {
 }
 
 fn cli_binary_name() -> &'static str {
-    if cfg!(windows) { "opencode.exe" } else { "opencode" }
+    if cfg!(windows) { "quantumcode.exe" } else { "quantumcode" }
 }
 
 fn current_arch() -> &'static str {

@@ -537,6 +537,7 @@ pub struct ListView {
 
 impl ListView {
     /// Emits the virtual row key for `line` without allocating on the hot path.
+    #[allow(dead_code)]
     pub fn emit_line_vkey(&self, line: NavLine, emit: &mut dyn FnMut(&str)) {
         emit_section_line_vkey(&self.sections, line, emit);
     }

@@ -26,7 +26,7 @@ const CLAMP_BOTTOM_EXIT_SLOP: f32 = 0.5;
 
 /// Edge-triggered clamped-sticky header state on [`Marks`]. `track` is touched strictly on
 /// `false <-> true` crossings so steady `PoseOnly` scrolling never invalidates the timeline.
-pub(super) struct StickyClamp {
+pub(crate) struct StickyClamp {
     mounted: Rc<Cell<u32>>,
     clamped: Cell<bool>,
     dirty: Cell<bool>,

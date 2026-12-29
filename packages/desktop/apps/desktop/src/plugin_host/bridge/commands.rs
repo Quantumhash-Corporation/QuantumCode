@@ -70,6 +70,7 @@ pub struct Cmd {
     pub title: &'static str,
     pub description: &'static str,
     pub slash: Option<&'static str>,
+    #[allow(dead_code)]
     pub slash_args: bool,
     pub keybind: Option<Keybind>,
     pub order: Option<i64>,
@@ -80,6 +81,7 @@ pub struct Cmd {
     pub follows: Option<&'static str>,
     /// Among the palette's opening rows (`featured`, `palette.ts:160-165`).
     pub featured: bool,
+    #[allow(dead_code)]
     pub editable: bool,
     pub needs_session: bool,
     pub enabled: bool,
@@ -180,6 +182,7 @@ pub enum SlashRun {
     /// Executed synchronously without declining or failing.
     Ran,
     /// Queued on `wasm32` while the owning plugin finishes loading.
+    #[allow(dead_code)]
     Queued,
     /// Matched an offered command, but synchronous execution declined or failed.
     Failed,

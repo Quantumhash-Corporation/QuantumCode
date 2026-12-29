@@ -81,7 +81,7 @@ pub trait AgentRowsHost: opencode_kernel::AppEnv {
 
 /// How a live-observed subagent execution ended.
 #[derive(Clone, Debug, PartialEq, Eq)]
-enum RunOutcome {
+pub(super) enum RunOutcome {
     Succeeded,
     Interrupted,
     Failed { error: Option<String> },
@@ -121,7 +121,7 @@ enum ClockWake {
 /// Interior-mutable steady-state poll cache avoiding `SystemTime::now()`, string allocations,
 /// and 32-deep ancestor walks when a subagent clock is armed within the same second OR when
 /// no running subagent clock is currently visible (including scrolled-offscreen subagent tiles).
-enum PollFastState {
+pub(super) enum PollFastState {
     Armed { scope: String, active_sid: String, witness: String, bar_running: bool, live_mode: Option<SubagentTimer> },
     Quiet { scope: String, stamp: Option<[(u64, u64); 3]>, active_sid: String, running_fp: (u64, usize), live_mode: Option<SubagentTimer> },
 }
