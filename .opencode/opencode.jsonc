@@ -9,7 +9,7 @@
     },
     "opencode-local": {
       "path": "~/.local/share/opencode",
-      "description": "Contains opencode logs and data",
+      "description": "Contains quantumcode logs and data",
     },
   },
   "mcp": {},

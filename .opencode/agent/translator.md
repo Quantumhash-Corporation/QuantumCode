@@ -27,8 +27,8 @@ If no locale-specific glossary exists, use the shared glossary only.
 When translating the marketing site (`services/site/src/i18n/<locale>.ts` and `services/site/src/i18n/content/<locale>.ts`):
 
 - Keep every `{{param}}`, every link id in `[text](id)` (translate the text, keep the id) and every `` `code` `` span exactly.
-- Keep these names as written: OpenCode, OpenCode Models, OpenCode Go, OpenCode Go Plus, Claude Opus 5.5, Anomaly, Console, and every company, model and app name.
-- Never describe OpenCode as an AI coding agent: it is an "open source coding agent". Do not add "AI" to that phrase in any language. "AI models" and "AI providers" are fine.
+- Keep these names as written: QuantumCode, QuantumCode Models, QuantumCode Go, QuantumCode Go Plus, Claude Opus 5.5, Anomaly, Console, and every company, model and app name.
+- Never describe QuantumCode as an AI coding agent: it is an "open source coding agent". Do not add "AI" to that phrase in any language. "AI models" and "AI providers" are fine.
 - Prefer natural phrasing over literal translation. Use statements, not questions. Avoid colons where the language allows another construction.
 - Keep strings about as long as the English. Nav items, buttons, labels and one-line descriptions must stay within 40% of the English width.
 - From `services/site`, run `bun src/i18n/check.ts <locale>` to list what is untranslated or changed in English, translate those entries, and run it again until it reports 0 errors. Then run `bun src/i18n/check.ts <locale> --stamp` to record the English each entry was translated from (`src/i18n/stamps/<locale>.json`).
@@ -42,7 +42,7 @@ When translating a page of the latest docs (`services/site/src/docs/content`):
 - Translate the English page at `src/docs/content/<same path>.mdx` into `src/docs/content/<locale>/<same path>.mdx`, using the site's language folder (`zh`, `zht`, `ko`, `de`, `es`, `fr`, `it`, `da`, `ja`, `pl`, `ru`, `uk`, `ar`, `no`, `br`, `th`, `tr`). English stays at the root.
 - Translate the frontmatter's `title` and `description`; keep every other key and value as written.
 - Keep the English heading structure: the same headings, in the same order and depth. Translated pages reuse the English heading ids, so `#anchors` keep working in every language. A translation whose heading depths differ is treated as stale: the build warns, the page shows the English fallback, and `check-translations.ts` lists it. If the English page gains a heading, update the translation's headings in the same place.
-- Never call OpenCode an "AI coding agent": it is an "open source coding agent" in every language. Do not add "AI" to that phrase; "AI models" and "AI providers" are fine.
+- Never call QuantumCode an "AI coding agent": it is an "open source coding agent" in every language. Do not add "AI" to that phrase; "AI models" and "AI providers" are fine.
 - Keep every MDX component, prop, code block, inline code span, path, URL, command, flag, config key and product name exactly as written. Translate only prose, table headers and code-block captions.
 - Keep internal links docs-root-relative (`/config`): the site adds the page's language prefix. Do not write `/docs/...`, `/<locale>/docs/...` or `https://opencode.ai/docs/...`.
 - A page you do not translate is served in English under that language's chrome, with a notice, so partial translations are safe.
@@ -112,7 +112,7 @@ Neovim
 Node.js
 npm
 Obsidian
-opencode
+quantumcode
 opencode-ai
 Paru
 pnpm
@@ -196,15 +196,15 @@ OAuth
 Ollama integration docs
 OpenAI's Data Policies
 OpenChamber
-OpenCode
-OpenCode config
-OpenCode Config
-OpenCode TUI with the opencode theme
-OpenCode Web - Active Session
-OpenCode Web - New Session
-OpenCode Web - See Servers
-OpenCode Zen
-OpenCode-Obsidian
+QuantumCode
+QuantumCode config
+QuantumCode Config
+QuantumCode TUI with the quantumcode theme
+QuantumCode Web - Active Session
+QuantumCode Web - New Session
+QuantumCode Web - See Servers
+QuantumCode Zen
+QuantumCode-Obsidian
 OpenRouter dashboard
 OpenWork
 OVHcloud panel
@@ -345,7 +345,7 @@ NoeFabris
 OpenAI
 OpenAPI
 OpenChamber
-OpenCode
+QuantumCode
 OpenRouter
 OpenTUI
 OpenWork
@@ -369,68 +369,68 @@ xAI
 ZenMux
 ```
 
-## OpenCode CLI commands (as shown in docs)
+## QuantumCode CLI commands (as shown in docs)
 
 ```text
-opencode
-opencode [project]
-opencode /path/to/project
-opencode acp
-opencode agent [command]
-opencode agent create
-opencode agent list
-opencode attach [url]
-opencode attach  1 
-opencode attach  2 
-opencode auth [command]
-opencode auth list
-opencode auth login
-opencode auth logout
-opencode auth ls
-opencode export [sessionID]
-opencode github [command]
-opencode github install
-opencode github run
-opencode import <file>
-opencode import  3 
-opencode import session.json
-opencode mcp [command]
-opencode mcp add
-opencode mcp auth [name]
-opencode mcp auth list
-opencode mcp auth ls
-opencode mcp auth my-oauth-server
-opencode mcp auth sentry
-opencode mcp debug <name>
-opencode mcp debug my-oauth-server
-opencode mcp list
-opencode mcp logout [name]
-opencode mcp logout my-oauth-server
-opencode mcp ls
-opencode models --refresh
-opencode models [provider]
-opencode models anthropic
-opencode run [message..]
-opencode run Explain the use of context in Go
-opencode serve
-opencode serve --cors  4  --cors  5 
-opencode serve --hostname 0.0.0.0 --port 4096
-opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
-opencode session [command]
-opencode session list
-opencode session delete <sessionID>
-opencode stats
-opencode uninstall
-opencode upgrade
-opencode upgrade [target]
-opencode upgrade v0.1.48
-opencode web
-opencode web --cors  6 
-opencode web --hostname 0.0.0.0
-opencode web --mdns
-opencode web --mdns --mdns-domain myproject.local
-opencode web --port 4096
-opencode web --port 4096 --hostname 0.0.0.0
+quantumcode
+quantumcode [project]
+quantumcode /path/to/project
+quantumcode acp
+quantumcode agent [command]
+quantumcode agent create
+quantumcode agent list
+quantumcode attach [url]
+quantumcode attach OPENCODE_API_KEY
+quantumcode attach OPENCODE_AUTH_JSON
+quantumcode auth [command]
+quantumcode auth list
+quantumcode auth login
+quantumcode auth logout
+quantumcode auth ls
+quantumcode export [sessionID]
+quantumcode github [command]
+quantumcode github install
+quantumcode github run
+quantumcode import <file>
+quantumcode import OPENCODE_AUTO_SHARE
+quantumcode import session.json
+quantumcode mcp [command]
+quantumcode mcp add
+quantumcode mcp auth [name]
+quantumcode mcp auth list
+quantumcode mcp auth ls
+quantumcode mcp auth my-oauth-server
+quantumcode mcp auth sentry
+quantumcode mcp debug <name>
+quantumcode mcp debug my-oauth-server
+quantumcode mcp list
+quantumcode mcp logout [name]
+quantumcode mcp logout my-oauth-server
+quantumcode mcp ls
+quantumcode models --refresh
+quantumcode models [provider]
+quantumcode models anthropic
+quantumcode run [message..]
+quantumcode run Explain the use of context in Go
+quantumcode serve
+quantumcode serve --cors OPENCODE_CLIENT --cors OPENCODE_CONFIG
+quantumcode serve --hostname 0.0.0.0 --port 4096
+quantumcode serve [--port <number>] [--hostname <string>] [--cors <origin>]
+quantumcode session [command]
+quantumcode session list
+quantumcode session delete <sessionID>
+quantumcode stats
+quantumcode uninstall
+quantumcode upgrade
+quantumcode upgrade [target]
+quantumcode upgrade v0.1.48
+quantumcode web
+quantumcode web --cors OPENCODE_CONFIG_CONTENT
+quantumcode web --hostname 0.0.0.0
+quantumcode web --mdns
+quantumcode web --mdns --mdns-domain myproject.local
+quantumcode web --port 4096
+quantumcode web --port 4096 --hostname 0.0.0.0
 opencode.server.close()
 ```
 
@@ -701,7 +701,7 @@ zod
 ```text
 24601/opencode-zellij-namer
 angristan/opencode-wakatime
-anomalyco/opencode
+Quantumhash-Corporation/QuantumCode
 apps/opencode-agent
 athal7/opencode-devcontainers
 awesome-opencode/awesome-opencode
@@ -798,11 +798,11 @@ zenobi-us/opencode-skillful
 {file:path/to/file}
 **/*.js
 %USERPROFILE%/intelephense/license.txt
-%USERPROFILE%\.cache\opencode
-%USERPROFILE%\.config\opencode\opencode.jsonc
-%USERPROFILE%\.config\opencode\plugins
-%USERPROFILE%\.local\share\opencode
-%USERPROFILE%\.local\share\opencode\log
+%USERPROFILE%\.cache\quantumcode
+%USERPROFILE%\.config\quantumcode\opencode.jsonc
+%USERPROFILE%\.config\quantumcode\plugins
+%USERPROFILE%\.local\share\quantumcode
+%USERPROFILE%\.local\share\quantumcode\log
 <project-root>/.opencode/themes/*.json
 <providerId>/<modelId>
 <your-project>/.opencode/plugins/
@@ -852,19 +852,19 @@ agents/
 build/
 commands/
 dist/
- 7 
- 8 
- 9 
- 10 
- 11 
- 12 
- 13 
- 14 
- 15 
- 16 
- 17 
- 18 
- 19 
+OPENCODE_CONFIG_DIR
+OPENCODE_DISABLE_AUTOCOMPACT
+OPENCODE_DISABLE_AUTOUPDATE
+OPENCODE_DISABLE_CLAUDE_CODE
+OPENCODE_DISABLE_CLAUDE_CODE_PROMPT
+OPENCODE_DISABLE_CLAUDE_CODE_SKILLS
+OPENCODE_DISABLE_DEFAULT_PLUGINS
+OPENCODE_DISABLE_LSP_DOWNLOAD
+OPENCODE_DISABLE_MODELS_FETCH
+OPENCODE_DISABLE_PRUNE
+OPENCODE_DISABLE_TERMINAL_TITLE
+OPENCODE_ENABLE_EXA
+OPENCODE_ENABLE_EXPERIMENTAL_MODELS
 laravel/pint
 log/
 model: "anthropic/claude-sonnet-4-5"

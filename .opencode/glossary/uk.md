@@ -6,8 +6,8 @@
 
 ## Do Not Translate (Locale Additions)
 
-- `OpenCode` (preserve casing in prose; keep `opencode` only in commands, package names, paths, or code)
-- `OpenCode CLI`
+- `QuantumCode` (preserve casing in prose; keep `quantumcode` only in commands, package names, paths, or code)
+- `QuantumCode CLI`
 - `CLI`, `TUI`, `MCP`, `LSP`, `OAuth` (never transliterate them as `МКП` or `ЛСП`)
 - Commands, flags, file paths, and code literals (keep exactly as written)
 
@@ -33,7 +33,7 @@
 - Prefer natural Ukrainian phrasing over literal translation
 - Keep tone clear and direct in UI labels and docs prose
 - Fill every plural form the locale uses: `.one`, `.few`, `.many`, `.other`
-- Keep the English punctuation of short taglines when it reads naturally (for example `OpenCode, агент кодування з відкритим кодом`)
+- Keep the English punctuation of short taglines when it reads naturally (for example `QuantumCode, агент кодування з відкритим кодом`)
 - Preserve technical artifacts exactly: commands, flags, code, URLs, model IDs, and file paths
 
 ## Avoid
