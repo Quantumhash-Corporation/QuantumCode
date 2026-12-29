@@ -3,7 +3,7 @@
 //! what the egg does to the composer. At rest it's the plain wordmark and two invisible hit areas
 //! in the "e"; the rest exists only while the egg is out.
 
-use rune::{Anim, Curve, Cursor, El, Easing, PointerEvent, Transition, Tx, el, row, text};
+use rune::{Anim, Curve, Cursor, El, Easing, LineCap, LineJoin, Path, PointerEvent, Shape, StrokeStyle, Transition, Tx, canvas, el, row, text};
 use opencode_ui::palette::Pal;
 use opencode_ui::virtual_key::with_u64_key;
 
@@ -31,14 +31,14 @@ fn wordmark_parts(s: &dyn EggHost, p: &Pal, width: f32, top: Option<f32>, dark: 
     if let Some(live) = live {
         live.geo.set(read_geo(geo));
     }
-    let [bx, by, bw, bh] = geo.logo;
+    let [bx, by, bw, _bh] = geo.logo;
+    let icon_size = 96.0_f32;
+    let mut boxed = row().key("wordmark-box").w(bw as f32).h(icon_size).justify_center().center_y().instant_changes();
+    let (stem, weak) = letter_colors(p);
+    let (stem, weak) = (stem.alpha(stem.a * 0.22), weak.alpha(weak.a * 0.22));
+    let still = logo_at(icon_size / 42.0, stem, weak).key("wordmark");
     let k = stage.k as f32;
     let at = [(stage.x - bx) as f32, (stage.y - by) as f32];
-    // The egg's parts come and go at once: their motion is the egg's own.
-    let mut boxed = el().key("wordmark-box").w(bw as f32).h(bh as f32).instant_changes();
-    let (stem, weak) = letter_colors(p);
-    let (stem, weak) = (stem.alpha(stem.a * 0.16), weak.alpha(weak.a * 0.16));
-    let still = logo_at(k, stem, weak).key("wordmark").absolute(at[0], at[1]);
     // While the egg draws the letters (or the board stands in for them), the page's own hide at
     // once, in the frame the egg's show: never both, never a fade between.
     boxed = boxed.child(match live {
@@ -132,41 +132,24 @@ pub fn wordmark<H: EggHost + 'static>(s: &H, p: &Pal, width: f32, top: Option<f3
     wordmark_row(boxed, lifted)
 }
 
-/// The logo's blocks at `k` points a unit (324 x 42 units): QUANTUMCODE letters in `stem`,
-/// the counters' lower halves in `weak`.
-pub fn logo_at(k: f32, stem: rune::Color, weak: rune::Color) -> El {
-    // x, y, w, h in the logo's 324x42 units; `true` for a counter's lower half.
-    const RECTS: [(f32, f32, f32, f32, bool); 50] = [
-        // Q
-        (0., 6., 24., 6., false), (0., 12., 6., 24., false), (18., 12., 6., 24., false), (6., 30., 12., 6., false), (18., 36., 6., 6., false), (6., 18., 12., 12., true),
-        // U
-        (30., 6., 6., 30., false), (48., 6., 6., 30., false), (36., 30., 12., 6., false), (36., 18., 12., 12., true),
-        // A
-        (60., 6., 24., 6., false), (60., 12., 6., 24., false), (78., 12., 6., 24., false), (66., 24., 12., 6., false), (66., 18., 12., 6., true),
-        // N
-        (90., 6., 24., 6., false), (90., 12., 6., 24., false), (108., 12., 6., 24., false), (96., 18., 12., 18., true),
-        // T
-        (120., 6., 24., 6., false), (129., 12., 6., 24., false),
-        // U
-        (150., 6., 6., 30., false), (168., 6., 6., 30., false), (156., 30., 12., 6., false), (156., 18., 12., 12., true),
-        // M
-        (180., 6., 24., 6., false), (180., 12., 6., 24., false), (189., 12., 6., 15., false), (198., 12., 6., 24., false),
-        // C
-        (210., 6., 24., 6., false), (210., 12., 6., 18., false), (210., 30., 24., 6., false), (216., 18., 18., 12., true),
-        // O
-        (240., 6., 24., 6., false), (240., 12., 6., 24., false), (258., 12., 6., 24., false), (246., 30., 12., 6., false), (246., 18., 12., 12., true),
-        // D
-        (270., 6., 18., 6., false), (288., 0., 6., 36., false), (270., 12., 6., 24., false), (276., 30., 12., 6., false), (276., 18., 12., 12., true),
-        // E
-        (300., 6., 24., 6., false), (300., 12., 6., 24., false), (318., 12., 6., 12., false), (306., 18., 12., 6., false), (306., 30., 18., 6., false), (306., 24., 18., 6., true),
-        (306., 12., 12., 6., true),
+/// QuantumCode Concept 1 `Q#` icon mark, centered at `42 * k` points square (`viewBox 512×512`).
+pub fn logo_at(k: f32, stem: rune::Color, _weak: rune::Color) -> El {
+    const Q_PATH: &str = "M196 92H292C354 92 384 126 384 190V236M384 328C384 374 352 404 292 404H196C136 404 106 370 106 306V190C106 126 136 92 196 92Z";
+    const HASH_BARS: [&str; 4] = [
+        "M252 292L386 378",
+        "M290 238L424 324",
+        "M338 232L252 366",
+        "M392 270L306 404",
     ];
-    // A picture, as Desktop's SVG and canvas are: right to left doesn't mirror it.
-    let mut logo = el().size(324.0 * k, 42.0 * k).dir(rune::Direction::Ltr);
-    for (x, y, w, h, counter) in RECTS {
-        logo = logo.child(el().absolute(x * k, y * k).size(w * k, h * k).fill(if counter { weak } else { stem }));
+    let size = (42.0 * k).round();
+    let stroke_q = StrokeStyle::new().with_cap(LineCap::Round).with_join(LineJoin::Round);
+    let stroke_h = StrokeStyle::new().with_cap(LineCap::Round).with_join(LineJoin::Round);
+    let mut shape = Shape::with_capacity(6).view_box(512.0, 512.0);
+    shape = shape.stroke_path_styled(&Path::from_svg(Q_PATH), 64.0, &stroke_q, stem);
+    for bar in HASH_BARS {
+        shape = shape.stroke_path_styled(&Path::from_svg(bar), 28.0, &stroke_h, stem);
     }
-    logo
+    canvas(shape).size(size, size).dir(rune::Direction::Ltr)
 }
 
 /// The panel's geometry from arithmetic on its size, as the draft page lays it out: what the egg
@@ -177,7 +160,7 @@ fn rest_geo(width: f32, top: Option<f32>, dark: bool) -> Geo {
     let content = (width - 48.0).min(880.0);
     let x = 24.0 + (width - 48.0 - content) / 2.0 + (content - span) / 2.0;
     let y = f64::from(top.unwrap_or(0.0));
-    Geo { panel: [0.0, 0.0, width, 0.0], logo: [x, y, span, span * 42.0 / 324.0], composer: None, wrap: None, radius: f64::from(opencode_ui::style::COMPOSER_RADIUS), dark }
+    Geo { panel: [0.0, 0.0, width, 0.0], logo: [x, y, span, 96.0], composer: None, wrap: None, radius: f64::from(opencode_ui::style::COMPOSER_RADIUS), dark }
 }
 
 /// The geometry the last layout put on screen, read while the egg is out (each read re-runs

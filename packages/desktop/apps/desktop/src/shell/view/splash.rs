@@ -95,41 +95,24 @@ const DRAW_STEP_INTERVAL: Duration = Duration::from_millis(16);
 const SPLASH_WAKE_KEY: WakeKey = WakeKey::new(0x7370_6c73_685f_7730);
 
 #[cfg(not(target_arch = "wasm32"))]
-const WORDMARK_VIEW_W: f32 = 324.0;
+const WORDMARK_VIEW_W: f32 = 512.0;
 #[cfg(not(target_arch = "wasm32"))]
-const WORDMARK_VIEW_H: f32 = 42.0;
+const WORDMARK_VIEW_H: f32 = 512.0;
 
-/// Exact 11-path `324×42` QuantumCode wordmark outline, matching `features/egg/src/view.rs::logo_at`
-/// vertex-for-vertex so the opening splash animation and New Session wordmark align seamlessly.
+/// QuantumCode Concept 1 `Q#` icon paths (`512×512`), matching `features/egg/src/view.rs::logo_at`
+/// so the opening splash draw animation transitions seamlessly into the centered `Q#` icon.
 #[cfg(not(target_arch = "wasm32"))]
-const WORDMARK_PATHS: [&str; 11] = [
-    // Q
-    "M24 36H18V42H24V36ZM18 12H6V30H18V12ZM24 36H0V6H24V36Z",
-    // U
-    "M30 6H36V30H48V6H54V36H30V6Z",
-    // A
-    "M66 24H78V12H66V24ZM60 6H84V36H78V30H66V36H60V6Z",
-    // N
-    "M90 6H114V36H108V12H96V36H90V6Z",
-    // T
-    "M120 6H144V12H135V36H129V12H120V6Z",
-    // U
-    "M150 6H156V30H168V6H174V36H150V6Z",
-    // M
-    "M180 6H204V36H198V12H195V27H189V12H186V36H180V6Z",
-    // C
-    "M234 12H216V30H234V36H210V6H234V12Z",
-    // O
-    "M258 12H246V30H258V12ZM264 36H240V6H264V36Z",
-    // D
-    "M288 12H276V30H288V12ZM294 36H270V6H288V0H294V36Z",
-    // E
-    "M306 12V18H318V12H306ZM324 24H306V30H324V36H300V6H324V24Z",
+const WORDMARK_PATHS: [&str; 5] = [
+    "M196 92H292C354 92 384 126 384 190V236M384 328C384 374 352 404 292 404H196C136 404 106 370 106 306V190C106 126 136 92 196 92Z",
+    "M252 292L386 378",
+    "M290 238L424 324",
+    "M338 232L252 366",
+    "M392 270L306 404",
 ];
 
 #[cfg(not(target_arch = "wasm32"))]
-fn wordmark_paths() -> &'static [Path; 11] {
-    static PARSED: OnceLock<[Path; 11]> = OnceLock::new();
+fn wordmark_paths() -> &'static [Path; 5] {
+    static PARSED: OnceLock<[Path; 5]> = OnceLock::new();
     PARSED.get_or_init(|| std::array::from_fn(|i| Path::from_svg(WORDMARK_PATHS[i])))
 }
 
@@ -553,15 +536,14 @@ fn wordmark_rect(s: &App, cx: &Cx<App>, safe: [f32; 4]) -> ([f32; 2], [f32; 4]) 
     }
     let pw = f64::from(panel_w);
     let bw = 0.8 * (pw - 48.0).min(720.0);
-    let bh = bw * (f64::from(WORDMARK_VIEW_H) / f64::from(WORDMARK_VIEW_W));
-    let content = (pw - 48.0).min(880.0);
-    let bx = 24.0 + (pw - 48.0 - content) / 2.0 + (content - bw) / 2.0;
+    let _bh = bw * (f64::from(WORDMARK_VIEW_H) / f64::from(WORDMARK_VIEW_W));
+    let _content = (pw - 48.0).min(880.0);
+    let _bx = 24.0 + (pw - 48.0 - _content) / 2.0 + (_content - bw) / 2.0;
     let by = f64::from(48.0 + (0.25375 * draft_h - 48.0).max(0.0));
-    let pitch = (bw / 78.0).round().max(3.0);
-    let stage_w = pitch * 78.0;
-    let stage_h = pitch * 14.0;
-    let stage_x = (bx + (bw - stage_w) / 2.0).round();
-    let stage_y = (by + (bh - stage_h) / 2.0).round();
+    let stage_w = 96.0_f64;
+    let stage_h = 96.0_f64;
+    let stage_x = ((pw - stage_w) / 2.0).round();
+    let stage_y = by.round();
     (main, [panel_x + stage_x as f32, panel_y + stage_y as f32, stage_w as f32, stage_h as f32])
 }
 
@@ -571,21 +553,21 @@ fn wordmark_rect(s: &App, cx: &Cx<App>, safe: [f32; 4]) -> ([f32; 2], [f32; 4]) 
 #[cfg(not(target_arch = "wasm32"))]
 fn wordmark_shape(color: Color, progress: f32) -> Shape {
     let paths = wordmark_paths();
-    let style = StrokeStyle::new().with_cap(LineCap::Butt).with_join(LineJoin::Miter);
+    let style = StrokeStyle::new().with_cap(LineCap::Round).with_join(LineJoin::Round);
     let p = progress.clamp(0.0, 1.0);
     if p <= 0.0 {
         return Shape::new().view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
     }
     if p >= 1.0 {
-        let mut shape = Shape::with_capacity(15).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
-        for path in paths {
-            shape = shape.stroke_path_styled(path, 1.0, &style, color);
+        let mut shape = Shape::with_capacity(6).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
+        for (i, path) in paths.iter().enumerate() {
+            shape = shape.stroke_path_styled(path, if i == 0 { 64.0 } else { 28.0 }, &style, color);
         }
         return shape;
     }
-    let mut combined = Shape::with_capacity(15).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
-    for path in paths {
-        let letter = Shape::new().stroke_path_styled(path, 1.0, &style, color).drawn(p);
+    let mut combined = Shape::with_capacity(6).view_box(WORDMARK_VIEW_W, WORDMARK_VIEW_H);
+    for (i, path) in paths.iter().enumerate() {
+        let letter = Shape::new().stroke_path_styled(path, if i == 0 { 64.0 } else { 28.0 }, &style, color).drawn(p);
         combined.ops.extend(letter.ops);
     }
     combined
